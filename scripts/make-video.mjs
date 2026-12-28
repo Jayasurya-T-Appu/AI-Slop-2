@@ -1,7 +1,9 @@
 // Makes the finished videos: voices and sound, then the cover, then the pictures. Started by "MAKE VIDEO.bat" in a story, so it speaks plain English to whoever clicked it.
 //   node scripts/make-video.mjs            asks which story
 //   node scripts/make-video.mjs <name>     makes this one
-//   node scripts/make-video.mjs --new      makes every story that is new or changed
+//   node scripts/make-video.mjs --new      makes every story that is not done yet
+//   node scripts/make-video.mjs --list     prints all stories as JSON, for the window of scripts/bulk.ps1
+//   node scripts/make-video.mjs <name> --app    makes this one and prints progress that the window can read
 //   node scripts/make-video.mjs <name> --cover [--seed 8] [--keep]    only the cover, for the writer
 // Everything it makes goes into the folder of the story: <name>.mp4 and cover.jpg, and its notes into sound/.
 import { spawn, spawnSync } from "node:child_process";
@@ -26,6 +28,9 @@ process.chdir(fileURLToPath(new URL("..", import.meta.url)));
 const REMOTION = "node_modules/@remotion/cli/remotion-cli.js";
 /** The Python that setup makes ignores settings from outside. This makes every Python behave like that one. */
 const STRICT = ["-I", "-u", "-X", "utf8"];
+/** The window of scripts/bulk.ps1 reads lines that start with @step, @bar and @warn. */
+const APP = process.argv.includes("--app");
+const LIST = process.argv.includes("--list");
 const stop = (text) => {
   console.log(`\n${text}`);
   process.exit(1);
@@ -33,12 +38,18 @@ const stop = (text) => {
 const json = (path) => JSON.parse(readFileSync(path, "utf8"));
 
 if (!existsSync(REMOTION)) stop('Double-click "1 - SETUP (once)" first.');
-syncStories();
+if (!LIST) syncStories();
 
 const markOf = (paths) => {
   const hash = createHash("sha256");
   for (const path of paths) hash.update(readFileSync(path));
   return hash.digest("hex");
+};
+
+/** What someone said about a story by hand: "done", "not done" or nothing. Not in git, so a pull never changes it. */
+const markedBy = (folder) => {
+  const file = `${folder}/sound/marked.txt`;
+  return existsSync(file) ? readFileSync(file, "utf8").trim() : "";
 };
 
 const stories = readdirSync("stories")
@@ -64,14 +75,60 @@ const stories = readdirSync("stories")
     const cover = existsSync(`${folder}/cover.json`) ? `${folder}/cover.json` : null;
     const finished = plan.finished === true;
     const missing = parts.find((path) => !existsSync(path));
-    if (missing) return { name, missing, changed, finished };
-    const mark = markOf([...parts, ...(cover ? [cover] : [])]);
     const video = `${folder}/${name}.mp4`;
+    const marked = markedBy(folder);
+    // Done stays done, also when a pull changes the story afterwards: "edited" only tells about it
+    const ready = marked ? marked === "done" : existsSync(video);
+    if (missing) return { name, missing, changed, finished, video, marked, ready };
+    const mark = markOf([...parts, ...(cover ? [cover] : [])]);
     const done = `${folder}/sound/done.txt`;
-    const ready = existsSync(video) && existsSync(done) && readFileSync(done, "utf8") === mark;
-    return { name, folder, source, info, cover, mark, done, video, changed, finished, ready };
+    const edited = existsSync(video) && existsSync(done) && readFileSync(done, "utf8") !== mark;
+    return {
+      name,
+      folder,
+      source,
+      info,
+      cover,
+      mark,
+      done,
+      video,
+      changed,
+      finished,
+      ready,
+      marked,
+      edited,
+    };
   })
   .sort((a, b) => (b.changed ?? 0) - (a.changed ?? 0) || a.name.localeCompare(b.name));
+if (LIST) {
+  // When each story came into git, newest first. A file date would be the moment of the pull.
+  const added = new Map();
+  const args =
+    "-c core.quotepath=off log --no-renames --diff-filter=A --format=@%ct --name-only -- stories";
+  let time = 0;
+  for (const line of (spawnSync("git", args.split(" "), { encoding: "utf8" }).stdout ?? "").split(
+    "\n",
+  ))
+    if (line.startsWith("@")) time = Number(line.slice(1));
+    else {
+      const name = line.match(/^stories\/(.+)\/shots\.json$/)?.[1];
+      if (name && !added.has(name)) added.set(name, time);
+    }
+  const rows = stories.map(
+    ({ name, cover, missing, ready, finished, video, marked, edited, changed }) => ({
+      name,
+      title: cover ? json(cover).title.join(" ") : "",
+      missing: missing ?? "",
+      made: existsSync(video) ? statSync(video).mtime.toISOString() : "",
+      added: Math.round(added.get(name) ?? changed / 1000),
+      marked: marked === "done",
+      edited: edited === true,
+      state: finished ? "finished" : ready ? "ready" : missing ? "missing" : "new",
+    }),
+  );
+  console.log(JSON.stringify(rows));
+  process.exit(0);
+}
 if (!stories.length)
   stop('There is no story yet. In GitHub Desktop press "Fetch origin", then "Pull".');
 
@@ -83,7 +140,7 @@ const choose = async () => {
       : missing
         ? `cannot be made, ${missing} is missing`
         : ready
-          ? "already made"
+          ? "done"
           : "NEW";
     console.log(`  ${i + 1}. ${name.padEnd(30)} ${state}`);
   });
@@ -126,6 +183,11 @@ const clock = (seconds) =>
 /** One line that fills up. The percent is also in the window title, so it can be seen on the taskbar. */
 const bar = (share, note) => {
   const percent = Math.floor(Math.min(1, share) * 100);
+  if (APP) {
+    const news = `@bar ${percent} ${note}`;
+    if (news !== bar.last) console.log((bar.last = news));
+    return;
+  }
   const full = Math.round(Math.min(1, share) * 30);
   const line = `  [${"█".repeat(full)}${"░".repeat(30 - full)}] ${String(percent).padStart(3)}%  ${note}`;
   if (process.stdout.isTTY)
@@ -179,7 +241,7 @@ const makeSound = async ({ name, source }) => {
   console.log();
   const check = log.match(/^Check: (.*)$/m)?.[1];
   if (check && check !== "nothing found")
-    console.log(`  Listen to this when it is ready: ${check}`);
+    console.log(`${APP ? "@warn" : " "} Listen to this when it is ready: ${check}`);
 };
 
 let site;
@@ -257,6 +319,8 @@ const makeCover = async ({ name, folder }, { seed, keep } = {}) => {
       console.log(
         `\n  The image model did not work, so the cover shows the 3D scene instead. Send a picture of this:\n${log.trim().split("\n").slice(-4).join("\n")}`,
       );
+      if (APP)
+        console.log("@warn The cover shows the plain 3D scene: the image model did not work.");
       art = scene;
     } else if (keep) copyFileSync(painted, kept);
   }
@@ -339,7 +403,7 @@ if (!list.length)
   stop(
     wanted && wanted !== "--new"
       ? `The folder stories\\${wanted} has no finished story in it. In GitHub Desktop press "Pull".`
-      : "Nothing is new. All videos are already made.",
+      : "Nothing is new. All stories are done.",
   );
 
 for (const { name, missing } of list)
@@ -352,7 +416,12 @@ const spoken = list.filter((story) => story.source);
 const covered = list.filter((story) => story.cover);
 const steps = [spoken.length, covered.length, 1].filter(Boolean).length;
 let step = 0;
-const heading = (text) => console.log(`\n=== STEP ${++step} of ${steps}: ${text} ===`);
+const heading = (text) => {
+  step += 1;
+  console.log(
+    APP ? `@step ${step} ${steps} ${text}` : `\n=== STEP ${step} of ${steps}: ${text} ===`,
+  );
+};
 
 if (spoken.length) heading("voices, music and effects");
 for (const story of spoken) {
@@ -392,6 +461,7 @@ for (const { name, folder, info, cover, mark, done, video } of list) {
     stop(`The old ${video} is open in another program. Close it and try again.`);
   }
   writeFileSync(done, mark);
+  rmSync(`${folder}/sound/marked.txt`, { force: true });
   console.log(
     `\nREADY in ${Math.max(1, Math.round((Date.now() - from) / 60000))} min. In the folder stories\\${name}:\n  ${name}.mp4   the video`,
   );
@@ -402,5 +472,5 @@ for (const { name, folder, info, cover, mark, done, video } of list) {
   if (voice.credit && !text.includes(voice.credit))
     console.log(`\nPut this line in every post:\n${voice.credit}`);
 }
-if (process.platform === "win32" && !process.env.NO_OPEN)
+if (process.platform === "win32" && !APP && !process.env.NO_OPEN)
   spawnSync("explorer.exe", [list.length === 1 ? `stories\\${list[0].name}` : "stories"]);

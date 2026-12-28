@@ -19,7 +19,17 @@ EVERY VIDEO
    It speaks the voices, paints the cover, then draws the video.
 4. When it says READY, everything to post is in that same folder:
      the video (.mp4), cover.jpg, and post.txt with title and description.
-   ("2 - MAKE VIDEO" in the main folder shows a list and can make all new ones.)
+
+MANY VIDEOS, ONE AFTER ANOTHER
+1. Close games, browsers and other heavy programs.
+2. Double-click "3 - MAKE MANY VIDEOS" in the main folder. A window opens.
+   Press "Update" to get the newest stories. GitHub Desktop is not needed for that.
+3. Click the stories in the order you want, or press "Choose all new". Press Start.
+   While it works you can still add stories, or take waiting ones out.
+4. A green tick means done, and it stays after an update. "Mark done" sets it by
+   hand, for a story that was made before. "Unmark" takes it away.
+5. If one story fails, the window says why and goes on with the next one. The PC
+   stays awake until all are finished.
 
 BEFORE POSTING
 Listen to the whole video once, and look at the cover.

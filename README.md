@@ -5,7 +5,7 @@ A script becomes voices with feeling, music and effects, then a 3D block-charact
 | Who | Does | With |
 |---|---|---|
 | Writer's PC | story, feelings, sounds, camera shots, cover idea, post texts | Claude Code and the two skills |
-| Render PC | voices, sound mix, cover, video | `1 - SETUP (once).bat`, then `MAKE VIDEO.bat` in a story |
+| Render PC | voices, sound mix, cover, video | `1 - SETUP (once).bat`, then `MAKE VIDEO.bat` in a story, or `3 - MAKE MANY VIDEOS.bat` for a queue |
 
 On the render PC, start with `READ ME FIRST.txt`.
 
@@ -41,6 +41,7 @@ Shots are tied to spoken lines ("line 3", "end of line 3") and not to seconds, s
 | Acting, cameras, checks of a plan | `src/story/` |
 | Setup, with fixed versions and checksums | `setup/`, `package-lock.json` |
 | The program behind MAKE VIDEO | `scripts/make-video.mjs`, `scripts/story.py` |
+| The window that makes many stories one after another | `scripts/bulk.ps1` |
 | Painting the cover | `scripts/cover_art.py`, its title in `src/story/Cover.tsx` |
 
 ## Map: what setup downloads on the render PC (not in git)

@@ -87,6 +87,7 @@ Remotion renders React to video; Three.js (via `@remotion/three` and React Three
 1. `voice-and-sound`: script to finished sound. Its engine, tunes and effects are in `sound/`. `sound/app` is a copy from `F:\AI-Instagram\Roblox-Video-Setup`; only its sound part is used here.
 2. `story-video`: finished sound to shots, cover and post texts.
 3. Each story is one folder, `stories/<name>/`. A friend pulls it and double-clicks its `MAKE VIDEO.bat` (`scripts/make-video.mjs`), which makes the voices, the cover (`scripts/cover_art.py`) and the video in that folder. `public/stories/` is a copy made by `scripts/sync-stories.mjs`: never edit it.
+   `3 - MAKE MANY VIDEOS.bat` opens a window (`scripts/bulk.ps1`, WPF in Windows PowerShell, ASCII only) that runs `make-video.mjs <name> --app` for one story after another and reads its `@step`, `@bar` and `@warn` lines. A story is done when its .mp4 exists, or as `sound/marked.txt` says (set by hand in the window, not in git). A later edit of the story does not undo that.
 4. Shots of such a story use `line` and `at`, never `start`: voice lengths differ a little between PCs.
 5. Models are in `models/audio` (Higgs TTS 3) and `models/image` (FLUX.2 klein), put there by `1 - SETUP (once).bat` and not in git. `sound/local.json` says what this PC uses. Every download in `setup/` has a fixed version and a checksum: keep it so.
 
