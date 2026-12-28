@@ -53,6 +53,7 @@ A sound from `voice-and-sound` is marked `"mixed": true` in `public/voice/made/<
 - Two big faces at most, one strange thing, the threat behind them. Use `close` or `medium` for one person and `group` for two, because the other cameras cut off the second one.
 - `title`: 2 to 4 words on one or two short lines, white then yellow. `part` may be empty.
 - `paint`, in English: only what is added or changed (light, weather, the strange thing). With two people, describe each one ("the scared boy with the green hat, and the laughing blond boy with the red hoodie"), or the painter may draw the same one twice. The program itself already says to keep the characters, to leave the top calm for the title, and to write no letters.
+- Everybody must be visible down to the chest, with nothing touching the head: from a head behind a counter the painter makes a second person, and from a lamp above it a hat. A winking face can lose its eyes, open eyes stay.
 - `PY cover <name>` paints it here in about two minutes; then look at `stories/<name>/cover.jpg`, also as small as a thumbnail. Not good: `--seed 8`, then write the best number into `cover.json`. Another PC can paint it slightly differently, so once the user likes one, run it with `--keep`: that sends this exact picture along.
 - The voices, the cover and a render each need the graphics card: one at a time.
 
@@ -101,11 +102,11 @@ A sound from `voice-and-sound` is marked `"mixed": true` in `public/voice/made/<
 - **place** (optional): `hallway` (school, the default) · `village` (a street from a river up to an old castle) · `room` (inside the houses, with **spot** `bedroom` (default) `bed` `mayor` `kitchen`)
 - **place** `town` (the series town, Thiruvananthapuram): **spot** `station` (default) `terminal` `board`; camera `sign` with an empty cast reads the rule board, whose words are `rule` at the top of the plan; `"frozen": true` (night only) stops time: everybody turns to ice. A person with `"frozen": true` is ice too. `"people": false` empties the streets. No walking or running there. Looks `unni`, `appu`, `oldMan`, `amma` (sari), `police`; holding `watch`. Giants: `"grow": 4, "far": 12` on a person plus the camera `giant` puts them on the road, with a normal person (`"turn": 2.7`, looking up) in front to show the size; `"grow": [1, 4]` grows during the shot. Without `far`, or in any other camera, the picture zooms out and the size is lost. `stories/03-kallam-parayaruth/` is the example. `group` at the spot `board` hides the writing under the caption: use `sign`. `lookBehind` hides the face in close shots.
 - **place** `outdoors`: **spot** `lane` (default: Kerala houses, red walls, palms) or `beach` (boats, sea) · **place** `room`, spots `home` (Kerala living room with a WiFi router), `hall` (wedding feast) and `bus` (inside a moving bus) · **place** `moon`. `"people": false` empties the lane and the beach. Change the place within a story and between stories: the user does not want every story on the town square. The rule board stays the link.
-- More looks: `uncle` (glasses, mundu), `shopMan` (lungi), `conductor` (khaki, bag), `aunty` (pink sari), `unniMustache`. More actions: `eat` `doze` (with the face `sleepy`; not in `close`) `scrub` `crow` (rooster) `dance` `float` (moon). Holding: `tea` `phone`.
+- More looks: `uncle` (glasses, mundu), `shopMan` (lungi), `conductor` (khaki, bag), `aunty` (pink sari), `unniMustache`. More actions: `eat` `doze` (with the face `sleepy`; not in `close`) `scrub` `crow` (rooster) `dance` `float` (moon). Holding: `tea` `phone` `sock` `broom`. Looks `thief` (mask) and `appuPlaster` (broken leg), actions `sweep` (with the broom) and `hopOnOne`.
 - **time**: `morning` `night`, and everywhere but in the hallway also `storm` (rain; each `thunder` sound also flashes lightning)
 - Village only: **spot** `street` (default) `door` `river` `castle` · **flood** 0 to 1, where 1 is knee-high water in the street and 3.4 is a huge wave (empty cast only) · **house** `purple` (default) `blue` `green` `pink` picks the front door in the `door` spot · **door** 0 closed to 1 open, in the `door` spot. Write `[0, 1]` to change flood or door during the shot. Walking and running work only in the street.
 - Village and rooms: **door** and **shake** (`true` makes the doors rattle)
-- **props** (optional): `[{ "prop": "chair", "x": 2.3, "z": 0.4, "turn": -0.7 }]`, with `chair`, `backpack`, `clothesline` (washing between two posts, about `"z": -1.6`), `feast` (table with banana leaves, `"z": 1.35`, the person stands behind it), `sweets` `money` `dishes` (heaps, `"z": 1.5`), `teaStall` (`"z": -1.9`), `busStop`, or `comment` (a card, needs `"text"`, `"z": 1.7`, use the camera `full`). `"size"` makes one bigger or smaller. Stories 06 to 12 show them all (11 is only on the PC of the writer)
+- **props** (optional): `[{ "prop": "chair", "x": 2.3, "z": 0.4, "turn": -0.7 }]`, with `chair`, `backpack`, `clothesline` (washing between two posts, about `"z": -1.6`), `feast` (table with banana leaves, `"z": 1.35`, the person stands behind it), `sweets` `money` `dishes` (heaps, `"z": 1.5`), `teaStall` (`"z": -1.9`), `busStop`, `laundry` (heap, `"z": 1.7`), `podium` (stand with microphones, `"z": 1.25, "size": 0.72`), `pothole` (with a duck, `"z": 2`), `policeLine` (nine policemen, `"z": -3.4`), or `comment` (a card, needs `"text"`, `"z": 1.7`, use the camera `full`). `"size"` makes one bigger or smaller. Stories 06 to 12 show them all (11 and 13 are only on the PC of the writer)
 - **sound**: `schoolBell` `lockerSlam` `pageTurn` `lightSwitch` `lightsOut` `lampBuzz` `thunder` `heartbeat` `whoosh` `whip` `knockOne` `knockThree` `knockPounding` `doorOpen` `rain` `river` `waterCrash`. Footsteps, night wind, storm rain and the river at its spot are added automatically. Everything gets quieter under the voice by itself, so volumes of 0.6 to 1 are right.
 
 ## Directing
@@ -117,6 +118,63 @@ A sound from `voice-and-sound` is marked `"mixed": true` in `public/voice/made/<
 - **Keep the story continuous.** The same name is always the same look. Once the lights go out, stay in `night` until something in the story brings the light back.
 - **Put a sound on the word that causes it**, using the printed word times. One or two per shot are enough. Leave quiet moments quiet.
 - **Open strongly**, because viewers decide in the first two seconds, and end on the main character or the whole group.
+
+## Holding attention
+
+The user approved this style on 28 December 2026 with `13-oru-kodi-chaya` (49 s, 13 lines, 22 shots). Use it for every new story. Its files are only on the PC of the writer, so the pattern is written out here. No views have been counted yet: when the user has numbers from a post, change these rules by them. The studies named below measured brains, eyes and ads in a lab, not Reels.
+
+| Part | Seconds in the example | What happens |
+|---|---|---|
+| Hook | 0 to 3 | The narrator cannot believe the claim himself: "What?! One crore for this tea?!" The object fills the first picture. |
+| Proof | 3.5 to 6 | A second line makes it stranger ("And still there is a line!") and stops there, with about a second of silence. |
+| Question | 6 to 8.5 | A person thinks for half a second, then asks what the viewer asks, in one short sentence. |
+| Small jokes | 9 to 22 | Wrong guesses, then a test: gulp, silence, one tear, a big laugh. |
+| Question again | 22.5 to 26 | The same question, riser, silence. |
+| Answer | 26 to 40 | A warm answer that is true to the hook. The place changes with it: gray to rain and warm lamps. |
+| Last joke | 41 to 49 | Somebody spoils the warm moment and returns to the claim ("I owe you the ten rupees"), scratch, silence, sad trombone, everybody's faces. |
+
+- **Bold claim about an everyday thing, then pay it back.** Length 30 to 55 seconds. A smaller payoff or joke every 5 to 8 seconds, the answer in the last quarter to third. Suspense went with more viewing on Twitch (Kaplan) and tense scenes narrow the attention (Bezdek 2015); curiosity goes with activity in the reward areas of the brain (Gruber 2014).
+- **Keep the promise.** The first picture must really happen in the story. No fake endings.
+- **Let people react before they speak.** Give the line before a `pause` of about 1.1 and start the shot early with `"after": -0.65`: the face thinks, then the voice comes.
+- **Give a silent feeling its own shot.** A face on `"at": "end"`, then a closer one with `"after": 1.2`, says more than a line about it.
+- **Riser, then silence, then the big moment.** In `story.json`: `{"at": "end", "sfx": "riser", "vol": 0.45, "ends": 1}` on the line before, with `"hush": ["end", 1]` and a `"pause"` of 0.8 to 1.2. At most two risers in a story. The longest silences belong to the big reaction and the last joke. A rising sound makes people alert (Bach 2008).
+- **The light tells the story.** Start cold and empty, let color, rain and lamps come with the answer.
+- **Something in the background to discover,** such as the seller who plays with the policeman's phone while the policeman is busy.
+- **Highlight one object.** `"highlight": { "x": 0.5, "y": 0.7, "z": 2.3, "size": 0.85 }` on a shot: a ring closes around it while the rest gets darker for about a second. x and z as in `props`, y is the height, `from` the second it begins. Once or twice per story, on the thing that carries the answer. Check it on the sheet.
+- **Strong words.** `"strong": ["കോടി"]` at the top of `shots.json`: these words get their own big red caption. Two to four per story, exactly as they are spoken.
+- **A real surprise every 3 to 5 seconds,** not only a new angle: eyes go to what they did not expect (Itti and Baldi 2009). Calm steps between the jokes: a rise in joy kept viewers of ads better than constant joy (Teixeira 2012).
+- **Known, but new.** Keep the people, the voice and the kind of story, and change the place, the object and the kind of joke. Never the same joke twice in a row (Redden 2008).
+
+## Making a new story with the user
+
+This order worked, because each step is cheap to change and the next one is not:
+
+1. Idea and hook, then only the Malayalam lines, to read and feel. Wait for a yes.
+2. A new place: one picture of it first. Few or no people, then the people in it.
+3. `--plan` and a storyboard of every shot (`PY sheet`). Fix, show, wait for a yes.
+4. Voices and video here for a first try of something new; otherwise the friend makes them after the push.
+5. Change only what the user names and keep everything else as it is, also the recordings (see `voice-and-sound`).
+
+Push only when the user says so.
+
+## The tea shop, exact places and free cameras
+
+`"place": "teaShop"` (`src/sets/TeaShop.tsx`) is the level of detail the user wants for new places. `stories/13-oru-kodi-chaya/shots.json` on the PC of the writer is the example. What makes it work: many small real things, wear and stains, warm lamps against cold light, a camera at eye height, a blurred background.
+
+- `"shop"`: `mood` 0 (cold, gray, lamps off) to 1 (rain, warm lamps), or `[0, 1]` to change it in the shot; `front` `things` `empty` `bench`; `tea` false when somebody holds the famous glass; `phones` `table` `bench` `counter`; `board` the words on the black board, `[]` takes it down when it would be behind the captions.
+- `"at": [x, height, z]` on a person: an exact place. Behind the counter `[-2.05, 0.5, -2.55]`, on the bench `[-2.75 | -0.95 | 1.2 | 2.95, 0.8, 0.45]`. With `at` for everybody a shot may have 7 people.
+- `"view": { "from", "look", "fov", "push" }`: an exact camera, for sets where the calculated one does not fit. Keep faces below the captions (upper 27 % of the picture).
+- `"after": 1` next to `line` and `at`: so many seconds later.
+- Actions: `scroll` (lost in the `phone`), `sip`, `bench`, `benchLaugh`, `benchAsk` (hand up), all with `tea`.
+
+## Amma's house
+
+`"place": "ammaHouse"` (`src/sets/AmmaHouse.tsx`), `"time": "night"`, always with `view` and `at`. `stories/14-biscuit-tin/shots.json` is the example, and it is in git.
+
+- `"home"`: `mood` 0 (moonlight) to 1 (warm lamp), or `[0, 1]`; `lid` of the tin 0 to 1, or `[0, 1]`: it opens toward the camera, hides what is inside and lights up the face behind it; `contents: true` shows needles and thread, for a camera from above; `tin` false or `[x, y, z]` in somebody's arms, with `tilt`; `shirt` `[x, y, z]`, the little mended shirt; `biscuits: true` opens the rice pot.
+- People: behind the table `[0, 0.35, -1.55]`, in front of it z 1 to 2, outside the window `[-3.4, 1.15, -6.2]`, at the rice pot `[3.6, 0, -1.9]`.
+- Actions: `hug` `peek` (hands on the lid) `heart` (hand on the pocket) `show` (the shirt) `bars` (at the window) `munch` (sits and eats, with `biscuit`). Look `policeMended`: red stitches on the pocket.
+- Eyes of the `thief` need a face with round eyes (`happy`, `sad`, `angry`): his mask covers laughing eyes and hearts.
 
 ## When the story needs something new
 

@@ -1,6 +1,7 @@
-import { random } from "remotion";
+import { random, useCurrentFrame, useVideoConfig } from "remotion";
 import { useMemo } from "react";
 import { Block } from "../components/Block";
+import { BlockCharacter } from "../components/BlockCharacter";
 import { ball, box, merge, type Parts, Solid, tube } from "../components/solid";
 import { feastTable } from "../sets/Kerala";
 import { Chair } from "../sets/Room";
@@ -105,6 +106,70 @@ const Feast = () => (
   <Solid geometry={useMemo(() => feastTable(7.6, [-2.9, 0, 2.9]), [])} roughness={0.6} />
 );
 
+const LaundryHeap = made(() => [
+  ...heap("laundry", { count: 90, wide: 2.9, high: 1.5 }, (i, at, turn) => [
+    box(
+      [1.15, 0.2, 0.8],
+      ["#5fa8e0", "#f4efe6", "#e2492f", "#ffc21f", "#3fa593", "#8f5bd6"][i % 6],
+      at,
+      turn,
+      0.08,
+    ),
+  ]),
+]);
+const Podium = made(() => [
+  box([2.3, 2.3, 1.1], "#7a4a2a", [0, 1.15, 0], undefined, 0.08),
+  box([2.6, 0.2, 1.4], "#a56a3c", [0, 2.35, 0], undefined, 0.06),
+  box([1.7, 1.4, 0.08], "#f0c040", [0, 1.2, 0.56], undefined, 0.05),
+  box([1.5, 1.2, 0.1], "#1f8f87", [0, 1.2, 0.58], undefined, 0.05),
+  ...[-0.55, 0, 0.55].flatMap((x, i) => [
+    tube([0.035, 0.035, 0.7], "#2b2f3a", [x, 2.7, 0.1], [0.25, 0, 0]),
+    ball(0.15, ["#e2312f", "#2b2f3a", "#2f8fe0"][i], [x, 3.08, 0.2]),
+  ]),
+]);
+/** Broken asphalt around muddy water, with a rubber duck on it */
+const Pothole = made(() => [
+  tube([1.95, 2.1, 0.12], "#4a4039", [0, 0.05, 0], undefined, 11),
+  tube([1.6, 1.6, 0.06], "#7d5a3a", [0, 0.1, 0], undefined, 32),
+  ...many(13).map((i) => {
+    const a = (i / 13) * Math.PI * 2;
+    return box(
+      [0.5, 0.2, 0.36],
+      "#5b5049",
+      [Math.cos(a) * 1.85, 0.14, Math.sin(a) * 1.85],
+      [0, i * 1.3, 0.2],
+      0.06,
+    );
+  }),
+  ball(0.42, "#ffd02e", [0.2, 0.36, 0.3]),
+  ball(0.27, "#ffd02e", [0.36, 0.84, 0.42]),
+  box([0.26, 0.1, 0.24], "#ff8a1f", [0.5, 0.8, 0.66], [0, 0.6, 0], 0.03),
+  ball(0.05, "#17181f", [0.32, 0.92, 0.68]),
+]);
+/** Two rows of policemen who search the washing for a sock */
+const PoliceLine = () => {
+  const t = useCurrentFrame() / useVideoConfig().fps;
+  return [-4.2, -2.1, 0, 2.1, 4.2, -3.1, -1, 1, 3.1].map((x, i) => {
+    const s = Math.sin(t * (5 + (i % 3)) + i * 2);
+    return (
+      <group key={x} position={[x, 0, i < 5 ? 0 : -2.2]}>
+        <BlockCharacter
+          look="police"
+          expression={(["confused", "scared", "surprised"] as const)[i % 3]}
+          holding={i % 2 ? undefined : "sock"}
+          headTurn={s * 0.35}
+          headNod={0.12}
+          lean={0.08}
+          rightArm={[-0.75, 0, -0.12]}
+          rightElbow={[-0.75 + s * 0.15, 0, 0]}
+          leftArm={[-0.75 + s * 0.25, 0, 0.1]}
+          leftElbow={[-0.8, 0, 0]}
+        />
+      </group>
+    );
+  });
+};
+
 /** Long comments get two lines of about the same length */
 const inTwo = (text: string) => {
   const words = text.split(" ");
@@ -145,6 +210,11 @@ export const PROPS = {
   sweets: SweetHeap,
   money: MoneyHeap,
   dishes: DishHeap,
+  laundry: LaundryHeap,
+  /** Speaker's stand with microphones. The speaker stands behind it: about z 1.2 */
+  podium: Podium,
+  pothole: Pothole,
+  policeLine: PoliceLine,
   teaStall: () => (
     <>
       <StallFrame />
@@ -205,6 +275,37 @@ export const PROPS = {
           ))}
         </group>
       ))}
+    </group>
+  ),
+  /** Big poster of a missing sock. Looks best alone, in the camera "wide". */
+  sockPoster: () => (
+    <group>
+      {[-1.5, 1.5].map((x) => (
+        <Block key={x} size={[0.2, 5.4, 0.2]} color="#6b4430" position={[x, 2.7, -0.15]} />
+      ))}
+      <Block size={[3.7, 4.3, 0.16]} color="#fff3d6" position={[0, 3.3, 0]} radius={0.06} />
+      <Sign
+        lines={[{ text: "കാണാനില്ല!", size: 1 }]}
+        size={[3.4, 0.95]}
+        position={[0, 4.85, 0.1]}
+        ink="#ffffff"
+        paper="#e0202e"
+        glow={0.12}
+      />
+      <group position={[-0.15, 2.55, 0.2]} scale={1.35}>
+        <Block size={[0.62, 1.35, 0.3]} color="#f4efe6" fabric position={[0, 0.72, 0]} />
+        <Block size={[1.1, 0.52, 0.3]} color="#e2312f" fabric position={[0.24, 0.02, 0]} />
+        {[0.6, 0.93, 1.26].map((y) => (
+          <Block key={y} size={[0.65, 0.16, 0.33]} color="#e2312f" fabric position={[0, y, 0]} />
+        ))}
+      </group>
+      <Sign
+        lines={[{ text: "1 SOCK", size: 1 }]}
+        size={[2.6, 0.6]}
+        position={[0, 1.62, 0.1]}
+        ink="#17181f"
+        paper="#fff3d6"
+      />
     </group>
   ),
   chair: Chair,

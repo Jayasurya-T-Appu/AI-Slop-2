@@ -58,6 +58,10 @@ Remotion renders React to video; Three.js (via `@remotion/three` and React Three
 
 - `<Outdoors spot="lane" | "beach" time people />` (`src/sets/Outdoors.tsx`), with `OUTDOOR_STAGES[time]`: a lane between Kerala houses, and a beach. `<Moon />` with `MOON_STAGE` is in `Kerala.tsx`. All use `<CameraRig far={420}>`.
 
+- `<TeaShop mood front tea phones board />` (`src/sets/TeaShop.tsx`), with `<Stage {...teaShopStage(mood)}>` and `<CameraRig far={420}>`: Kerala tea shop, from cold and gray (`mood` 0) to rain with warm lamps (1). Preview it with the `TeaShop` and `TeaShopPeople` compositions.
+
+- `<AmmaHouse mood lid tin contents shirt biscuits />` (`src/sets/AmmaHouse.tsx`), with `<Stage {...ammaHouseStage(mood)}>` and `<CameraRig far={420}>`: living room of an old Kerala house at night, from moonlight (`mood` 0) to warm lamps (1). Preview it with the `AmmaHouse` still (`view`: `room` `tin` `inside` `pot` `person`).
+
 ## Reference look (close shots)
 
 - Template: `src/videos/HallwayPortrait.tsx`. Low camera (y about 3), fov 32 to 38, strong background blur, `<Dust>`, `time="morning" | "night"`.

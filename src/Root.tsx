@@ -1,3 +1,6 @@
+import { AmmaHouseView } from "./videos/AmmaHouseView";
+import { TeaShopPeople } from "./videos/TeaShopPeople";
+import { TeaShopView } from "./videos/TeaShopView";
 import { TownView } from "./videos/TownView";
 import type { TownSpot, TownTime } from "./sets/Town";
 import { VillageView } from "./videos/VillageView";
@@ -194,6 +197,28 @@ export const Root = () => (
         door: 0,
         high: false,
       }}
+    />
+    <Still
+      id="TeaShopPeople"
+      component={TeaShopPeople}
+      width={1080}
+      height={1920}
+      defaultProps={{ scene: "sip" as "sip" | "together" }}
+    />
+    <Still
+      id="AmmaHouse"
+      component={AmmaHouseView}
+      width={1080}
+      height={1920}
+      defaultProps={{ mood: 0, view: "room" }}
+    />
+    <Composition
+      id="TeaShop"
+      component={TeaShopView}
+      width={1080}
+      height={1920}
+      fps={FPS}
+      durationInFrames={3 * FPS}
     />
     <Composition
       id="Town"

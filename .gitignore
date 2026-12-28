@@ -32,8 +32,9 @@ public/voice/test.*
 public/voice/third-knock-opening.*
 /stories/zz-*/
 
-# Made on the PC of the writer, so only its name is in stories/made-elsewhere.json
+# Made on the PC of the writer, so only their names are in stories/made-elsewhere.json
 /stories/11-vazhi-chodikkaruth/
+/stories/13-oru-kodi-chaya/
 
 # Recordings that stay on the PC of the writer
 /public/voice/third-knock.*

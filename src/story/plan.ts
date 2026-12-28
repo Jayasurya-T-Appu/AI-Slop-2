@@ -2,14 +2,16 @@ import { staticFile } from "remotion";
 import { type Expression, FACES } from "../components/Faces";
 import { type LookName, LOOKS } from "../components/looks";
 import { SOUNDS } from "../components/sounds";
-import type { Voice } from "../components/Voice";
+import { bare, type Voice } from "../components/Voice";
 import { type HeldName, HELD } from "../components/BlockCharacter";
+import type { HomePlan } from "../sets/AmmaHouse";
 import type { OutdoorSpot } from "../sets/Outdoors";
 import type { RoomSpot } from "../sets/Room";
 import type { TownSpot } from "../sets/Town";
 import type { VillageHouse, VillageSpot, VillageTime } from "../sets/Village";
 import { type ActionName, ACTIONS, SPEED } from "./acting";
 import { type CameraName, CAMERAS } from "./cameras";
+import type { HighlightPlan } from "./Highlight";
 import { type PropName, PROPS } from "./props";
 
 export type Actor = {
@@ -24,6 +26,8 @@ export type Actor = {
   grow?: number | [number, number];
   /** Stands this much further back than the others. In the town 12 is on the road: the place for a giant. */
   far?: number;
+  /** Stands exactly here, in units of the set: [x, height, z]. For the tea shop, where people are behind a counter or on a bench. */
+  at?: [number, number, number];
   /** Turned to ice, in the middle of the action */
   frozen?: boolean;
 };
@@ -38,19 +42,41 @@ export type Shot = {
   /** Films from the other side */
   flip?: boolean;
   /** Where it happens. "hallway" when left out. */
-  place?: "hallway" | "village" | "room" | "town" | "outdoors" | "moon";
+  place?: "hallway" | "village" | "room" | "town" | "outdoors" | "moon" | "teaShop" | "ammaHouse";
   /** Which part of the village ("street" when left out), room ("bedroom"), town ("station") or outdoors ("lane") */
   spot?: VillageSpot | RoomSpot | TownSpot | OutdoorSpot;
   /** Town at night: time has stopped. People and traffic are ice, the lamps are dim. */
   frozen?: boolean;
   /** Town and outdoors: without people and traffic when false */
   people?: boolean;
+  /** An exact camera instead of the calculated one, in units of the set. `camera` still names the kind of shot. */
+  view?: {
+    from: [number, number, number];
+    look: [number, number, number];
+    fov?: number;
+    /** How far it moves in during the shot, as a part of the distance. Below 0 it moves out. */
+    push?: number;
+  };
+  /** Only for the place "teaShop" */
+  shop?: {
+    /** 0 is cold and gray, 1 is rain with warm lamps. Two numbers change it during the shot. */
+    mood?: number | [number, number];
+    front?: "things" | "empty" | "bench";
+    /** The famous glass on the counter */
+    tea?: boolean;
+    phones?: "table" | "bench" | "counter";
+    board?: string[];
+  };
+  /** Only for the place "ammaHouse" */
+  home?: HomePlan;
   /** Which door the village spot "door" shows, by its color. "purple" when left out. */
   house?: VillageHouse;
   /** Somebody pounds on the doors: they rattle */
   shake?: boolean;
   /** Things on the floor. x is to the right, z toward the camera. */
   props?: { prop: PropName; x: number; z?: number; turn?: number; size?: number; text?: string }[];
+  /** A ring around one object while the rest gets darker, for about a second. x and z as in `props`, y is the height. */
+  highlight?: HighlightPlan;
   /** "storm" does not exist in the hallway */
   time: VillageTime;
   /** Village: 0 is dry, 1 is knee-high water in the street. Two numbers change it during the shot. */
@@ -65,13 +91,20 @@ export type Shot = {
 /**
  * In a plan, a shot has a `start` in seconds, or follows a spoken line: `line` counts from 1, and `at` is 0 (the default)
  * for its first word, 0.5 for its middle, or "end" for the moment its words stop. Shots with `line` still fit when
- * the voices are made again and are a little longer or shorter.
+ * the voices are made again and are a little longer or shorter. `after` waits that many seconds more.
  */
-type PlannedShot = Omit<Shot, "start"> & { start?: number; line?: number; at?: number | "end" };
+type PlannedShot = Omit<Shot, "start"> & {
+  start?: number;
+  line?: number;
+  at?: number | "end";
+  after?: number;
+};
 export type Plan = {
   /** Already posted: "Enter" in MAKE VIDEO leaves it out */
   finished?: boolean;
   voice: string;
+  /** Words that get their own big red caption: one to four in a story, the ones that carry a joke */
+  strong?: string[];
   /** What the rule board in the town says, in one or two lines */
   rule?: string;
   format: "tall" | "wide";
@@ -147,14 +180,12 @@ export const loadCover = async (name: string) => {
 /** Works out when each shot starts. scripts/story.py has the same rule in `starts_of`. */
 const withStarts = (shots: PlannedShot[], sentences: Sentence[]) => {
   let before = -Infinity;
-  return shots.map(({ line, at = 0, ...shot }, i): Shot => {
+  return shots.map(({ line, at = 0, after = 0, ...shot }, i): Shot => {
     const said = line === undefined ? undefined : sentences[line - 1];
     if (line !== undefined && !said) throw new Error(`shot ${i + 1}: there is no line ${line}`);
     // The cut comes just before the word, as an editor would do it
     const start = said
-      ? at === "end"
-        ? said.end + 0.1
-        : said.start + at * (said.end - said.start) - 0.12
+      ? after + (at === "end" ? said.end + 0.1 : said.start + at * (said.end - said.start) - 0.12)
       : (shot.start ?? 0);
     before = i === 0 ? 0 : line === undefined ? start : Math.max(start, before + 0.4);
     return { ...shot, start: Math.round(before * 1000) / 1000 };
@@ -162,8 +193,8 @@ const withStarts = (shots: PlannedShot[], sentences: Sentence[]) => {
 };
 
 const findProblems = (
-  { format, shots, speakers = {} }: Plan,
-  { seconds, mixed, sentences = [] }: StoryVoice,
+  { format, shots, speakers = {}, strong = [] }: Plan,
+  { seconds, mixed, sentences = [], words = [] }: StoryVoice,
 ) => {
   const problems: string[] = [];
   const timing: string[] = [];
@@ -173,6 +204,9 @@ const findProblems = (
   };
   if (!["tall", "wide"].includes(format)) problems.push('format must be "tall" or "wide"');
   for (const look of Object.values(speakers).flat()) known("speakers", "look", look, LOOKS);
+  for (const word of strong)
+    if (!words.some(({ text }) => bare(text) === bare(word)))
+      problems.push(`strong: nobody says "${word}"`);
   if (shots[0]?.start !== 0) problems.push("the first shot must start at 0");
 
   shots.forEach((shot, i) => {
@@ -188,6 +222,8 @@ const findProblems = (
       town: 1,
       outdoors: 1,
       moon: 1,
+      teaShop: 1,
+      ammaHouse: 1,
     });
     known(where, "time", shot.time, {
       morning: 1,
@@ -213,7 +249,7 @@ const findProblems = (
     const room =
       place === "hallway" || (place === "village" && (shot.spot ?? "street") === "street");
     const empty = !shot.cast.length && ["wide", "sign"].includes(shot.camera);
-    if ((!shot.cast.length && !empty) || shot.cast.length > 4)
+    if ((!shot.cast.length && !empty) || shot.cast.length > (shot.cast.every((a) => a.at) ? 7 : 4))
       problems.push(`${where}: needs 1 to 4 people. Only a wide or sign shot may be empty.`);
     if (new Set(shot.cast.map((a) => a.look)).size < shot.cast.length)
       problems.push(`${where}: the same person is in the cast twice`);
@@ -250,7 +286,8 @@ const findProblems = (
       before.camera === shot.camera &&
       before.focus === shot.focus &&
       before.place === shot.place &&
-      before.spot === shot.spot
+      before.spot === shot.spot &&
+      JSON.stringify(before.view) === JSON.stringify(shot.view)
     )
       problems.push(
         `${where}: same camera and focus as the shot before, so the cut looks like a glitch`,

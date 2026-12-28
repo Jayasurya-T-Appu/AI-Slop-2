@@ -22,6 +22,13 @@ All tags: the `TAGS` list in `sound/app/make_video.py`. Anything else is refused
 
 **Pauses are punctuation:** comma 0.25 s, full stop, `?` and `!` 0.45 s, `...` 0.5 s, `<|prosody:pause|>` in `say` 0.7 s, long_pause 1.2 s. Write a comma where a person breathes.
 
+**What the user liked and disliked** (story `13-oru-kodi-chaya`, December 2026):
+
+- The first line is played big: the narrator is shocked himself, `"[surprised] [shouts] എന്ത്?! ... രൂപയോ?!"`, not a calm fact.
+- A laugh is a line of its own: `"text": "ഹ ഹ ഹ ഹാാാ!"`, `"say": "<|sfx:laughter|>ഹ ഹ ഹ ഹാാാ!"`, `emotion:elation`. The words follow as the next line.
+- Tears are a soft sound of water, never a crying voice.
+- A question stays one short sentence. A pause of about 1.1 before a new person speaks.
+
 ## 2. The curve
 
 Good narration changes over the whole story, not only inside a line: calm, loud, calm, loud, soft. Mark it before choosing tags. Longest pauses (`"pause": 1.2` to `1.7`) sit right before the biggest event and before the last line, about `0.8` to `1` after a joke. All other pauses are automatic: leave `pause` out.
@@ -45,6 +52,9 @@ Rules:
 - Two to three sounds on a big line, none on many others. If every line has a sound, none is special.
 - Four to six music stops a minute, before a joke or a scare: `"hush": ["end", 1]` or `"bgm": 0`.
 - Not the same sound twice in a row.
+- `trumpet` is an elephant, not a sad trumpet. For a joke that fails: scratch, a second of silence, sad trombone (`kadam` in `stories/13-oru-kodi-chaya/make_sounds.py`; `siptears` there is the gulp with the water).
+- `"ends": 1` lets a long sound stop exactly at its `at`, for a silence that hits on the word. Rain under the last lines works this way (`rainbed` there).
+- Silence at the start of a sound file is cut off. For "one second of nothing, then the crunch" write `{"at": 1, "sfx": "crunch", "ends": 1}` on the last line and set its `pause` to one second plus the length of the sound.
 - Tune by the main feeling: sneaking `tiptoe`, chase `street`, sunny `ukulele`, giant or fight `phonk`, dark leave `tune` out.
 
 **A sound is missing?** Build it with `scripts/sound_kit.py` (metal, wood, creak, swish, thump, moving tones, noise). Say that it is built in code and nobody has heard it yet. Something natural that code cannot do (animals, real voices of a crowd): look for a CC0 recording, name the size and licence, ask before downloading.

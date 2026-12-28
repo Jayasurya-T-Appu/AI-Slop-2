@@ -15,11 +15,14 @@ import { Village, VILLAGE_STAGES, villageGround, type VillageSpot } from "../set
 import { Town, TOWN_STAGES, type TownSpot } from "../sets/Town";
 import { Moon, MOON_STAGE } from "../sets/Kerala";
 import { OUTDOOR_STAGES, type OutdoorSpot, Outdoors } from "../sets/Outdoors";
+import { AmmaHouse, ammaHouseStage } from "../sets/AmmaHouse";
+import { TeaShop, teaShopStage } from "../sets/TeaShop";
 import { Room, type RoomSpot, roomStage } from "../sets/Room";
 import { act, FACE_FROM_ACTION, SPEED } from "./acting";
 import { CAMERAS, frameShot } from "./cameras";
 import { Drips, drawProp } from "./props";
 import type { Plan, Shot, StoryVoice } from "./plan";
+import { Highlight } from "./Highlight";
 import { blinkOf, speechOf } from "./life";
 import { linesOf, talkOf } from "./talking";
 
@@ -57,6 +60,21 @@ const during = (value: number | [number, number] | undefined, t: number) => {
   });
 };
 
+/** The camera of a shot with a `view`: it stands where the plan says, and moves in a little */
+const freeView = (
+  { from, look, fov = 37, push = 0.05 }: NonNullable<Shot["view"]>,
+  progress: number,
+) => {
+  const near = 1 - push * progress;
+  const position = from.map((v, i) => look[i] + (v - look[i]) * near) as [number, number, number];
+  return {
+    position,
+    lookAt: look,
+    fov,
+    distance: Math.hypot(...position.map((v, i) => v - look[i])),
+  };
+};
+
 export type StoryProps = {
   name: string;
   /** Also stops for shots that are too short or too long */
@@ -77,7 +95,9 @@ export const Story = ({ plan, voice }: StoryProps) => {
   return (
     <AbsoluteFill style={{ backgroundColor: "#0c1c52" }}>
       <Picture shots={shots} voice={voice} rule={plan.rule} speakers={plan.speakers} />
-      <WithVoice voice={voice}>{voice.mixed ? null : <StorySounds shots={shots} />}</WithVoice>
+      <WithVoice voice={voice} strong={plan.strong}>
+        {voice.mixed ? null : <StorySounds shots={shots} />}
+      </WithVoice>
     </AbsoluteFill>
   );
 };
@@ -109,10 +129,13 @@ export const Picture = ({
   const town = shot.place === "town";
   const moon = shot.place === "moon";
   const outdoors = shot.place === "outdoors";
+  const teaShop = shot.place === "teaShop";
+  const ammaHouse = shot.place === "ammaHouse";
+  const mood = during((ammaHouse ? shot.home : shot.shop)?.mood, t);
   const spot = (shot.spot ?? "street") as VillageSpot;
   const roomSpot = (shot.spot ?? "bedroom") as RoomSpot;
   const behind = "behind" in CAMERAS[shot.camera];
-  const marks = MARKS[Math.max(0, shot.cast.length - 1)];
+  const marks = MARKS[Math.min(MARKS.length, Math.max(1, shot.cast.length)) - 1];
   /** The camera makes room for the biggest size in the shot */
   const most = (a: Shot["cast"][number]) => LOOKS[a.look].size * Math.max(...[a.grow ?? 1].flat());
   // Big people need more space beside them
@@ -125,7 +148,7 @@ export const Picture = ({
     const speed = SPEED[actor.action] ?? 0;
     // Walkers arrive at their mark at the end of the shot, or leave it when seen from behind.
     const travel = behind ? -speed * t : -speed * (shot.length - t);
-    const [mark, z] = marks[i];
+    const [mark, z] = marks[Math.min(i, marks.length - 1)];
     // Leaves room for the door to swing open
     const x = mark * spacing + doorShift;
     const carried = actor.action === "carried";
@@ -134,7 +157,12 @@ export const Picture = ({
       STAGE_Z + (carried ? 0.2 - run * (shot.length - t) : z + travel) - (actor.far ?? 0);
     const y = (village ? villageGround(spot, placeZ) : 0) + (carried ? 0.95 : 0);
     const turn = actor.turn ?? mark * -0.05;
-    return { ...actor, x, y, z: placeZ, turn, offset: i + shot.index * 1.7 };
+    const offset = i + shot.index * 1.7;
+    if (actor.at) {
+      const [ax, ay, az] = actor.at;
+      return { ...actor, x: ax, y: ay, z: az, turn, offset };
+    }
+    return { ...actor, x, y, z: placeZ, turn, offset };
   });
   const focus = people.find((p) => p.look === shot.focus) ??
     people[0] ?? { x: 0, y: 0, z: STAGE_Z, look: "hero" as const, action: "idle" as const };
@@ -145,7 +173,7 @@ export const Picture = ({
   const front = Math.max(focus.z, ...people.map((p) => p.z));
   // Lying under the bed, his face is near the floor
   const lower = sitting ? -0.6 : focus.action === "hide" ? -2.1 : 0;
-  const { distance, ...camera } = frameShot({
+  const framed = frameShot({
     camera: shot.camera,
     target: [
       (wholeCast ? doorShift : shot.camera === "wide" ? focus.x * 0.5 : focus.x) + doorSide,
@@ -164,20 +192,26 @@ export const Picture = ({
     flip: shot.flip ?? false,
   });
 
+  const { distance, ...camera } = shot.view ? freeView(shot.view, progress) : framed;
+
   const night = shot.time !== "morning";
-  const stage = moon
-    ? { ...MOON_STAGE }
-    : outdoors
-      ? OUTDOOR_STAGES[shot.time]
-      : town
-        ? TOWN_STAGES[shot.frozen ? "frozen" : shot.time]
-        : village
-          ? VILLAGE_STAGES[shot.time]
-          : room
-            ? { ...roomStage(shot.time), ...(shot.spot === "bus" && !night ? BUS_SKY : {}) }
-            : night
-              ? HALLWAY_NIGHT_STAGE
-              : HALLWAY_STAGE;
+  const stage = teaShop
+    ? teaShopStage(mood)
+    : ammaHouse
+      ? ammaHouseStage(mood)
+      : moon
+        ? { ...MOON_STAGE }
+        : outdoors
+          ? OUTDOOR_STAGES[shot.time]
+          : town
+            ? TOWN_STAGES[shot.frozen ? "frozen" : shot.time]
+            : village
+              ? VILLAGE_STAGES[shot.time]
+              : room
+                ? { ...roomStage(shot.time), ...(shot.spot === "bus" && !night ? BUS_SKY : {}) }
+                : night
+                  ? HALLWAY_NIGHT_STAGE
+                  : HALLWAY_STAGE;
   // Lightning: the picture lights up twice, quickly, at each thunder
   const thunders = [
     ...shots.flatMap((s) => (s.sounds ?? []).filter((x) => x.sound === "thunder").map((x) => x.at)),
@@ -194,159 +228,196 @@ export const Picture = ({
   const flood = during(shot.flood, t);
   // Everyone near the focus stays sharp; only the hall behind them melts.
   const depth = Math.min(8, Math.max(0, ...people.map((p) => camera.lookAt[2] - p.z)));
+  const mark = shot.highlight;
   return (
-    <Stage
-      key={`${shot.place}-${shot.time}-${shot.frozen ?? false}`}
-      {...stage}
-      exposure={stage.exposure * (1 + flash * (room ? 0.35 : 1.1))}
-      blur={
-        village || town || moon || outdoors
-          ? // The village is much deeper than the hallway, and should stay readable
-            { from: distance + depth + 4, to: distance + depth + 60, strength: 3 }
-          : room
-            ? { from: distance + depth + 5, to: distance + depth + 40, strength: 2 }
-            : {
-                from: distance + depth + 1.6,
-                to: distance + depth + 16,
-                strength: shot.camera === "wide" ? 3 : 6,
-              }
-      }
-      subject={distance}
-    >
-      <CameraRig {...camera} far={village || town || moon || outdoors ? 420 : 100} />
-      {moon ? (
-        <Moon />
-      ) : outdoors ? (
-        <Outdoors
-          time={shot.time}
-          spot={(shot.spot ?? "lane") as OutdoorSpot}
-          people={shot.people}
+    <>
+      <Stage
+        key={`${shot.place}-${shot.time}-${shot.frozen ?? false}`}
+        {...stage}
+        exposure={stage.exposure * (1 + flash * (room ? 0.35 : 1.1))}
+        blur={
+          teaShop || ammaHouse
+            ? { from: distance + 3, to: distance + 45, strength: 2 }
+            : village || town || moon || outdoors
+              ? // The village is much deeper than the hallway, and should stay readable
+                { from: distance + depth + 4, to: distance + depth + 60, strength: 3 }
+              : room
+                ? { from: distance + depth + 5, to: distance + depth + 40, strength: 2 }
+                : {
+                    from: distance + depth + 1.6,
+                    to: distance + depth + 16,
+                    strength: shot.camera === "wide" ? 3 : 6,
+                  }
+        }
+        subject={distance}
+      >
+        <CameraRig
+          {...camera}
+          far={village || town || moon || outdoors || teaShop || ammaHouse ? 420 : 100}
         />
-      ) : town ? (
-        <Town
-          time={shot.time}
-          spot={(shot.spot ?? "station") as TownSpot}
-          rule={rule}
-          people={shot.people}
-          frozen={shot.frozen}
-        />
-      ) : village ? (
-        <Village
-          time={shot.time}
-          spot={spot}
-          flood={flood}
-          door={during(shot.door, t)}
-          house={shot.house}
-          shake={shot.shake}
-        />
-      ) : room ? (
-        <Room spot={roomSpot} time={shot.time} door={during(shot.door, t)} shake={shot.shake} />
-      ) : (
-        <Hallway time={night ? "night" : "morning"} />
-      )}
-      {town ? (
-        // The same light as in TownView.tsx
-        night ? (
-          <HeroLight
-            edge={shot.frozen ? "#a9dcff" : "#a9c8ff"}
-            edgePower={shot.frozen ? 2300 : 1500}
-            warmPower={shot.frozen ? 950 : 620}
+        {teaShop ? (
+          <TeaShop {...shot.shop} mood={mood} />
+        ) : ammaHouse ? (
+          <AmmaHouse {...shot.home} mood={mood} lid={during(shot.home?.lid, t)} />
+        ) : moon ? (
+          <Moon />
+        ) : outdoors ? (
+          <Outdoors
+            time={shot.time}
+            spot={(shot.spot ?? "lane") as OutdoorSpot}
+            people={shot.people}
           />
+        ) : town ? (
+          <Town
+            time={shot.time}
+            spot={(shot.spot ?? "station") as TownSpot}
+            rule={rule}
+            people={shot.people}
+            frozen={shot.frozen}
+          />
+        ) : village ? (
+          <Village
+            time={shot.time}
+            spot={spot}
+            flood={flood}
+            door={during(shot.door, t)}
+            house={shot.house}
+            shake={shot.shake}
+          />
+        ) : room ? (
+          <Room spot={roomSpot} time={shot.time} door={during(shot.door, t)} shake={shot.shake} />
         ) : (
-          <HeroLight edge="#fff0d0" edgePower={900} warmPower={0} />
-        )
-      ) : night && !moon ? (
-        <spotLight
-          position={[-6, 9, 13]}
-          color="#ffc58a"
-          intensity={room ? 420 : village || outdoors ? 620 : 900}
-          angle={0.42}
-          penumbra={1}
-          castShadow
-          shadow-mapSize={[2048, 2048]}
-          shadow-normalBias={0.03}
-          shadow-radius={6}
+          <Hallway time={night ? "night" : "morning"} />
+        )}
+        {teaShop ? (
+          // Soft light on the faces
+          <spotLight
+            position={[-4, 7, 14]}
+            color={mood > 0.5 ? "#ffc58a" : "#eef4ff"}
+            intensity={420 - mood * 90}
+            angle={0.62}
+            penumbra={1}
+          />
+        ) : ammaHouse ? (
+          <spotLight
+            position={[-4, 7, 14]}
+            color={mood > 0.5 ? "#ffddb8" : "#bccfff"}
+            intensity={560 - mood * 210}
+            angle={0.62}
+            penumbra={1}
+          />
+        ) : town ? (
+          // The same light as in TownView.tsx
+          night ? (
+            <HeroLight
+              edge={shot.frozen ? "#a9dcff" : "#a9c8ff"}
+              edgePower={shot.frozen ? 2300 : 1500}
+              warmPower={shot.frozen ? 950 : 620}
+            />
+          ) : (
+            <HeroLight edge="#fff0d0" edgePower={900} warmPower={0} />
+          )
+        ) : night && !moon ? (
+          <spotLight
+            position={[-6, 9, 13]}
+            color="#ffc58a"
+            intensity={room ? 420 : village || outdoors ? 620 : 900}
+            angle={0.42}
+            penumbra={1}
+            castShadow
+            shadow-mapSize={[2048, 2048]}
+            shadow-normalBias={0.03}
+            shadow-radius={6}
+          />
+        ) : null}
+        {(shot.props ?? []).map(({ prop, x, z = 0, turn = 0, size = 1, text }, i) => {
+          return (
+            <group key={i} position={[x, 0, STAGE_Z + z]} rotation={[0, turn, 0]} scale={size}>
+              {drawProp(prop, text)}
+            </group>
+          );
+        })}
+        {people.map(({ look, action, face, holding, frozen, grow, x, y, z, turn, offset }) => {
+          const talk = frozen ? undefined : talkOf(look, now, beat, voice, speakers);
+          const lines = linesOf(look, voice, speakers).filter(
+            (line) => line.start < shot.start + shot.length && line.end > shot.start,
+          );
+          const before = shots[shot.index - 1]?.cast.find((a) => a.look === look);
+          const mood = face ?? FACE_FROM_ACTION[action];
+          const pose = frozen
+            ? act(action, { t: 0.7, offset, beat: 0, speech: 1 })
+            : act(
+                action,
+                // Someone without a line in this shot may stand for the narrator
+                { t, offset, beat, speech: lines.length ? speechOf(now, lines) : 1 },
+                mood,
+                before?.action === action,
+              );
+          // Speakers nod with their words, and listeners now and then
+          const nod =
+            frozen || action === "talk" || action === "point" || SPEED[action]
+              ? 0
+              : talk
+                ? beat * 0.06
+                : word && action === "idle"
+                  ? Math.max(0, Math.sin(now * 2.1 + offset * 2)) ** 6 * 0.1
+                  : 0;
+          // Bystanders glance at whoever the shot is about.
+          const glance =
+            frozen ||
+            look === focus.look ||
+            pose.headTurn === undefined ||
+            SPEED[action] ||
+            action === "lookBehind"
+              ? 0
+              : Math.sign(focus.x - x) * 0.4;
+          return (
+            <group
+              key={look}
+              position={action === "hide" ? [x, 0.85, z - 1.7] : [x, y, z]}
+              scale={grow === undefined ? 1 : during(grow, t)}
+              rotation={action === "hide" ? [Math.PI / 2, 0, 0] : [0, behind ? Math.PI : turn, 0]}
+            >
+              <FrostContext.Provider value={frozen ?? false}>
+                <BlockCharacter
+                  look={look}
+                  {...pose}
+                  blink={frozen ? 0 : Math.max(pose.blink ?? 0, blinkOf(now, look))}
+                  headNod={(pose.headNod ?? 0) + nod}
+                  headTurn={(pose.headTurn ?? 0) + (behind ? -glance : glance)}
+                  expression={
+                    face ?? (FACE_FROM_ACTION[action] as Expression) ?? pose.expression ?? "happy"
+                  }
+                  holding={holding}
+                  talk={talk}
+                />
+              </FrostContext.Provider>
+              {LOOKS[look].dripping ? (
+                <group scale={LOOKS[look].size}>
+                  <Drips t={now} puddle={!flood && !SPEED[action]} />
+                </group>
+              ) : null}
+            </group>
+          );
+        })}
+        {/* The town has its own dust */}
+        {town || moon || teaShop ? null : (
+          <Dust
+            center={[camera.lookAt[0], 3.2, camera.lookAt[2] + 1]}
+            size={[11, 6, 5]}
+            color={night ? "#bcd0ff" : "#fff3d8"}
+          />
+        )}
+      </Stage>
+      {mark ? (
+        <Highlight
+          at={[mark.x, mark.y, STAGE_Z + (mark.z ?? 0)]}
+          size={mark.size ?? 0.8}
+          t={t - (mark.from ?? 0.25)}
+          camera={camera}
         />
       ) : null}
-      {(shot.props ?? []).map(({ prop, x, z = 0, turn = 0, size = 1, text }, i) => {
-        return (
-          <group key={i} position={[x, 0, STAGE_Z + z]} rotation={[0, turn, 0]} scale={size}>
-            {drawProp(prop, text)}
-          </group>
-        );
-      })}
-      {people.map(({ look, action, face, holding, frozen, grow, x, y, z, turn, offset }) => {
-        const talk = frozen ? undefined : talkOf(look, now, beat, voice, speakers);
-        const lines = linesOf(look, voice, speakers).filter(
-          (line) => line.start < shot.start + shot.length && line.end > shot.start,
-        );
-        const before = shots[shot.index - 1]?.cast.find((a) => a.look === look);
-        const mood = face ?? FACE_FROM_ACTION[action];
-        const pose = frozen
-          ? act(action, { t: 0.7, offset, beat: 0, speech: 1 })
-          : act(
-              action,
-              // Someone without a line in this shot may stand for the narrator
-              { t, offset, beat, speech: lines.length ? speechOf(now, lines) : 1 },
-              mood,
-              before?.action === action,
-            );
-        // Speakers nod with their words, and listeners now and then
-        const nod =
-          frozen || action === "talk" || action === "point" || SPEED[action]
-            ? 0
-            : talk
-              ? beat * 0.06
-              : word && action === "idle"
-                ? Math.max(0, Math.sin(now * 2.1 + offset * 2)) ** 6 * 0.1
-                : 0;
-        // Bystanders glance at whoever the shot is about.
-        const glance =
-          frozen ||
-          look === focus.look ||
-          pose.headTurn === undefined ||
-          SPEED[action] ||
-          action === "lookBehind"
-            ? 0
-            : Math.sign(focus.x - x) * 0.4;
-        return (
-          <group
-            key={look}
-            position={action === "hide" ? [x, 0.85, z - 1.7] : [x, y, z]}
-            scale={grow === undefined ? 1 : during(grow, t)}
-            rotation={action === "hide" ? [Math.PI / 2, 0, 0] : [0, behind ? Math.PI : turn, 0]}
-          >
-            <FrostContext.Provider value={frozen ?? false}>
-              <BlockCharacter
-                look={look}
-                {...pose}
-                blink={frozen ? 0 : blinkOf(now, look)}
-                headNod={(pose.headNod ?? 0) + nod}
-                headTurn={(pose.headTurn ?? 0) + (behind ? -glance : glance)}
-                expression={
-                  face ?? (FACE_FROM_ACTION[action] as Expression) ?? pose.expression ?? "happy"
-                }
-                holding={holding}
-                talk={talk}
-              />
-            </FrostContext.Provider>
-            {LOOKS[look].dripping ? (
-              <group scale={LOOKS[look].size}>
-                <Drips t={now} puddle={!flood && !SPEED[action]} />
-              </group>
-            ) : null}
-          </group>
-        );
-      })}
-      {/* The town has its own dust */}
-      {town || moon ? null : (
-        <Dust
-          center={[camera.lookAt[0], 3.2, camera.lookAt[2] + 1]}
-          size={[11, 6, 5]}
-          color={night ? "#bcd0ff" : "#fff3d8"}
-        />
-      )}
-    </Stage>
+    </>
   );
 };
 

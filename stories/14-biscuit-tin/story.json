@@ -1,0 +1,241 @@
+{
+ "title": "എല്ലാവരെയും കരയിച്ച ബിസ്കറ്റ് ടിൻ",
+ "language": "ml",
+ "tune": "tiptoe",
+ "look": "studio",
+ "sets": true,
+ "sound": "wide",
+ "captions": "word",
+ "captionY": 0.73,
+ "music": {
+  "volume": 0
+ },
+ "voice": {
+  "style": "talk",
+  "seed": 7,
+  "tempo": 1.0,
+  "flow": "natural",
+  "narrator": "blox-machan"
+ },
+ "characters": {
+  "unni": {
+   "pos": [
+    -2,
+    4
+   ],
+   "voice": 0
+  },
+  "appu": {
+   "pos": [
+    2,
+    4
+   ],
+   "voice": -2.5
+  },
+  "amma": {
+   "pos": [
+    0,
+    4
+   ],
+   "voice": 3
+  },
+  "police": {
+   "pos": [
+    1,
+    4
+   ],
+   "voice": -3.5
+  },
+  "thief": {
+   "pos": [
+    3,
+    4
+   ],
+   "voice": -1.5
+  }
+ },
+ "lines": [
+  {
+   "text": "[surprised] [shouts] എന്ത്?!",
+   "en": "What?!",
+   "pause": 0.5,
+   "bgm": 0,
+   "do": [
+    {
+     "at": "end",
+     "sfx": "boom",
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "text": "[surprised] ഈ ബിസ്കറ്റിന്റെ ടിന്ന് തുറന്നവരെല്ലാം കരയുമെന്നോ?",
+   "en": "Everyone who opens this biscuit tin cries?",
+   "pause": 0.55,
+   "bgm": 0
+  },
+  {
+   "text": "[serious] കള്ളൻ പോലും കരയും.",
+   "en": "Even a thief cries.",
+   "pause": 1.1,
+   "bgm": 0,
+   "do": [
+    {
+     "at": 0,
+     "sfx": "heart",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "by": "unni",
+   "text": "[curious] ഈ ടിന്നിൽ എന്താ ഉള്ളത്?",
+   "en": "What is in this tin?",
+   "pause": 0.35
+  },
+  {
+   "by": "appu",
+   "text": "[scared] പ്രേതമാണോ?",
+   "en": "Is it a ghost?",
+   "pause": 0.25
+  },
+  {
+   "by": "amma",
+   "text": "[angry] ഏയ്, തൊടരുത്.",
+   "en": "Hey, do not touch it.",
+   "pause": 0.6,
+   "bgm": 0,
+   "do": [
+    {
+     "at": 0,
+     "sfx": "sting",
+     "vol": 0.5
+    },
+    {
+     "at": "end",
+     "sfx": "gasp",
+     "vol": 0.45
+    }
+   ]
+  },
+  {
+   "by": "police",
+   "text": "[angry] [shouts] മാറി നിൽക്ക്!",
+   "en": "Stand back!",
+   "pause": 0.4,
+   "do": [
+    {
+     "at": "end",
+     "sfx": "boom",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "by": "police",
+   "text": "[angry] [deep] ഞാൻ തുറക്കാം!",
+   "en": "I will open it!",
+   "pause": 3.6,
+   "hush": [
+    "end",
+    1
+   ],
+   "do": [
+    {
+     "at": "end",
+     "sfx": "lidtears",
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "by": "police",
+   "text": "[calm] [slow] എന്റെ കുട്ടിക്കാലം... ഓർമ്മ വന്നു.",
+   "en": "It reminded me of my childhood.",
+   "pause": 0.9,
+   "bgm": 0,
+   "do": [
+    {
+     "at": "end",
+     "sfx": "lidclose",
+     "vol": 0.45
+    }
+   ]
+  },
+  {
+   "by": "unni",
+   "text": "[confused] അമ്മേ, സത്യം പറ! ഇതിൽ എന്താ?",
+   "en": "Amma, tell the truth! What is in it?",
+   "pause": 1.5,
+   "hush": [
+    "end",
+    1
+   ],
+   "do": [
+    {
+     "at": "end",
+     "sfx": "lidopen",
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "by": "unni",
+   "text": "[surprised] സൂചിയും നൂലും?!",
+   "en": "Needle and thread?!",
+   "pause": 1.0,
+   "do": [
+    {
+     "at": "end",
+     "sfx": "scratch",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "by": "thief",
+   "text": "[angry] ഇരുപത് വീട്ടിൽ കയറി! എല്ലാ ടിന്നിലും ഇതു തന്നെ!",
+   "en": "I broke into twenty houses! The same in every tin!",
+   "pause": 0.5
+  },
+  {
+   "by": "amma",
+   "text": "[loving] ബിസ്കറ്റ് ഒരു ദിവസം കൊണ്ട് തീരും. എന്നാൽ ഈ നൂൽ കൊണ്ടാണ് നിന്റെ കുട്ടിക്കാലം മുഴുവനും ഞാൻ തുന്നിയത്.",
+   "en": "Biscuits are gone in a day. But with this thread I stitched your whole childhood.",
+   "pause": 1.1,
+   "bgm": 0,
+   "do": [
+    {
+     "at": 0,
+     "sfx": "musicbox",
+     "vol": 0.3
+    }
+   ]
+  },
+  {
+   "by": "unni",
+   "text": "[confused] അപ്പോ... ബിസ്കറ്റ് എവിടെ?",
+   "en": "Then where are the biscuits?",
+   "pause": 0.4,
+   "bgm": 0.5
+  },
+  {
+   "by": "amma",
+   "text": "[playful] അത് അരിപ്പാത്രത്തിൽ ഒളിപ്പിച്ചു!",
+   "en": "I hid them in the rice pot!",
+   "pause": 4.1,
+   "hush": [
+    "end",
+    1
+   ],
+   "do": [
+    {
+     "at": 1,
+     "sfx": "crunch",
+     "vol": 0.9,
+     "ends": 1
+    }
+   ]
+  }
+ ]
+}

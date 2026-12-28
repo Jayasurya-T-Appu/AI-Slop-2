@@ -17,6 +17,9 @@ const idle = ({ t, offset }: Moment): Pose => ({
   scarfSwing: Math.sin(t * 1.6 + offset) * 0.04,
 });
 
+const SEATED = { hip: -1.5, knee: 1.4, slide: 0.35 };
+const ACTIONS_BENCH = (m: Moment): Pose => ACTIONS.bench(m);
+
 /** What a character can do in a shot. Add new ones here. */
 export const ACTIONS = {
   idle,
@@ -250,6 +253,144 @@ export const ACTIONS = {
     leftLeg: { hip: -0.35 + Math.sin(m.t * 1.3) * 0.15, knee: 0.45 },
     rightLeg: { hip: 0.1 - Math.sin(m.t * 1.3) * 0.15, knee: 0.35 },
   }),
+  /** Jumps on one leg, the other one is broken */
+  hopOnOne: (m: Moment): Pose => {
+    const up = Math.max(0, Math.sin(m.t * 7 + m.offset));
+    return {
+      ...idle(m),
+      hop: up * 0.16,
+      stretch: 0.97 + up * 0.05,
+      sway: 0.05 + Math.sin(m.t * 3.5 + m.offset) * 0.06,
+      leftLeg: { hip: -0.55, knee: 0.1, ankle: 0.1 },
+      leftArm: [-0.2, 0, 0.9 + up * 0.3],
+      rightArm: [-0.2, 0, -0.9 - up * 0.3],
+    };
+  },
+  /** Sweeps from side to side. Holds the "broom". */
+  sweep: (m: Moment): Pose => {
+    const s = Math.sin(m.t * 5.5 + m.offset);
+    return {
+      ...idle(m),
+      twist: s * 0.34,
+      lean: 0.1,
+      headNod: 0.1,
+      headTurn: -s * 0.2,
+      rightArm: [-0.75, 0, 0.12],
+      rightElbow: [-0.75, 0, 0],
+      leftArm: [-0.95, 0, -0.3],
+      leftElbow: [-0.75, 0, 0],
+    };
+  },
+  /** Lost in the phone: holds it in front of the face, and the thumb scrolls. Holds the "phone". */
+  scroll: (m: Moment): Pose => ({
+    ...idle(m),
+    headTurn: 0,
+    headNod: 0.14 + Math.sin(m.t * 1.1 + m.offset) * 0.03,
+    lean: 0.05,
+    blink: 0.3,
+    rightArm: [-0.95, 0, 0.2],
+    rightElbow: [-0.95 + Math.max(0, Math.sin(m.t * 5 + m.offset)) * 0.05, 0, 0.6],
+  }),
+  /** Lifts the glass to the mouth, and stays there. Holds the "tea". */
+  sip: (m: Moment): Pose => {
+    const up = Math.min(1, m.t / 0.45);
+    const eased = up * up * (3 - 2 * up);
+    return {
+      ...idle(m),
+      headTurn: 0,
+      headNod: -0.12 * eased,
+      rightArm: [-0.55 - eased * 0.75, 0, -0.1 + eased * 0.4],
+      rightElbow: [-1.15 + eased * 0.35, 0, 0.25 + eased * 0.4],
+    };
+  },
+  /** Sits on a bench with a glass in the hand. With the face "laughing" the whole body shakes. */
+  bench: (m: Moment): Pose => ({
+    ...idle(m),
+    sway: Math.sin(m.t * 1.3 + m.offset) * 0.04,
+    headNod: -0.04 + m.beat * m.speech * 0.08,
+    leftLeg: { ...SEATED, ankle: Math.sin(m.t * 3 + m.offset) * 0.12 },
+    rightLeg: { ...SEATED, ankle: -Math.sin(m.t * 3 + m.offset) * 0.12 },
+    rightArm: [-0.55 - m.beat * m.speech * 0.12, 0, -0.1],
+    rightElbow: [-1.15, 0, 0.25],
+  }),
+  benchLaugh: (m: Moment): Pose => {
+    const shake = Math.sin(m.t * 15 + m.offset);
+    return { ...ACTIONS_BENCH(m), headNod: -0.13 + shake * 0.035, lean: shake * 0.015 };
+  },
+  /** On the bench, with one hand up like in school */
+  benchAsk: (m: Moment): Pose => ({
+    ...ACTIONS_BENCH(m),
+    leftArm: [0, 0, 2.55 + Math.sin(m.t * 5) * 0.06],
+    leftElbow: [0, 0, 0.25],
+    headTilt: 0.1,
+  }),
+  /** Both arms around something in front of the chest */
+  hug: (m: Moment): Pose => ({
+    sway: Math.sin(m.t * 1.6 + m.offset) * 0.02,
+    headTilt: 0.14,
+    headNod: 0.16 + Math.sin(m.t * 7) * 0.015,
+    leftArm: [-0.82, 0, -0.41],
+    rightArm: [-0.8, 0, 0.42],
+    leftElbow: [-0.27, 0, 0.02],
+    rightElbow: [-0.3, 0, -0.04],
+  }),
+  /** Both hands on a lid, looks down into it */
+  peek: (m: Moment): Pose => ({
+    sway: Math.sin(m.t * 1.3 + m.offset) * 0.012,
+    lean: 0.08,
+    headNod: 0.2,
+    leftArm: [-0.9, 0, -0.23],
+    rightArm: [-0.9, 0, 0.23],
+    leftElbow: [-0.59, 0, -0.07],
+    rightElbow: [-0.58, 0, 0.07],
+  }),
+  /** Left hand on the pocket over the heart */
+  heart: (m: Moment): Pose => {
+    const up = Math.min(1, m.t / 0.5);
+    const k = up * up * (3 - 2 * up);
+    return {
+      ...idle(m),
+      headNod: 0.1,
+      headTurn: 0.08,
+      leftArm: [-0.63 * k, 0, 0.14 - 0.65 * k],
+      leftElbow: [-0.38 * k, 0, -0.06 * k],
+    };
+  },
+  /** Holds something wide in front of the chest with both hands, and looks down at it */
+  show: (m: Moment): Pose => ({
+    sway: Math.sin(m.t * 1.3 + m.offset) * 0.014,
+    headNod: 0.13 + m.beat * m.speech * 0.05,
+    headTilt: 0.07,
+    leftArm: [-0.85, 0, -0.21],
+    rightArm: [-0.85, 0, 0.21],
+    leftElbow: [-1.05, 0, -0.35],
+    rightElbow: [-1.05, 0, 0.35],
+  }),
+  /** Holds on to the bars of a window */
+  bars: (m: Moment): Pose => ({
+    ...idle(m),
+    lean: 0.04 + m.beat * m.speech * 0.05,
+    headTilt: Math.sin(m.t * 3.1) * 0.06,
+    headNod: m.beat * m.speech * 0.08,
+    leftArm: [-1.57, 0, -0.13],
+    rightArm: [-1.55, 0, 0.18],
+    leftElbow: [-0.91, 0, -0.17],
+    rightElbow: [-0.95, 0, 0.11],
+  }),
+  /** Sits on the floor and eats with the right hand */
+  munch: (m: Moment): Pose => {
+    const up = (0.5 - 0.5 * Math.cos(m.t * 6.5)) ** 1.5;
+    return {
+      ...idle(m),
+      headNod: -0.02 + Math.abs(Math.sin(m.t * 9)) * 0.05,
+      leftLeg: { ...SEATED, knee: 0.05, out: 0.25 },
+      rightLeg: { ...SEATED, knee: 0.05, out: 0.25 },
+      rightArm: [-1.15 - up * 0.55, 0, 0.1 + up * 0.4],
+      rightElbow: [-0.85 - up * 0.3, 0, 0],
+      leftArm: [-0.55, 0, 0.1],
+      leftElbow: [-0.8, 0, 0],
+    };
+  },
   /** Holds something up in the right hand */
   hold: (m: Moment): Pose => ({
     ...idle(m),
@@ -281,4 +422,6 @@ export const FACE_FROM_ACTION: Partial<Record<ActionName, string>> = {
   thrown: "surprised",
   hide: "scared",
   carried: "surprised",
+  scroll: "confused",
+  benchLaugh: "laughing",
 };

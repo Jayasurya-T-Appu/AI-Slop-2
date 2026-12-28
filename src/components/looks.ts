@@ -48,6 +48,12 @@ export type Look = {
   bag?: boolean;
   /** Coat that reaches the shins */
   longCoat?: boolean;
+  /** Broken leg in white plaster */
+  plaster?: boolean;
+  /** Black band around the eyes */
+  mask?: boolean;
+  /** Pocket sewn on again by hand, with red thread */
+  mended?: boolean;
   /** Water drips off the clothes */
   dripping?: boolean;
   hat?: string;
@@ -329,6 +335,32 @@ export const LOOKS = makeLooks({
     hatBand: "#f0c040",
     size: 1.1,
   },
+  /** The policeman whose mother mended his uniform */
+  policeMended: {
+    colors: {
+      skin: "#a4683f",
+      cheek: "#b9543f",
+      hair: "#1d1718",
+      hairLight: "#2c2325",
+      coat: "#c2a26c",
+      coatDark: "#9c7f4e",
+      scarf: "#c2a26c",
+      scarfDark: "#c2a26c",
+      shirt: "#cfb27e",
+      trousers: "#b3935c",
+      trouserCuff: "#96794a",
+      boots: "#5a3825",
+      sole: "#2e211a",
+    },
+    hair: "policeCap",
+    neck: "hood",
+    outfit: "shirt",
+    mustache: true,
+    mended: true,
+    hat: "#28406a",
+    hatBand: "#f0c040",
+    size: 1.1,
+  },
   /** Thin, old and very tall, in the shirt of another time. He waited fifty years. */
   oldMan: {
     colors: {
@@ -475,6 +507,53 @@ export const LOOKS = makeLooks({
     glasses: true,
     chappal: true,
     size: 1,
+  },
+  /** Appu with a broken leg */
+  appuPlaster: {
+    colors: {
+      skin: "#a4683f",
+      cheek: "#b9543f",
+      hair: "#191415",
+      hairLight: "#2a2122",
+      coat: "#ffc21f",
+      coatDark: "#e29a08",
+      scarf: "#e2492f",
+      scarfDark: "#b53220",
+      shirt: "#fff6e2",
+      trousers: "#4f7fb8",
+      trouserCuff: "#7fa6d2",
+      boots: "#2f7fd6",
+      sole: "#f4f4f0",
+    },
+    hair: "curls",
+    neck: "hood",
+    outfit: "tshirt",
+    chappal: true,
+    plaster: true,
+    size: 0.93,
+  },
+  thief: {
+    colors: {
+      skin: "#a86d44",
+      cheek: "#bf5f4a",
+      hair: "#1d1718",
+      hairLight: "#2c2325",
+      coat: "#3a3f4c",
+      coatDark: "#2a2e39",
+      scarf: "#f4f0e4",
+      scarfDark: "#d9d4c4",
+      shirt: "#f4f0e4",
+      trousers: "#4a3f36",
+      trouserCuff: "#3a312a",
+      boots: "#2f3142",
+      sole: "#d8483c",
+    },
+    hair: "crop",
+    neck: "hood",
+    outfit: "tshirt",
+    chappal: true,
+    mask: true,
+    size: 0.98,
   },
   /** Unni on the day a comment came true */
   unniMustache: {

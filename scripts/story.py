@@ -288,6 +288,7 @@ def starts_of(name):
                 sys.exit(f"shot {i + 1}: there is no line {shot['line']}")
             said, at = voice["sentences"][shot["line"] - 1], shot.get("at", 0)
             start = said["end"] + 0.1 if at == "end" else said["start"] + at * (said["end"] - said["start"]) - 0.12
+            start += shot.get("after", 0)
             start = max(start, starts[-1] + 0.4) if starts else 0
         starts.append(round(start, 3))
     return starts, voice

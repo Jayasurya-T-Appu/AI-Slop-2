@@ -99,18 +99,48 @@ export const HELD = {
   /** Glass of milk tea */
   tea: () => (
     <group position={[0, -0.62, 0]} rotation={[1.5, 0, 0]}>
-      <group position={[0, 0.3, 0.16]}>
-        <mesh castShadow>
-          <cylinderGeometry args={[0.24, 0.19, 0.56, 28]} />
-          <meshStandardMaterial color="#b8713a" roughness={0.18} />
+      <group position={[0, 0.34, 0.16]}>
+        <mesh castShadow position={[0, -0.05, 0]}>
+          <cylinderGeometry args={[0.2, 0.165, 0.5, 28]} />
+          <meshStandardMaterial
+            color="#a8540f"
+            emissive="#e87a10"
+            emissiveIntensity={0.14}
+            roughness={0.3}
+          />
         </mesh>
-        <mesh position={[0, 0.3, 0]}>
-          <cylinderGeometry args={[0.245, 0.24, 0.1, 28]} />
-          <meshStandardMaterial color="#f3dfc0" roughness={0.6} />
+        <mesh position={[0, 0.225, 0]}>
+          <cylinderGeometry args={[0.206, 0.2, 0.07, 28]} />
+          <meshStandardMaterial color="#f6dfb8" roughness={0.9} />
         </mesh>
-        <mesh position={[0, -0.27, 0]}>
-          <cylinderGeometry args={[0.2, 0.2, 0.05, 28]} />
-          <meshStandardMaterial color="#e8f2f6" roughness={0.1} />
+        {/* The glass around it: thin sides, thick bottom, ridges and a shiny rim */}
+        <mesh renderOrder={3}>
+          <cylinderGeometry args={[0.25, 0.19, 0.78, 28, 1, true]} />
+          <meshStandardMaterial
+            color="#eaf6f7"
+            transparent
+            opacity={0.07}
+            roughness={0.06}
+            envMapIntensity={5}
+            side={2}
+            depthWrite={false}
+          />
+        </mesh>
+        <mesh position={[0, -0.36, 0]}>
+          <cylinderGeometry args={[0.192, 0.188, 0.07, 28]} />
+          <meshStandardMaterial color="#d7e8ec" roughness={0.08} transparent opacity={0.8} />
+        </mesh>
+        {new Array(10).fill(0).map((_, i) => (
+          <group key={i} rotation={[0, (i / 10) * Math.PI * 2, 0]}>
+            <mesh position={[0, -0.12, 0.215]} rotation={[0.075, 0, 0]} renderOrder={4}>
+              <boxGeometry args={[0.02, 0.4, 0.012]} />
+              <meshStandardMaterial color="#ffffff" transparent opacity={0.4} depthWrite={false} />
+            </mesh>
+          </group>
+        ))}
+        <mesh position={[0, 0.39, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[0.25, 0.013, 8, 36]} />
+          <meshStandardMaterial color="#ffffff" transparent opacity={0.8} roughness={0.05} />
         </mesh>
       </group>
     </group>
@@ -126,6 +156,38 @@ export const HELD = {
         <planeGeometry args={[0.42, 0.8]} />
         <meshStandardMaterial color="#5fb0ff" emissive="#5fb0ff" emissiveIntensity={0.7} />
       </mesh>
+    </group>
+  ),
+  /** One lonely sock, for the action "hold" */
+  sock: () => (
+    <group position={[0, -0.62, 0.02]} rotation={[1.5, 0, 0]}>
+      <Block size={[0.5, 1.1, 0.3]} color="#f4efe6" fabric position={[0, 0.75, 0.2]} />
+      <Block size={[0.85, 0.42, 0.3]} color="#e2312f" fabric position={[0.18, 0.2, 0.2]} />
+      {[0.7, 1, 1.24].map((y) => (
+        <Block key={y} size={[0.53, 0.13, 0.33]} color="#e2312f" fabric position={[0, y, 0.2]} />
+      ))}
+    </group>
+  ),
+  /** For the action "sweep" */
+  broom: () => (
+    <group position={[0, -0.62, 0]} rotation={[1.5, 0, 0]}>
+      <Block size={[0.13, 3, 0.13]} color="#b98a4e" position={[0, 0.25, 0.1]} radius={0.05} />
+      <Block size={[0.5, 0.2, 0.3]} color="#d9483b" position={[0, -1.05, 0.1]} radius={0.06} />
+      <Block size={[0.85, 0.6, 0.36]} color="#e8c56a" position={[0, -1.4, 0.1]} radius={0.08} />
+    </group>
+  ),
+  biscuit: () => (
+    <group position={[0, -0.72, 0.24]} rotation={[0.5, 0, 0]}>
+      <mesh castShadow rotation={[Math.PI / 2, 0, 0]}>
+        <cylinderGeometry args={[0.3, 0.3, 0.1, 26]} />
+        <meshStandardMaterial color="#d9953a" roughness={0.8} />
+      </mesh>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <mesh key={i} position={[Math.sin(i * 1.9) * 0.16, Math.cos(i * 1.9) * 0.16, 0.05]}>
+          <sphereGeometry args={[0.045, 10, 8]} />
+          <meshStandardMaterial color="#7a431a" />
+        </mesh>
+      ))}
     </group>
   ),
   package: () => (
@@ -280,7 +342,7 @@ const Leg = ({
   side: 1 | -1;
   pose: LegPose;
 }) => {
-  const { colors: c, chappal } = useLook();
+  const { colors: c, chappal, plaster } = useLook();
   return (
     <group position={[side * 0.36, 0, slide]} rotation={[hip, side * out, 0, "YXZ"]}>
       <Block
@@ -299,6 +361,26 @@ const Leg = ({
           radius={0.12}
         />
         <Block size={[0.53, 0.13, 0.57]} color={c.trouserCuff} fabric position={[0, -0.2, 0]} />
+        {plaster && side === 1 ? (
+          <>
+            <Block
+              size={[0.72, 0.85, 0.76]}
+              color="#ffffff"
+              position={[0, -0.02, 0]}
+              radius={0.16}
+            />
+            {[-0.24, 0.02, 0.26].map((y) => (
+              <Block
+                key={y}
+                size={[0.75, 0.05, 0.79]}
+                color="#d5dae2"
+                position={[0, y, 0]}
+                rotation={[0, 0, y]}
+                radius={0.02}
+              />
+            ))}
+          </>
+        ) : null}
         <group position={[0, -SHIN, 0]} rotation={[ankle, 0, 0]}>
           {chappal ? <Chappal /> : <Shoe />}
         </group>
@@ -326,7 +408,7 @@ const stitchRow = (color: string, [x1, y1]: number[], [x2, y2]: number[], z: num
 
 /** Stitches, pocket pen and neck label: the small things that make clothes look sewn */
 const Sewing = () => {
-  const { colors: c, outfit } = useLook();
+  const { colors: c, outfit, mended } = useLook();
   const geometry = useMemo(() => {
     const shirt = outfit === "shirt";
     const thread = shirt ? "#ffffff" : c.coatDark;
@@ -350,6 +432,19 @@ const Sewing = () => {
         box([0.02, 0.18, 0.03], "#e9e4d6", [0.5, 1.98, 0.595], undefined, 0),
       );
     else list.push(...stitchRow(thread, [-0.42, 2.1], [0.42, 2.1], f));
+    // Crosses of red thread across the pocket
+    if (mended)
+      for (let i = 0; i < 7; i++)
+        for (const a of [-0.8, 0.8])
+          list.push(
+            box(
+              [0.115, 0.024, 0.02],
+              "#d8242c",
+              [0.235 + i * 0.054, 1.84 - i * 0.043, 0.552],
+              [0, 0, a - 0.65],
+              0,
+            ),
+          );
     // Pocket seams on the trousers
     for (const s of [-1, 1])
       list.push(
@@ -357,7 +452,7 @@ const Sewing = () => {
         ...stitchRow(shirt ? "#8ea0c4" : "#f0b65a", [s * 0.18, 0.7], [s * 0.56, 0.7], -0.415),
       );
     return merge(list);
-  }, [c, outfit]);
+  }, [c, outfit, mended]);
   return <Solid geometry={geometry} shadow={false} />;
 };
 
@@ -800,6 +895,22 @@ export const BlockCharacter = ({
                 scale={HEAD_SCALE}
               >
                 <Block size={[2.1, 2, 1.9]} color={c.skin} position={[0, 1, 0]} radius={0.27} />
+                {person.mask ? (
+                  <>
+                    <Block
+                      size={[2.16, 0.62, 1.96]}
+                      color="#23262f"
+                      position={[0, 1.02, 0]}
+                      radius={0.2}
+                    />
+                    {[-0.46, 0.46].map((x) => (
+                      <mesh key={x} position={[x, 1, 0.975]} scale={[0.25, 0.25, 0.012]}>
+                        <sphereGeometry args={[1, 32, 20]} />
+                        <meshStandardMaterial color="#ffffff" />
+                      </mesh>
+                    ))}
+                  </>
+                ) : null}
                 <Face expression={expression} talk={talk} blink={blink} />
                 <Hair />
                 {person.glasses ? <Glasses /> : null}

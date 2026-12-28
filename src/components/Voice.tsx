@@ -66,13 +66,22 @@ const duckAt = (spans: Span[], t: number) =>
 const SpeechContext = createContext<Span[]>([]);
 
 /** Wrap the whole video in this. It plays the voice, lowers every <Sfx> under it and shows captions. */
-export const WithVoice = ({ voice, children }: { voice?: Voice | null; children: ReactNode }) => (
+export const WithVoice = ({
+  voice,
+  strong,
+  children,
+}: {
+  voice?: Voice | null;
+  /** Words that get their own big red caption */
+  strong?: string[];
+  children: ReactNode;
+}) => (
   <SpeechContext.Provider value={voice ? speechSpans(voice.words) : []}>
     {children}
     {voice ? (
       <>
         {voice.guess ? null : <Audio src={staticFile(`voice/${voice.file}`)} />}
-        <Captions words={voice.words} />
+        <Captions words={voice.words} strong={strong?.map(bare)} />
       </>
     ) : null}
   </SpeechContext.Provider>
@@ -117,8 +126,11 @@ export const Sfx = ({
   );
 };
 
-/** Splits speech into short lines: up to 3 words, ending at punctuation or a pause. */
-const toLines = (words: Word[]) => {
+/** A word without its punctuation */
+export const bare = (text: string) => text.replace(/[.!?,;:…"'”’]/g, "").toLowerCase();
+
+/** Splits speech into short lines: up to 3 words, ending at punctuation or a pause. A strong word stands alone. */
+const toLines = (words: Word[], strong: string[]) => {
   const lines: Word[][] = [];
   for (const word of words) {
     const line = lines[lines.length - 1];
@@ -127,6 +139,8 @@ const toLines = (words: Word[]) => {
       !line ||
       !last ||
       line.length >= 3 ||
+      strong.includes(bare(word.text)) ||
+      strong.includes(bare(last.text)) ||
       [...line, word].map((w) => w.text).join(" ").length > 14 ||
       /[.!?,;:…]["'”’]*$/.test(last.text) ||
       word.start - last.end > 0.45;
@@ -149,11 +163,11 @@ const widestWord = (words: Word[]) => {
 };
 
 /** Big captions near the top, clear of faces and app buttons. The spoken word lights up. */
-const Captions = ({ words }: { words: Word[] }) => {
+const Captions = ({ words, strong = [] }: { words: Word[]; strong?: string[] }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const t = (frame + 0.5) / fps;
-  const lines = toLines(words);
+  const lines = toLines(words, strong);
   const index = lines.filter((words) => words[0].start <= t).length - 1;
   const line = lines[index];
   if (!line) return null;
@@ -161,12 +175,15 @@ const Captions = ({ words }: { words: Word[] }) => {
   if (t > Math.min(line[line.length - 1].end + 0.5, nextStart)) return null;
 
   // A long word gets smaller letters, with room for the outline and the pop (1.12), so it is never cut off
+  const loud = strong.includes(bare(line[0].text));
   const size = Math.min(
-    width * 0.12,
+    width * (loud ? 0.17 : 0.12),
     height * 0.115,
-    (width * 0.94) / (1.12 * (widestWord(line) + 0.16)),
+    (width * 0.94) / (1.12 * (widestWord(line) + (loud ? 0.6 : 0.16))),
   );
-  const appear = interpolate(t - line[0].start, [0, 0.1], [0.85, 1], { extrapolateRight: "clamp" });
+  const appear = loud
+    ? interpolate(t - line[0].start, [0, 0.09, 0.2], [1.6, 0.94, 1], { extrapolateRight: "clamp" })
+    : interpolate(t - line[0].start, [0, 0.1], [0.85, 1], { extrapolateRight: "clamp" });
   return (
     <div
       style={{
@@ -197,8 +214,17 @@ const Captions = ({ words }: { words: Word[] }) => {
           <span
             key={i}
             style={{
-              color: active ? "#ffd21f" : "#ffffff",
-              scale: String(pop),
+              color: loud ? "#ffffff" : active ? "#ffd21f" : "#ffffff",
+              scale: String(loud ? 1 : pop),
+              ...(loud
+                ? {
+                    backgroundColor: "#e0202e",
+                    padding: `${size * 0.04}px ${size * 0.22}px`,
+                    borderRadius: size * 0.16,
+                    rotate: "-3deg",
+                    boxShadow: `0 ${size * 0.07}px 0 #7d0f1c`,
+                  }
+                : {}),
               WebkitTextStroke: `${size * 0.16}px #1b1420`,
               paintOrder: "stroke fill",
               textShadow: `0 ${size * 0.06}px ${size * 0.08}px rgba(0,0,0,0.35)`,
