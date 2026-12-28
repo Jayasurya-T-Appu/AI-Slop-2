@@ -1,0 +1,21 @@
+{
+ "voice": "made/07-chillara-chodikkaruth",
+ "format": "tall",
+ "rule": "ചില്ലറ ചോദിക്കരുത്",
+ "shots": [
+  {"line": 1, "text": "a mountain of sweets", "camera": "full", "focus": "conductor", "place": "room", "spot": "bus", "time": "morning", "props": [{"prop": "sweets", "x": 0, "z": 1.5, "size": 1}], "cast": [{"look": "conductor", "action": "brace", "face": "scared"}]},
+  {"line": 1, "at": 0.6, "text": "Unni is calm", "camera": "medium", "focus": "unni", "place": "room", "spot": "bus", "time": "morning", "cast": [{"look": "unni", "action": "think", "face": "winking"}]},
+  {"line": 2, "text": "This town has one rule.", "camera": "wide", "place": "town", "spot": "terminal", "time": "morning", "cast": []},
+  {"line": 2, "at": 0.48, "text": "Don't ask for change here.", "camera": "sign", "place": "town", "spot": "board", "time": "morning", "cast": []},
+  {"line": 3, "text": "No change!", "camera": "group", "focus": "conductor", "place": "room", "spot": "bus", "time": "morning", "cast": [{"look": "conductor", "action": "talk", "face": "happy"}, {"look": "unni", "action": "idle", "face": "confused"}]},
+  {"line": 4, "text": "I want change!", "camera": "close", "focus": "unni", "place": "outdoors", "spot": "lane", "time": "morning", "cast": [{"look": "unni", "action": "talk", "face": "angry"}]},
+  {"line": 5, "text": "A year went by.", "camera": "wide", "place": "outdoors", "spot": "lane", "time": "night", "cast": []},
+  {"line": 5, "at": 0.5, "text": "a thousand sweets", "camera": "full", "focus": "unni", "place": "outdoors", "spot": "lane", "time": "morning", "props": [{"prop": "sweets", "x": 0, "z": 1.5, "size": 0.85}], "cast": [{"look": "unni", "action": "idle", "face": "winking"}]},
+  {"line": 6, "text": "Ticket!", "camera": "medium", "focus": "conductor", "place": "room", "spot": "bus", "time": "morning", "cast": [{"look": "conductor", "action": "talk", "face": "happy"}]},
+  {"line": 7, "text": "Is a sweet okay?", "camera": "close", "focus": "unni", "place": "room", "spot": "bus", "time": "morning", "cast": [{"look": "unni", "action": "talk", "face": "winking"}]},
+  {"line": 7, "at": "end", "text": "the sweets come down", "camera": "full", "focus": "conductor", "place": "room", "spot": "bus", "time": "morning", "props": [{"prop": "sweets", "x": 0, "z": 1.5, "size": 1}], "cast": [{"look": "conductor", "action": "thrown", "face": "surprised"}]},
+  {"line": 8, "text": "You gave them to me!", "camera": "group", "focus": "unni", "place": "room", "spot": "bus", "time": "morning", "cast": [{"look": "unni", "action": "laugh", "face": "laughing"}, {"look": "conductor", "action": "sad", "face": "confused"}]},
+  {"line": 9, "text": "Nine hundred and eighty...", "camera": "low", "focus": "conductor", "place": "room", "spot": "bus", "time": "morning", "cast": [{"look": "conductor", "action": "cheer", "face": "laughing"}]},
+  {"line": 9, "at": "end", "text": "...sweets!", "camera": "full", "focus": "unni", "place": "room", "spot": "bus", "time": "morning", "props": [{"prop": "sweets", "x": 0, "z": 1.5, "size": 1.1}], "cast": [{"look": "unni", "action": "brace", "face": "scared"}]}
+ ]
+}

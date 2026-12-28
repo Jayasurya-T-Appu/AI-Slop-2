@@ -71,7 +71,7 @@ const TILE_WEAR: Wear = { stains: 0.3, cracks: 0.2 };
 const BOARD_WEAR: Wear = { stains: 0.4, ground: 0.25 };
 
 /** A building is made of solid pieces, and of glass that shines at night. */
-class Kit {
+export class Kit {
   solid: Parts = [];
   shine: Parts = [];
   constructor(readonly dark: boolean) {}
@@ -88,7 +88,7 @@ class Kit {
 /** How bright lit windows and lamps are */
 const LampContext = createContext(1);
 
-const Built = ({
+export const Built = ({
   build,
   dark,
   roughness,
@@ -121,7 +121,7 @@ const Built = ({
 };
 
 /** Flat writing. Lines that are too long get smaller letters. */
-const Sign = ({
+export const Sign = ({
   lines,
   size: [w, h],
   position,
@@ -563,9 +563,9 @@ const treeBuilder = (seed: string) => (kit: Kit) => {
     }),
   );
 };
-const TREES = ["a", "b", "c"].map(treeBuilder);
+export const TREES = ["a", "b", "c"].map(treeBuilder);
 
-const buildPalm = (kit: Kit) => {
+export const buildPalm = (kit: Kit) => {
   const lean = (h: number) => 0.012 * h * h;
   for (const i of range(14)) {
     const y = i * 0.95;

@@ -1,0 +1,24 @@
+{
+ "title": "ചായക്കട അടയ്ക്കരുത്!",
+ "language": "ml",
+ "tune": "ukulele",
+ "look": "studio",
+ "sets": true,
+ "sound": "wide",
+ "captions": "word",
+ "captionY": 0.73,
+ "music": {"volume": 0},
+ "voice": {"style": "talk", "seed": 7, "tempo": 1.0, "flow": "natural", "narrator": "blox-machan"},
+ "characters": {"unni": {"pos": [-2, 5]}, "shopman": {"pos": [2, 4], "voice": -1.5}, "police": {"pos": [0, 3], "voice": -3.5}, "amma": {"pos": [1, 4], "voice": 2.5}, "appu": {"pos": [2, 5], "voice": -2.5}},
+ "lines": [
+  {"by": "unni", "text": "[scared] [shouts] അയ്യോ! നാട് മുഴുവൻ ഉറങ്ങിപ്പോയി!", "en": "Oh no! The whole town has fallen asleep!", "bgm": 0, "pause": 1.0, "do": [{"at": 0, "sfx": "powerdown", "vol": 0.5}]},
+  {"text": "[serious] ഈ നഗരത്തിൽ ഒരു നിയമമുണ്ട്. ഇവിടെ ചായക്കട അടയ്ക്കരുത്.", "en": "This town has one rule. Don't close the tea shop here.", "bgm": 0, "pause": 0.7, "do": [{"at": "end", "sfx": "boom", "vol": 0.7}]},
+  {"by": "shopman", "text": "[happy] ഇന്ന് ചായ ഇല്ല! ഞാൻ ലീവാ!", "en": "No tea today! I'm on leave!", "pause": 0.8, "hush": ["end", 0.6], "do": [{"at": 0, "sfx": "rewind", "vol": 0.35}, {"at": 0, "sfx": "town", "vol": 0.3, "len": 20}, {"at": "end", "sfx": "sting", "vol": 0.8}]},
+  {"by": "police", "text": "[sad] കള്ളൻ ഓടിയോ? ആദ്യം... ഒരു ചായ...", "en": "Did the thief run away? First... a tea...", "pause": 0.6},
+  {"by": "unni", "text": "[determined] ഞാൻ ഉണ്ടാക്കാം ചായ!", "en": "I'll make the tea!", "pause": 0.6, "do": [{"at": "end", "sfx": "magic", "vol": 0.6}]},
+  {"by": ["police", "amma", "appu"], "text": "[disgusted] അയ്യേ! ഇതെന്താ?", "en": "Eww! What is this?", "pause": 0.7, "do": [{"at": 0, "sfx": "sting", "vol": 0.7}]},
+  {"by": "unni", "text": "[ashamed] പഞ്ചസാര ഇല്ലായിരുന്നു... ഞാൻ ഉപ്പിട്ടു!", "en": "There was no sugar... so I put in salt!", "pause": 0.8, "hush": ["end", 0.6]},
+  {"text": "[happy] അങ്ങനെ ഉപ്പുചായ കുടിച്ച്... നാട് ഉണർന്നു!", "en": "And so, with salty tea... the town woke up!", "pause": 0.7, "do": [{"at": "end", "sfx": "cheers", "vol": 0.5, "len": 1.5}]},
+  {"by": "shopman", "text": "[sad] ഇനി ഞാൻ... ലീവ് എടുക്കില്ല!", "en": "I will never... take leave again!", "bgm": 0, "pause": 1.4, "do": [{"at": 0, "sfx": "sting", "vol": 0.6}, {"at": "end", "sfx": "cheers", "vol": 0.35, "len": 1.5}]}
+ ]
+}

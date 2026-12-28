@@ -1,0 +1,31 @@
+{
+  "title": [
+    "ചില്ലറ",
+    "ചോദിക്കരുത്!"
+  ],
+  "part": "",
+  "shot": {
+    "place": "room",
+    "spot": "bus",
+    "time": "morning",
+    "camera": "full",
+    "focus": "conductor",
+    "props": [
+      {
+        "prop": "sweets",
+        "x": 0,
+        "z": 1.5,
+        "size": 1
+      }
+    ],
+    "cast": [
+      {
+        "look": "conductor",
+        "action": "brace",
+        "face": "scared"
+      }
+    ]
+  },
+  "paint": "A shocked bus conductor in a khaki shirt with a mustache and a leather bag stands behind a huge mountain of colourful wrapped sweets in the aisle of a red and yellow bus with blue seats, arms spread. Sweets fly through the air.",
+  "seed": 7
+}

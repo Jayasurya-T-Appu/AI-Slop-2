@@ -1,0 +1,29 @@
+{
+  "title": [
+    "കമന്റ്",
+    "സത്യമായി!"
+  ],
+  "part": "",
+  "shot": {
+    "place": "outdoors",
+    "spot": "beach",
+    "time": "morning",
+    "camera": "group",
+    "focus": "unniMustache",
+    "people": false,
+    "cast": [
+      {
+        "look": "unniMustache",
+        "action": "shiver",
+        "face": "scared"
+      },
+      {
+        "look": "appu",
+        "action": "crow",
+        "face": "surprised"
+      }
+    ]
+  },
+  "paint": "On a sunny Kerala beach with blue sea and coconut palms, the scared boy with straight black hair, a big funny mustache and a blue checked shirt stares ahead. Beside him the boy with curly hair and a yellow T-shirt crows like a rooster, with a red rooster comb on his head. Colourful feathers fly through the air. Bright blue sky with small white clouds fills the whole upper part of the picture up to the edge. Bright funny mood.",
+  "seed": 8
+}

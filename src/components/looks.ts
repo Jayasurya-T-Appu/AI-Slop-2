@@ -42,6 +42,10 @@ export type Look = {
   glasses?: boolean;
   lashes?: boolean;
   mustache?: boolean;
+  /** White cloth around the legs instead of trousers, or a lungi */
+  mundu?: boolean;
+  /** Leather bag of a bus conductor */
+  bag?: boolean;
   /** Coat that reaches the shins */
   longCoat?: boolean;
   /** Water drips off the clothes */
@@ -370,6 +374,131 @@ export const LOOKS = makeLooks({
     outfit: "tshirt",
     chappal: true,
     size: 0.93,
+  },
+  /** Guest and know-all, in a cream shirt and a white mundu. `trouserCuff` is the border of the mundu. */
+  uncle: {
+    colors: {
+      skin: "#b0754a",
+      cheek: "#bf5f4a",
+      hair: "#5a5558",
+      hairLight: "#777176",
+      coat: "#f4ead2",
+      coatDark: "#d9c89f",
+      scarf: "#f4ead2",
+      scarfDark: "#d9a94a",
+      shirt: "#fffaf0",
+      trousers: "#fbf8f0",
+      trouserCuff: "#d9a02c",
+      boots: "#5a3825",
+      sole: "#2e211a",
+    },
+    hair: "sidePart",
+    neck: "hood",
+    outfit: "shirt",
+    mundu: true,
+    mustache: true,
+    glasses: true,
+    chappal: true,
+    watch: true,
+    size: 1.08,
+  },
+  /** Keeper of the tea stall, in a T-shirt and a blue lungi */
+  shopMan: {
+    colors: {
+      skin: "#9c6238",
+      cheek: "#bf5f4a",
+      hair: "#1d1718",
+      hairLight: "#2c2325",
+      coat: "#f08a3c",
+      coatDark: "#c96a22",
+      scarf: "#fff0d2",
+      scarfDark: "#e8d5b8",
+      shirt: "#fff0d2",
+      trousers: "#3f6fb8",
+      trouserCuff: "#f0c040",
+      boots: "#2f3142",
+      sole: "#d8483c",
+    },
+    hair: "crop",
+    neck: "hood",
+    outfit: "tshirt",
+    mundu: true,
+    mustache: true,
+    chappal: true,
+    size: 1.05,
+  },
+  /** Bus conductor in khaki */
+  conductor: {
+    colors: {
+      skin: "#a4683f",
+      cheek: "#bf5f4a",
+      hair: "#1d1718",
+      hairLight: "#2c2325",
+      coat: "#b99a66",
+      coatDark: "#94784a",
+      scarf: "#b99a66",
+      scarfDark: "#a98a58",
+      shirt: "#d4bb8c",
+      trousers: "#4a3f36",
+      trouserCuff: "#3a312a",
+      boots: "#2b2024",
+      sole: "#1b1418",
+    },
+    hair: "sidePart",
+    neck: "hood",
+    outfit: "shirt",
+    mustache: true,
+    bag: true,
+    size: 1.06,
+  },
+  /** Neighbour in a pink sari */
+  aunty: {
+    colors: {
+      skin: "#c98f63",
+      cheek: "#bf5f4a",
+      hair: "#1d1718",
+      hairLight: "#2c2325",
+      coat: "#5a3f9e",
+      coatDark: "#432e7a",
+      scarf: "#ff9a3c",
+      scarfDark: "#f0c040",
+      shirt: "#e2689a",
+      trousers: "#e2689a",
+      trouserCuff: "#c24f80",
+      boots: "#7a4a2a",
+      sole: "#3a2a22",
+    },
+    hair: "bun",
+    neck: "hood",
+    outfit: "sari",
+    lashes: true,
+    glasses: true,
+    chappal: true,
+    size: 1,
+  },
+  /** Unni on the day a comment came true */
+  unniMustache: {
+    colors: {
+      skin: "#bd8052",
+      cheek: "#c9644c",
+      hair: "#1d1718",
+      hairLight: "#2c2325",
+      coat: "#8fc4ee",
+      coatDark: "#5f9fd6",
+      scarf: "#8fc4ee",
+      scarfDark: "#2f62a8",
+      shirt: "#f7fbff",
+      trousers: "#33405c",
+      trouserCuff: "#28334b",
+      boots: "#f2f2ee",
+      sole: "#d8483c",
+    },
+    hair: "sidePart",
+    neck: "hood",
+    outfit: "shirt",
+    mustache: true,
+    watch: true,
+    size: 1,
   },
 });
 export type LookName = keyof typeof LOOKS;

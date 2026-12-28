@@ -19,6 +19,8 @@ export type Voice = {
   mixed?: boolean;
   /** True while the voices are not made yet: the times are a guess and there is no sound. */
   guess?: boolean;
+  /** 30 times per second, one digit each: how far the mouth is open, and from round (0) to wide (9) */
+  mouth?: { open: string; wide: string };
 };
 
 export const loadVoice = async (name: string): Promise<Voice> => {

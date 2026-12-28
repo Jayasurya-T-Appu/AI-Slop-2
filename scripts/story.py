@@ -348,6 +348,42 @@ def word_times(line):
     return out
 
 
+def mouth_moves(path, lines, rate=30):
+    """How the mouth moves in the voices-only recording, as one digit per moment. src/story/talking.ts reads it.
+    Louder is more open. A brighter sound ("ee") is wider, a darker one ("oo") is rounder. Measured per line, so whispers move too."""
+    import wave
+
+    import numpy as np
+
+    with wave.open(str(path)) as file:
+        hz, channels = file.getframerate(), file.getnchannels()
+        if file.getsampwidth() != 2:
+            raise ValueError(f"{path} is not a 16-bit recording")
+        sound = np.frombuffer(file.readframes(file.getnframes()), "<i2").reshape(-1, channels).mean(1) / 32768
+    size = int(hz * 0.05)
+    count = int(len(sound) / hz * rate) + 1
+    sound = np.pad(sound, (size // 2, size * 2))
+    parts = np.stack([sound[int(i * hz / rate) :][:size] for i in range(count)]) * np.hanning(size)
+    loud = np.sqrt((parts**2).mean(1))
+    power, pitch = np.abs(np.fft.rfft(parts)) ** 2, np.fft.rfftfreq(size, 1 / hz)
+    heard = (pitch > 250) & (pitch < 3500)
+    bright = (power[:, heard] * pitch[heard]).sum(1) / (power[:, heard].sum(1) + 1e-9)
+    is_open, wide = np.zeros(count), np.full(count, 0.5)
+    for line in lines:
+        span = slice(int(line["start"] * rate), min(count, int(line["end"] * rate) + 1))
+        level = loud[span]
+        if not len(level) or level.max() < 1e-4:
+            continue
+        share = level / np.percentile(level, 92)
+        is_open[span] = np.convolve(np.pad(np.clip((share - 0.1) / 0.9, 0, 1) ** 1.2, 1), [0.2, 0.6, 0.2], "valid")
+        tone = bright[span]
+        low, high = np.percentile(tone[share > 0.2], [12, 88])
+        soft = np.convolve(np.pad(tone, 1, "edge"), [0.25, 0.5, 0.25], "valid")
+        wide[span] = np.clip((soft - low) / max(high - low, 1), 0, 1)
+    digits = lambda track: "".join(str(int(round(v * 9))) for v in track)
+    return {"open": digits(is_open), "wide": digits(wide)}
+
+
 def sound(args):
     """Runs the voice-and-sound skill, then hands its finished sound to the video."""
     settings = Path("sound/local.json")
@@ -380,6 +416,7 @@ def sound(args):
         {
             "file": f"{voice}.mp3", "seconds": timing["seconds"], "mixed": True, "guess": guess, "title": timing["title"],
             "credit": timing["credit"], "words": words, "sentences": sentences,
+            **({} if guess else {"mouth": mouth_moves(folder / f"{args.name}-voices.wav", timing["lines"])}),
             "effects": [e for line in timing["lines"] for e in line["sounds"]],
         },
     )

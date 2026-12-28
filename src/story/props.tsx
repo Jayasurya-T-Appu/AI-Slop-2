@@ -1,9 +1,176 @@
 import { random } from "remotion";
+import { useMemo } from "react";
 import { Block } from "../components/Block";
+import { ball, box, merge, type Parts, Solid, tube } from "../components/solid";
+import { feastTable } from "../sets/Kerala";
 import { Chair } from "../sets/Room";
+import { Sign } from "../sets/Town";
+
+const many = (n: number) => new Array(n).fill(0).map((_, i) => i);
+/** A set of colored shapes that is built once */
+const made = (build: () => Parts) => {
+  const Made = () => <Solid geometry={useMemo(() => merge(build()), [])} roughness={0.55} />;
+  return Made;
+};
+
+/** A heap: `one` makes the piece number i at a place on the slope */
+const heap = (
+  name: string,
+  { count, wide, high }: { count: number; wide: number; high: number },
+  one: (i: number, at: [number, number, number], turn: [number, number, number]) => Parts,
+) =>
+  many(count).flatMap((i) => {
+    const r = (k: string) => random(`${name}-${i}-${k}`);
+    const out = Math.sqrt(r("out"));
+    const a = r("a") * Math.PI * 2;
+    return one(
+      i,
+      [Math.cos(a) * out * wide, (1 - out) ** 0.8 * high + 0.08, Math.sin(a) * out * wide * 0.6],
+      [r("x") * 0.9 - 0.45, r("y") * 6, r("z") * 0.9 - 0.45],
+    );
+  });
+
+const SWEETS = ["#e2312f", "#ffc21f", "#3fae57", "#ff7ab0", "#2f8fe0", "#ff8a1f"];
+const SweetHeap = made(() => [
+  ball(1, "#d9527f", [0, -0.55, 0], true),
+  ...heap("sweet", { count: 420, wide: 2.9, high: 2.1 }, (i, at, turn) => {
+    const color = SWEETS[i % SWEETS.length];
+    return [
+      box([0.34, 0.24, 0.24], color, at, turn, 0.08),
+      box([0.62, 0.1, 0.16], i % 2 ? "#fff6df" : color, at, turn, 0.03),
+    ];
+  }),
+]);
+const MoneyHeap = made(() => [
+  ...heap("money", { count: 430, wide: 3.3, high: 2.3 }, (i, at, turn) => [
+    box([0.95, 0.05, 0.46], ["#8fae7a", "#a98fc0", "#d99a5a", "#7fa6c0"][i % 4], at, turn, 0),
+    box([0.3, 0.056, 0.3], "#f3ead2", at, turn, 0),
+  ]),
+]);
+const DishHeap = made(() => [
+  // Three stacks of steel plates, pots and a bucket of foam
+  ...[-1.5, 0.1, 1.5].flatMap((x, s) =>
+    many([15, 22, 11][s]).map((i) =>
+      tube(
+        [0.62, 0.44, 0.1],
+        i % 4 === 3 ? "#e9d9b0" : i % 2 ? "#dfe5ec" : "#bcc5d0",
+        [x + (random(`dish-${s}-${i}`) - 0.5) * 0.16, 0.08 + i * 0.115, -0.2 + s * 0.12],
+        [0, 0, (random(`tilt-${s}-${i}`) - 0.5) * 0.08],
+        32,
+      ),
+    ),
+  ),
+  tube([0.62, 0.55, 0.8], "#9aa3ae", [-0.75, 0.4, 0.75], undefined, 32),
+  tube([0.5, 0.5, 0.7], "#c9653d", [0.85, 0.35, 0.85], undefined, 32),
+  ...many(26).map((i) =>
+    ball(0.12 + random(`foam-${i}`) * 0.16, "#ffffff", [
+      -0.75 + (random(`foam-x${i}`) - 0.5) * 1,
+      0.82,
+      0.75 + (random(`foam-z${i}`) - 0.5) * 1,
+    ]),
+  ),
+]);
+const StallFrame = made(() => [
+  box([5, 2, 1.6], "#2f8a7a", [0, 1, 0], undefined, 0.08),
+  box([5.3, 0.16, 1.9], "#c9a06a", [0, 2.06, 0], undefined, 0.05),
+  ...many(6).map((i) => box([0.7, 1.4, 0.06], "#3fa593", [-2.05 + i * 0.82, 1, 0.81])),
+  ...[-2.4, 2.4].flatMap((x) => [box([0.16, 6, 0.16], "#6b4430", [x, 3, -0.7])]),
+  // Striped roof
+  ...many(11).map((i) =>
+    box(
+      [0.53, 0.12, 2.9],
+      i % 2 ? "#fff6df" : "#d9483b",
+      [-2.65 + i * 0.53, 6, 0.2],
+      [0.22, 0, 0],
+      0.03,
+    ),
+  ),
+  // Boiler, kettle, glasses and a jar of biscuits
+  tube([0.5, 0.5, 1.3], "#d8a84a", [-1.6, 2.78, -0.1], undefined, 32),
+  ball(0.5, "#e2b85c", [-1.6, 3.4, -0.1], true),
+  tube([0.07, 0.07, 0.4], "#8a6a2a", [-1.6, 2.45, 0.5], [Math.PI / 2, 0, 0]),
+  ...many(7).flatMap((i) => [
+    tube([0.13, 0.1, 0.32], "#b8713a", [-0.65 + i * 0.32, 2.3, 0.35]),
+    tube([0.135, 0.13, 0.07], "#f3dfc0", [-0.65 + i * 0.32, 2.49, 0.35]),
+  ]),
+  tube([0.36, 0.36, 0.75], "#e9c98a", [1.95, 2.5, 0]),
+  tube([0.38, 0.38, 0.14], "#d9343a", [1.95, 2.94, 0]),
+]);
+const BusStop = made(() => [
+  box([0.2, 6.2, 0.2], "#8b8f99", [0, 3.1, 0]),
+  box([1.1, 0.25, 0.9], "#5b5f6a", [0, 0.12, 0]),
+  box([2.9, 1.7, 0.14], "#f4f0e4", [0, 5.3, 0.1], undefined, 0.05),
+]);
+const Feast = () => (
+  <Solid geometry={useMemo(() => feastTable(7.6, [-2.9, 0, 2.9]), [])} roughness={0.6} />
+);
+
+/** Long comments get two lines of about the same length */
+const inTwo = (text: string) => {
+  const words = text.split(" ");
+  if (text.length < 13 || words.length < 2) return [text];
+  const cut = Math.ceil(words.length / 2);
+  return [words.slice(0, cut).join(" "), words.slice(cut).join(" ")];
+};
 
 /** Things that stand on the floor in a shot. Add new ones here. */
 export const PROPS = {
+  /** A comment card that floats in front of someone. Needs `text`. */
+  comment: ({ text = "" }: { text?: string }) => (
+    <group position={[0, 1.75, 0]}>
+      <Block size={[3.5, 1.05, 0.14]} color="#ffffff" radius={0.07} />
+      <mesh position={[-1.32, 0, 0.08]}>
+        <circleGeometry args={[0.32, 40]} />
+        <meshStandardMaterial color="#8f5bd6" />
+      </mesh>
+      <mesh position={[-1.32, 0.09, 0.085]}>
+        <circleGeometry args={[0.12, 32]} />
+        <meshStandardMaterial color="#ffffff" />
+      </mesh>
+      <mesh position={[-1.32, -0.16, 0.085]}>
+        <circleGeometry args={[0.2, 32, 0, Math.PI]} />
+        <meshStandardMaterial color="#ffffff" />
+      </mesh>
+      <Sign
+        lines={inTwo(text).map((line) => ({ text: line, size: 1 }))}
+        size={[2.5, 0.9]}
+        position={[0.36, 0, 0.085]}
+        ink="#17181f"
+        paper="#ffffff"
+      />
+    </group>
+  ),
+  /** Long table with three banana leaves, for the room spot "hall". People stand behind it: about z 1.3 */
+  feast: Feast,
+  sweets: SweetHeap,
+  money: MoneyHeap,
+  dishes: DishHeap,
+  teaStall: () => (
+    <>
+      <StallFrame />
+      <Sign
+        lines={[{ text: "ചായ  TEA", size: 1 }]}
+        size={[3.8, 0.9]}
+        position={[0, 5.35, 1.62]}
+        ink="#fff6df"
+        paper="#a3202c"
+        glow={0.12}
+      />
+    </>
+  ),
+  busStop: () => (
+    <>
+      <BusStop />
+      <Sign
+        lines={[{ text: "BUS STOP", size: 1 }]}
+        size={[2.6, 1.4]}
+        position={[0, 5.3, 0.18]}
+        ink="#ffffff"
+        paper="#1f5fae"
+        glow={0.1}
+      />
+    </>
+  ),
   /** Washing on a line between two posts */
   clothesline: () => (
     <group>
@@ -57,6 +224,11 @@ export const PROPS = {
   ),
 };
 export type PropName = keyof typeof PROPS;
+/** Every prop takes the same words, though most have none */
+export const drawProp = (name: PropName, text?: string) => {
+  const Prop = PROPS[name] as (props: { text?: string }) => React.ReactNode;
+  return <Prop text={text} />;
+};
 
 /** Drops that fall from a soaked coat, and the puddle around the shoes. */
 export const Drips = ({ t, puddle }: { t: number; puddle: boolean }) => (

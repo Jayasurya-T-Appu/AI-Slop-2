@@ -17,7 +17,7 @@ KEEP = (
 )
 STYLE = (
     " Glossy 3D animated cartoon render, rounded edges, soft rim light, dramatic light, saturated colors, crisp details. "
-    "The top third of the picture is calm and dark, with nothing important in it. No text, no letters, no signs, no logos."
+    "The top third of the picture is calm: the sky, wall or ceiling behind the people simply continues up to the edge, a little darker, with nothing important in it. No text, no letters, no signs, no logos."
 )
 
 

@@ -161,6 +161,76 @@ export const ACTIONS = {
     leftLeg: { hip: Math.sin(t * 9 + offset) * 0.5, knee: 0.5 },
     rightLeg: { hip: -Math.sin(t * 9 + offset) * 0.5, knee: 0.5 },
   }),
+  /** Right hand from the leaf to the mouth, again and again */
+  eat: (m: Moment): Pose => {
+    const up = (0.5 - 0.5 * Math.cos(m.t * 5.2)) ** 1.5;
+    return {
+      ...idle(m),
+      headNod: 0.16 - up * 0.1,
+      rightArm: [-0.75 - up * 0.45, 0, 0.12 + up * 0.1],
+      rightElbow: [-0.7 - up * 1.35, 0, 0],
+      leftArm: [-0.55, 0, 0.1],
+      leftElbow: [-0.7, 0, 0],
+    };
+  },
+  /** Falls asleep on his feet. Use with the face "sleepy". */
+  doze: ({ t, offset }: Moment): Pose => ({
+    lean: 0.12 + Math.sin(t * 1.5 + offset) * 0.05,
+    sway: Math.sin(t * 1.1 + offset) * 0.07,
+    headNod: 0.3 + Math.sin(t * 1.5 + offset) * 0.1,
+    headTilt: 0.2 * (Math.sin(offset * 9) > 0 ? 1 : -1),
+    leftArm: [0.1, 0, 0.05],
+    rightArm: [0.1, 0, -0.05],
+  }),
+  /** Scrubs with both hands in front of him */
+  scrub: (m: Moment): Pose => ({
+    ...idle(m),
+    lean: 0.16,
+    headNod: 0.12,
+    leftArm: [-0.95, 0, -0.1],
+    rightArm: [-0.95 + Math.sin(m.t * 13) * 0.12, 0, 0.15 + Math.cos(m.t * 13) * 0.14],
+    leftElbow: [-0.5, 0, 0],
+    rightElbow: [-0.5, 0, 0],
+  }),
+  /** Flaps like a rooster */
+  crow: ({ t }: Moment): Pose => {
+    const flap = Math.abs(Math.sin(t * 9));
+    return {
+      headNod: -0.22 - flap * 0.1,
+      hop: flap * 0.18,
+      leftArm: [0.2, 0, 0.7 + flap * 0.75],
+      rightArm: [0.2, 0, -0.7 - flap * 0.75],
+      leftElbow: [0, 0, -1.5],
+      rightElbow: [0, 0, 1.5],
+    };
+  },
+  /** Cannot stop dancing */
+  dance: ({ t }: Moment): Pose => {
+    const s = Math.sin(t * 8);
+    return {
+      hop: Math.abs(s) * 0.22,
+      twist: s * 0.3,
+      sway: s * 0.09,
+      headTilt: -s * 0.16,
+      leftArm: [-0.4, 0, s > 0 ? 2.3 * s + 0.3 : 0.3],
+      rightArm: [-0.4, 0, s < 0 ? 2.3 * s - 0.3 : -0.3],
+      leftElbow: [-0.5, 0, 0],
+      rightElbow: [-0.5, 0, 0],
+      leftLeg: { hip: s * 0.25, knee: 0.15 },
+      rightLeg: { hip: -s * 0.25, knee: 0.15 },
+    };
+  },
+  /** On the moon everybody is light */
+  float: (m: Moment): Pose => ({
+    ...idle(m),
+    hop: 0.55 + Math.sin(m.t * 1.7 + m.offset) * 0.3,
+    sway: Math.sin(m.t * 0.9) * 0.06,
+    leftArm: [-0.2, 0, 0.75 + Math.sin(m.t * 1.7) * 0.2],
+    rightArm: [-0.75, 0, -0.2],
+    rightElbow: [-0.75, 0, 0],
+    leftLeg: { hip: -0.35 + Math.sin(m.t * 1.3) * 0.15, knee: 0.45 },
+    rightLeg: { hip: 0.1 - Math.sin(m.t * 1.3) * 0.15, knee: 0.35 },
+  }),
   /** Holds something up in the right hand */
   hold: (m: Moment): Pose => ({
     ...idle(m),

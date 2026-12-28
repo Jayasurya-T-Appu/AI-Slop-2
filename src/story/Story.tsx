@@ -13,11 +13,14 @@ import { Sfx, WithVoice } from "../components/Voice";
 import { Hallway, HALLWAY_NIGHT_STAGE, HALLWAY_STAGE } from "../sets/Hallway";
 import { Village, VILLAGE_STAGES, villageGround, type VillageSpot } from "../sets/Village";
 import { Town, TOWN_STAGES, type TownSpot } from "../sets/Town";
+import { Moon, MOON_STAGE } from "../sets/Kerala";
+import { OUTDOOR_STAGES, type OutdoorSpot, Outdoors } from "../sets/Outdoors";
 import { Room, type RoomSpot, roomStage } from "../sets/Room";
 import { ACTIONS, FACE_FROM_ACTION, SPEED } from "./acting";
 import { CAMERAS, frameShot } from "./cameras";
-import { Drips, PROPS } from "./props";
+import { Drips, drawProp } from "./props";
 import type { Plan, Shot, StoryVoice } from "./plan";
+import { talkOf } from "./talking";
 
 /** Where people stand, by how many there are. */
 const MARKS: [x: number, z: number][][] = [
@@ -39,6 +42,8 @@ const MARKS: [x: number, z: number][][] = [
   ],
 ];
 const STAGE_Z = -1;
+/** Blue air behind the windows of the bus */
+const BUS_SKY = { background: "#8fd3f5", haze: { color: "#8fd3f5", density: 0.004 } };
 const HAT_HEIGHT: Partial<Record<Look["hair"], number>> = { topHat: 1, wideHat: 0.4, bun: 0.5 };
 
 /** A value that may change during the shot, mostly in its first second. */
@@ -70,7 +75,7 @@ export const Story = ({ plan, voice }: StoryProps) => {
   }));
   return (
     <AbsoluteFill style={{ backgroundColor: "#0c1c52" }}>
-      <Picture shots={shots} voice={voice} rule={plan.rule} />
+      <Picture shots={shots} voice={voice} rule={plan.rule} speakers={plan.speakers} />
       <WithVoice voice={voice}>{voice.mixed ? null : <StorySounds shots={shots} />}</WithVoice>
     </AbsoluteFill>
   );
@@ -82,10 +87,12 @@ export const Picture = ({
   shots,
   voice,
   rule,
+  speakers,
 }: {
   shots: TimedShot[];
   voice: StoryVoice;
   rule?: string;
+  speakers?: Plan["speakers"];
 }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
@@ -99,6 +106,8 @@ export const Picture = ({
   const village = shot.place === "village";
   const room = shot.place === "room";
   const town = shot.place === "town";
+  const moon = shot.place === "moon";
+  const outdoors = shot.place === "outdoors";
   const spot = (shot.spot ?? "street") as VillageSpot;
   const roomSpot = (shot.spot ?? "bedroom") as RoomSpot;
   const behind = "behind" in CAMERAS[shot.camera];
@@ -155,15 +164,19 @@ export const Picture = ({
   });
 
   const night = shot.time !== "morning";
-  const stage = town
-    ? TOWN_STAGES[shot.frozen ? "frozen" : shot.time]
-    : village
-      ? VILLAGE_STAGES[shot.time]
-      : room
-        ? roomStage(shot.time)
-        : night
-          ? HALLWAY_NIGHT_STAGE
-          : HALLWAY_STAGE;
+  const stage = moon
+    ? { ...MOON_STAGE }
+    : outdoors
+      ? OUTDOOR_STAGES[shot.time]
+      : town
+        ? TOWN_STAGES[shot.frozen ? "frozen" : shot.time]
+        : village
+          ? VILLAGE_STAGES[shot.time]
+          : room
+            ? { ...roomStage(shot.time), ...(shot.spot === "bus" && !night ? BUS_SKY : {}) }
+            : night
+              ? HALLWAY_NIGHT_STAGE
+              : HALLWAY_STAGE;
   // Lightning: the picture lights up twice, quickly, at each thunder
   const thunders = [
     ...shots.flatMap((s) => (s.sounds ?? []).filter((x) => x.sound === "thunder").map((x) => x.at)),
@@ -186,7 +199,7 @@ export const Picture = ({
       {...stage}
       exposure={stage.exposure * (1 + flash * (room ? 0.35 : 1.1))}
       blur={
-        village || town
+        village || town || moon || outdoors
           ? // The village is much deeper than the hallway, and should stay readable
             { from: distance + depth + 4, to: distance + depth + 60, strength: 3 }
           : room
@@ -199,8 +212,16 @@ export const Picture = ({
       }
       subject={distance}
     >
-      <CameraRig {...camera} far={village || town ? 420 : 100} />
-      {town ? (
+      <CameraRig {...camera} far={village || town || moon || outdoors ? 420 : 100} />
+      {moon ? (
+        <Moon />
+      ) : outdoors ? (
+        <Outdoors
+          time={shot.time}
+          spot={(shot.spot ?? "lane") as OutdoorSpot}
+          people={shot.people}
+        />
+      ) : town ? (
         <Town
           time={shot.time}
           spot={(shot.spot ?? "station") as TownSpot}
@@ -233,11 +254,11 @@ export const Picture = ({
         ) : (
           <HeroLight edge="#fff0d0" edgePower={900} warmPower={0} />
         )
-      ) : night ? (
+      ) : night && !moon ? (
         <spotLight
           position={[-6, 9, 13]}
           color="#ffc58a"
-          intensity={room ? 420 : village ? 620 : 900}
+          intensity={room ? 420 : village || outdoors ? 620 : 900}
           angle={0.42}
           penumbra={1}
           castShadow
@@ -246,11 +267,10 @@ export const Picture = ({
           shadow-radius={6}
         />
       ) : null}
-      {(shot.props ?? []).map(({ prop, x, z = 0, turn = 0 }, i) => {
-        const Prop = PROPS[prop];
+      {(shot.props ?? []).map(({ prop, x, z = 0, turn = 0, size = 1, text }, i) => {
         return (
-          <group key={i} position={[x, 0, STAGE_Z + z]} rotation={[0, turn, 0]}>
-            <Prop />
+          <group key={i} position={[x, 0, STAGE_Z + z]} rotation={[0, turn, 0]} scale={size}>
+            {drawProp(prop, text)}
           </group>
         );
       })}
@@ -281,6 +301,7 @@ export const Picture = ({
                   face ?? (FACE_FROM_ACTION[action] as Expression) ?? pose.expression ?? "happy"
                 }
                 holding={holding}
+                talk={frozen ? undefined : talkOf(look, now, beat, voice, speakers)}
               />
             </FrostContext.Provider>
             {LOOKS[look].dripping ? (
@@ -292,7 +313,7 @@ export const Picture = ({
         );
       })}
       {/* The town has its own dust */}
-      {town ? null : (
+      {town || moon ? null : (
         <Dust
           center={[camera.lookAt[0], 3.2, camera.lookAt[2] + 1]}
           size={[11, 6, 5]}

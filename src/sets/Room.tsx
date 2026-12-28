@@ -1,9 +1,11 @@
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import { Block, type Vec3 } from "../components/Block";
+import { KeralaRoom, type KeralaRoomSpot } from "./Kerala";
 import { Door, Pane, type VillageTime } from "./Village";
 
 /** Rooms inside the village houses. "bed" is the bedroom, seen from the foot of the bed. */
-export type RoomSpot = "bedroom" | "bed" | "mayor" | "kitchen";
+type VillageRoomSpot = "bedroom" | "bed" | "mayor" | "kitchen";
+export type RoomSpot = VillageRoomSpot | KeralaRoomSpot;
 
 const DARK_LIGHTING = {
   keyPosition: [-7, 9, 17] as Vec3,
@@ -44,7 +46,7 @@ const WOOD_DARK = "#5f3d29";
 
 /** Where things are: x of the door, and where the back wall stands behind the characters. */
 const ROOMS: Record<
-  RoomSpot,
+  VillageRoomSpot,
   { doorX: number; x: number; wallZ: number; wall: string; low: string }
 > = {
   bedroom: { doorX: 2.4, x: 0, wallZ: -5, wall: "#7f93c4", low: "#5d6fa3" },
@@ -169,19 +171,27 @@ const Kitchen = () => (
   </>
 );
 
-export const Room = ({
-  spot,
-  time,
-  door = 0,
-  shake = false,
-}: {
-  spot: RoomSpot;
+type RoomProps = {
   time: VillageTime;
   /** 0 to 1: opens the door to the outside */
   door?: number;
   /** Somebody pounds on the door */
   shake?: boolean;
-}) => {
+};
+
+export const Room = ({ spot, ...props }: RoomProps & { spot: RoomSpot }) =>
+  spot === "home" || spot === "hall" || spot === "bus" ? (
+    <KeralaRoom spot={spot} dark={props.time !== "morning"} />
+  ) : (
+    <VillageRoom spot={spot} {...props} />
+  );
+
+const VillageRoom = ({
+  spot,
+  time,
+  door = 0,
+  shake = false,
+}: RoomProps & { spot: VillageRoomSpot }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;

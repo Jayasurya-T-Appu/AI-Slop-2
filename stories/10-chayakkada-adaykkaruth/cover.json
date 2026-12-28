@@ -1,0 +1,34 @@
+{
+  "title": [
+    "ചായ ഇല്ല!",
+    "നാട് ഉറങ്ങി!"
+  ],
+  "part": "",
+  "shot": {
+    "place": "outdoors",
+    "spot": "lane",
+    "time": "morning",
+    "camera": "group",
+    "focus": "police",
+    "people": false,
+    "cast": [
+      {
+        "look": "police",
+        "action": "doze",
+        "face": "sleepy"
+      },
+      {
+        "look": "unni",
+        "action": "brace",
+        "face": "scared"
+      },
+      {
+        "look": "amma",
+        "action": "doze",
+        "face": "sleepy"
+      }
+    ]
+  },
+  "paint": "In a quiet Kerala village lane with red walls and coconut palms a frightened boy with black hair and a blue checked shirt stands between a policeman in khaki with a blue cap and a woman in a green sari, who both sleep standing up with closed eyes. Soft morning light, funny mood.",
+  "seed": 7
+}

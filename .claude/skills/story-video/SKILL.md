@@ -100,10 +100,12 @@ A sound from `voice-and-sound` is marked `"mixed": true` in `public/voice/made/<
 - **face** (optional): `happy` `scared` `surprised` `sad` `angry` `sleepy` `laughing` `winking` `confused` `inLove`
 - **place** (optional): `hallway` (school, the default) · `village` (a street from a river up to an old castle) · `room` (inside the houses, with **spot** `bedroom` (default) `bed` `mayor` `kitchen`)
 - **place** `town` (the series town, Thiruvananthapuram): **spot** `station` (default) `terminal` `board`; camera `sign` with an empty cast reads the rule board, whose words are `rule` at the top of the plan; `"frozen": true` (night only) stops time: everybody turns to ice. A person with `"frozen": true` is ice too. `"people": false` empties the streets. No walking or running there. Looks `unni`, `appu`, `oldMan`, `amma` (sari), `police`; holding `watch`. Giants: `"grow": 4, "far": 12` on a person plus the camera `giant` puts them on the road, with a normal person (`"turn": 2.7`, looking up) in front to show the size; `"grow": [1, 4]` grows during the shot. Without `far`, or in any other camera, the picture zooms out and the size is lost. `stories/03-kallam-parayaruth/` is the example. `group` at the spot `board` hides the writing under the caption: use `sign`. `lookBehind` hides the face in close shots.
-- **time**: `morning` `night`, and in the village and rooms also `storm` (rain; each `thunder` sound also flashes lightning)
+- **place** `outdoors`: **spot** `lane` (default: Kerala houses, red walls, palms) or `beach` (boats, sea) · **place** `room`, spots `home` (Kerala living room with a WiFi router), `hall` (wedding feast) and `bus` (inside a moving bus) · **place** `moon`. `"people": false` empties the lane and the beach. Change the place within a story and between stories: the user does not want every story on the town square. The rule board stays the link.
+- More looks: `uncle` (glasses, mundu), `shopMan` (lungi), `conductor` (khaki, bag), `aunty` (pink sari), `unniMustache`. More actions: `eat` `doze` (with the face `sleepy`; not in `close`) `scrub` `crow` (rooster) `dance` `float` (moon). Holding: `tea` `phone`.
+- **time**: `morning` `night`, and everywhere but in the hallway also `storm` (rain; each `thunder` sound also flashes lightning)
 - Village only: **spot** `street` (default) `door` `river` `castle` · **flood** 0 to 1, where 1 is knee-high water in the street and 3.4 is a huge wave (empty cast only) · **house** `purple` (default) `blue` `green` `pink` picks the front door in the `door` spot · **door** 0 closed to 1 open, in the `door` spot. Write `[0, 1]` to change flood or door during the shot. Walking and running work only in the street.
 - Village and rooms: **door** and **shake** (`true` makes the doors rattle)
-- **props** (optional): `[{ "prop": "chair", "x": 2.3, "z": 0.4, "turn": -0.7 }]`, with `chair`, `backpack` or `clothesline` (washing between two posts, about `"z": -1.6`)
+- **props** (optional): `[{ "prop": "chair", "x": 2.3, "z": 0.4, "turn": -0.7 }]`, with `chair`, `backpack`, `clothesline` (washing between two posts, about `"z": -1.6`), `feast` (table with banana leaves, `"z": 1.35`, the person stands behind it), `sweets` `money` `dishes` (heaps, `"z": 1.5`), `teaStall` (`"z": -1.9`), `busStop`, or `comment` (a card, needs `"text"`, `"z": 1.7`, use the camera `full`). `"size"` makes one bigger or smaller. Stories 06 to 12 show them all (11 is only on the PC of the writer)
 - **sound**: `schoolBell` `lockerSlam` `pageTurn` `lightSwitch` `lightsOut` `lampBuzz` `thunder` `heartbeat` `whoosh` `whip` `knockOne` `knockThree` `knockPounding` `doorOpen` `rain` `river` `waterCrash`. Footsteps, night wind, storm rain and the river at its spot are added automatically. Everything gets quieter under the voice by itself, so volumes of 0.6 to 1 are right.
 
 ## Directing
@@ -118,7 +120,7 @@ A sound from `voice-and-sound` is marked `"mixed": true` in `public/voice/made/<
 
 ## When the story needs something new
 
-Only the school hallway, the village with its rooms, and the town exist. For another place, a prop or an animal, choose the closest honest staging and tell the user what is missing, or build it if the story depends on it. Do not show something that contradicts the words.
+For a place that is not in the lists above, a prop or an animal, choose the closest honest staging and tell the user what is missing, or build it if the story depends on it. Do not show something that contradicts the words.
 
 - Place: a file in `src/sets/`, then `place` in `src/story/plan.ts` and `Story.tsx`. `src/sets/Village.tsx` is the pattern to follow.
 - Action: `src/story/acting.ts` · camera: `src/story/cameras.ts` · person: `src/components/looks.ts` · prop: `src/story/props.tsx` · sound: `src/components/sounds.ts` (and its license in `public/sfx/CREDITS.md`)
@@ -126,4 +128,8 @@ Only the school hallway, the village with its rooms, and the town exist. For ano
 
 ## Checking the sheet
 
-Look for: faces hidden or cut off, captions over a face, the wrong person or feeling, two neighbouring shots that look alike, people overlapping, and edges of the set. Sheet pictures are from slightly past the middle of each shot. Mouths do not move with the words yet, so do not promise that.
+Look for: faces hidden or cut off, captions over a face, the wrong person or feeling, two neighbouring shots that look alike, people overlapping, and edges of the set. Sheet pictures are from slightly past the middle of each shot.
+
+## Mouths
+
+The mouth of the person who speaks moves with the sound: `PY sound` measures the voice 30 times a second and writes it as `mouth` into `public/voice/made/<name>.json`. The name in `story.json` must be the look (`unni`, `shopman` for `shopMan`); otherwise add `"speakers": { "unni": "hero" }` at the top of `shots.json`. A list means that one voice belongs to several looks. Without voices (`--plan`) mouths only follow the words. Somebody who speaks must be in the shot, or nobody's mouth moves.

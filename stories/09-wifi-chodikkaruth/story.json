@@ -1,0 +1,25 @@
+{
+ "title": "വൈഫൈ ചോദിക്കരുത്!",
+ "language": "ml",
+ "tune": "ukulele",
+ "look": "studio",
+ "sets": true,
+ "sound": "wide",
+ "captions": "word",
+ "captionY": 0.73,
+ "music": {"volume": 0},
+ "voice": {"style": "talk", "seed": 7, "tempo": 1.0, "flow": "natural", "narrator": "blox-machan"},
+ "characters": {"uncle": {"pos": [2, 5], "voice": -3}, "amma": {"pos": [1, 4], "voice": 2.5}},
+ "lines": [
+  {"by": "uncle", "text": "[helpless] [slow] ഇനിയും എത്ര പാത്രം കഴുകണം?", "en": "How many more dishes must I wash?", "bgm": 0, "pause": 1.2, "do": [{"at": 0, "sfx": "splash", "vol": 0.4}, {"at": "end", "sfx": "drip", "vol": 0.6}]},
+  {"text": "[serious] ഈ നഗരത്തിൽ ഒരു നിയമമുണ്ട്. ഇവിടെ വൈഫൈ ചോദിക്കരുത്.", "en": "This town has one rule. Don't ask for the WiFi here.", "bgm": 0, "pause": 0.7, "do": [{"at": "end", "sfx": "boom", "vol": 0.7}]},
+  {"by": "uncle", "text": "[serious] മോനേ, വൈഫൈ പാസ്‌വേഡ് എന്താ?", "en": "Son, what's the WiFi password?", "pause": 0.7, "hush": ["end", 0.5], "do": [{"at": 0, "sfx": "rewind", "vol": 0.35}, {"at": 0, "sfx": "town", "vol": 0.3, "len": 20}, {"at": "end", "sfx": "sting", "vol": 0.6}]},
+  {"by": "amma", "text": "[proud] ഞാൻ പാസ്‌വേഡ് മാറ്റി!", "en": "I changed the password!", "pause": 0.9, "do": [{"at": "end", "sfx": "magic", "vol": 0.6}]},
+  {"by": "uncle", "text": "[scared] പുതിയ പാസ്‌വേഡ് എന്താ?", "en": "What's the new password?"},
+  {"by": "amma", "text": "[calm] ആദ്യം പാത്രം കഴുക്.", "en": "First wash the dishes.", "pause": 0.8, "hush": ["end", 0.6]},
+  {"by": "uncle", "text": "[confused] ആദ്യം, പാത്രം, കഴുക്... ഇത് തെറ്റാണല്ലോ!", "en": "First, wash, the, dishes... it says that's wrong!", "pause": 0.7, "do": [{"at": 0.15, "sfx": "tick", "vol": 0.4, "len": 0.8}, {"at": "end", "sfx": "powerdown", "vol": 0.6}]},
+  {"by": "amma", "text": "[angry] [shouts] പാസ്‌വേഡ് അല്ല! ശരിക്കും കഴുക്!", "en": "Not the password! Really wash them!", "pause": 0.6, "do": [{"at": "end", "sfx": "slap", "vol": 0.6}]},
+  {"by": "uncle", "text": "[relieved] എല്ലാം കഴുകി! ഇനി... പാസ്‌വേഡ്?", "en": "All washed! Now... the password?", "pause": 0.9, "hush": ["end", 0.8], "do": [{"at": 0, "sfx": "splash", "vol": 0.35}]},
+  {"by": "amma", "text": "[funny] മോനേ... നെറ്റ് തീർന്നു!", "en": "Son... the data is finished!", "bgm": 0, "pause": 1.4, "do": [{"at": "end", "sfx": "powerdown", "vol": 1}, {"at": "end", "sfx": "sting", "vol": 0.5}]}
+ ]
+}

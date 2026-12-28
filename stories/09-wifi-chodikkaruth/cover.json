@@ -1,0 +1,30 @@
+{
+  "title": [
+    "WiFi",
+    "ചോദിക്കരുത്!"
+  ],
+  "part": "",
+  "shot": {
+    "place": "room",
+    "spot": "kitchen",
+    "time": "morning",
+    "camera": "full",
+    "focus": "uncle",
+    "props": [
+      {
+        "prop": "dishes",
+        "x": 0,
+        "z": 1.5
+      }
+    ],
+    "cast": [
+      {
+        "look": "uncle",
+        "action": "scrub",
+        "face": "sad"
+      }
+    ]
+  },
+  "paint": "A sad man with grey hair, glasses, a mustache and a cream shirt washes a huge mountain of steel plates and pots with foam, in an old village kitchen. Warm light, funny mood.",
+  "seed": 7
+}

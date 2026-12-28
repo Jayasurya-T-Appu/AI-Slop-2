@@ -43,6 +43,9 @@ public class Story : INotifyPropertyChanged {
     // There is a finished video, or someone marked it by hand
     public bool Done { get { return done; } set { done = value; Tell("Done"); Tell("Mark"); Tell("Tick"); Tell("Flip"); } }
     public string Flip { get { return done ? "Unmark" : "Mark done"; } }
+    // False when it was made on another PC, so there is no folder to open
+    bool here = true;
+    public bool Here { get { return here; } set { here = value; Tell("Here"); } }
     // Not while it is being made
     public bool Still { get { return still; } set { still = value; Tell("Still"); } }
     public bool Tick { get { return done && order == 0; } }
@@ -171,7 +174,7 @@ public static class Pc {
                 </Grid>
               </Button>
               <Button Grid.Column="1" Content="{Binding Flip}" IsEnabled="{Binding Still}" Tag="flip" Width="98" Padding="4,8" Margin="8,0,0,0" ToolTip="Set the done mark by hand"/>
-              <Button Grid.Column="2" Content="Folder" Tag="folder" Margin="8,0,0,0" ToolTip="Open the folder of this story"/>
+              <Button Grid.Column="2" Content="Folder" Tag="folder" IsEnabled="{Binding Here}" Margin="8,0,0,0" ToolTip="Open the folder of this story"/>
             </Grid>
           </DataTemplate>
         </ItemsControl.ItemTemplate>
@@ -269,11 +272,12 @@ function Update-List {
             'new' { Set-State $story 'New' 'new' }
             'ready' {
                 $when = if ($item.made) { ([datetime]$item.made).ToLocalTime().ToString('d MMM, HH:mm', [Globalization.CultureInfo]::InvariantCulture) }
-                $detail = if ($item.marked) { 'Marked as done by hand.' } else { "Made $when" }
+                $detail = if ($item.elsewhere) { 'Made on the other PC. Nothing to do here.' } elseif ($item.marked) { 'Marked as done by hand.' } else { "Made $when" }
                 if ($item.edited) { $detail += '. The story was edited after that.' }
                 Set-State $story 'Done' 'ready' $detail
                 $story.Done = $true
                 $story.Free = -not $item.missing
+                if ($item.elsewhere) { $story.Here = $false; $story.Still = $false }
             }
             default { Set-State $story 'Not complete' 'bad' "$($item.missing) is missing. Press Update."; $story.Free = $false }
         }

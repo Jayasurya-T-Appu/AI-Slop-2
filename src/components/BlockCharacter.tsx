@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { Block, COLORS, FoldsContext, type Vec3 } from "./Block";
-import { type Expression, FACES, Glasses } from "./Faces";
+import { type Expression, Face, Glasses, type Talk } from "./Faces";
 import { Hair, Hat } from "./Hair";
 import { checked } from "./fabric";
 import { box, merge, Solid } from "./solid";
@@ -20,6 +20,8 @@ export type LegPose = {
 /** All angles in radians. With no props he stands still, facing +z. */
 export type Pose = {
   expression?: Expression;
+  /** Set while this person speaks: moves the mouth */
+  talk?: Talk;
   headTurn?: number;
   headTilt?: number;
   headNod?: number;
@@ -88,6 +90,38 @@ export const HELD = {
           <meshStandardMaterial color={color} emissive={color} emissiveIntensity={1.4} />
         </mesh>
       ))}
+    </group>
+  ),
+  /** Glass of milk tea */
+  tea: () => (
+    <group position={[0, -0.62, 0]} rotation={[1.5, 0, 0]}>
+      <group position={[0, 0.3, 0.16]}>
+        <mesh castShadow>
+          <cylinderGeometry args={[0.24, 0.19, 0.56, 28]} />
+          <meshStandardMaterial color="#b8713a" roughness={0.18} />
+        </mesh>
+        <mesh position={[0, 0.3, 0]}>
+          <cylinderGeometry args={[0.245, 0.24, 0.1, 28]} />
+          <meshStandardMaterial color="#f3dfc0" roughness={0.6} />
+        </mesh>
+        <mesh position={[0, -0.27, 0]}>
+          <cylinderGeometry args={[0.2, 0.2, 0.05, 28]} />
+          <meshStandardMaterial color="#e8f2f6" roughness={0.1} />
+        </mesh>
+      </group>
+    </group>
+  ),
+  phone: () => (
+    <group position={[0, -0.62, 0]} rotation={[1.5, 0, 0]}>
+      <Block size={[0.5, 0.92, 0.09]} color="#17181f" position={[0, 0.34, 0.16]} radius={0.05} />
+      <mesh position={[0, 0.34, 0.215]}>
+        <planeGeometry args={[0.42, 0.8]} />
+        <meshStandardMaterial color="#5fb0ff" emissive="#5fb0ff" emissiveIntensity={0.7} />
+      </mesh>
+      <mesh position={[0, 0.34, 0.11]} rotation={[0, Math.PI, 0]}>
+        <planeGeometry args={[0.42, 0.8]} />
+        <meshStandardMaterial color="#5fb0ff" emissive="#5fb0ff" emissiveIntensity={0.7} />
+      </mesh>
     </group>
   ),
   package: () => (
@@ -382,6 +416,46 @@ const Sari = () => {
   );
 };
 
+/** Cloth around the legs that reaches the ankles, folded over in front. */
+const Mundu = () => {
+  const { colors: c } = useLook();
+  return (
+    <>
+      <Block
+        size={[1.46, 1.12, 1.06]}
+        color={c.trousers}
+        fabric
+        position={[0, 0.72, 0.02]}
+        radius={0.15}
+      />
+      <Block
+        size={[0.72, 1.06, 0.08]}
+        color={c.trousers}
+        fabric
+        position={[0.3, 0.71, 0.55]}
+        radius={0.03}
+      />
+      <Block size={[0.07, 1.06, 0.1]} color={c.trouserCuff} position={[-0.06, 0.71, 0.56]} />
+      <Block size={[1.5, 0.11, 1.1]} color={c.trouserCuff} fabric position={[0, 0.24, 0.02]} />
+    </>
+  );
+};
+
+/** Leather bag of a bus conductor, on a strap across the chest. */
+const Bag = () => (
+  <>
+    <Block
+      size={[0.14, 1.9, 0.06]}
+      color="#5a3018"
+      position={[0.05, 1.65, 0.56]}
+      rotation={[0, 0, 0.72]}
+    />
+    <Block size={[0.78, 0.62, 0.32]} color="#6f3d1f" position={[-0.62, 0.92, 0.55]} radius={0.08} />
+    <Block size={[0.8, 0.26, 0.34]} color="#5a3018" position={[-0.62, 1.1, 0.56]} radius={0.06} />
+    <Block size={[0.14, 0.12, 0.06]} color="#e2b13c" position={[-0.62, 0.98, 0.74]} />
+  </>
+);
+
 /** Half-sleeve shirt with a collar, or a T-shirt, worn over the trousers. */
 const EverydayTop = () => {
   const { colors: c, outfit } = useLook();
@@ -483,6 +557,7 @@ const EverydayTop = () => {
 export const BlockCharacter = ({
   look = "hero",
   expression = "happy",
+  talk,
   headTurn = 0,
   headTilt = 0,
   headNod = 0,
@@ -523,6 +598,8 @@ export const BlockCharacter = ({
                 <>
                   {person.outfit === "sari" ? <Sari /> : <EverydayTop />}
                   {person.outfit === "sari" ? null : <Sewing />}
+                  {person.mundu ? <Mundu /> : null}
+                  {person.bag ? <Bag /> : null}
                 </>
               ) : (
                 <>
@@ -713,7 +790,7 @@ export const BlockCharacter = ({
                 scale={HEAD_SCALE}
               >
                 <Block size={[2.1, 2, 1.9]} color={c.skin} position={[0, 1, 0]} radius={0.27} />
-                {FACES[expression]}
+                <Face expression={expression} talk={talk} />
                 <Hair />
                 {person.glasses ? <Glasses /> : null}
               </group>

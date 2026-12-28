@@ -107,7 +107,8 @@ const buildPerson = ({ kind, colors: [main, second, skin] }: Person) => {
 const wrap = (x: number, half: number) =>
   ((((x + half) % (half * 2)) + half * 2) % (half * 2)) - half;
 
-const Walker = ({ person, index, t }: { person: Person; index: number; t: number }) => {
+/** One person of the crowd, also for other places */
+export const Townsperson = ({ person, index, t }: { person: Person; index: number; t: number }) => {
   const parts = useMemo(() => buildPerson(person), [person]);
   const { walk = 0, chat, x, z, turn = 0, size = 1 } = person;
   const step = walk ? Math.sin(t * Math.abs(walk) * 2.3 + index * 1.7) : 0;
@@ -382,7 +383,7 @@ const TERMINAL_SIDE: Person[] = [
 export const Townsfolk = ({ side, t }: { side: "station" | "terminal"; t: number }) => (
   <>
     {(side === "station" ? STATION_SIDE : TERMINAL_SIDE).map((person, i) => (
-      <Walker key={i} person={person} index={i} t={t} />
+      <Townsperson key={i} person={person} index={i} t={t} />
     ))}
   </>
 );

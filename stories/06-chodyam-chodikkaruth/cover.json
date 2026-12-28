@@ -1,0 +1,31 @@
+{
+  "title": [
+    "ചോദിച്ചാൽ",
+    "ഫൈൻ!"
+  ],
+  "part": "",
+  "shot": {
+    "place": "outdoors",
+    "spot": "lane",
+    "time": "morning",
+    "camera": "full",
+    "focus": "unni",
+    "props": [
+      {
+        "prop": "money",
+        "x": 0,
+        "z": 1.5,
+        "size": 1
+      }
+    ],
+    "cast": [
+      {
+        "look": "unni",
+        "action": "cheer",
+        "face": "laughing"
+      }
+    ]
+  },
+  "paint": "A cheerful boy with black hair and a blue checked shirt jumps with joy behind a huge heap of colourful banknotes in a sunny green Kerala village lane with red walls and coconut palms. Notes fly through the air around him. Bright warm sunlight.",
+  "seed": 7
+}

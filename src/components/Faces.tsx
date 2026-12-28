@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { createContext, type ReactNode, useContext } from "react";
 import { Block, COLORS } from "./Block";
 import { DataTexture, LinearFilter, Shape } from "three";
 import { useLook } from "./looks";
@@ -285,6 +285,57 @@ const Zed = ({ x, y, size }: { x: number; y: number; size: number }) => (
   </group>
 );
 
+/** A speaking mouth: how far it is open, and from round ("o") to wide ("ee"). Both 0 to 1. */
+export type Talk = { open: number; wide: number };
+const TalkContext = createContext<Talk | undefined>(undefined);
+
+/** The mouth of a face at rest. It makes room for `TalkMouth` while the person speaks. */
+const Rest = ({ children }: { children: ReactNode }) => (useContext(TalkContext) ? null : children);
+
+/** `mood` 1 lifts the corners, -1 lowers them. */
+const TalkMouth = ({ open, wide, mood }: Talk & { mood: number }) => {
+  const w = (0.2 + 0.13 * wide) * (1 - 0.12 * open);
+  const h = 0.05 + 0.4 * open;
+  const corner = mood * 0.075;
+  /** The lips, `pad` larger on every side */
+  const lips = (pad: number) =>
+    smileShape((s) => {
+      const top = h * 0.3 - corner * 0.6 + pad;
+      const bottom = -h * 0.7 - corner * 0.6 - pad;
+      const x = w + pad;
+      s.moveTo(-x, corner);
+      s.bezierCurveTo(-x, corner + pad + h * 0.2, -w * 0.6, top, 0, top);
+      s.bezierCurveTo(w * 0.6, top, x, corner + pad + h * 0.2, x, corner);
+      s.bezierCurveTo(x, corner - pad - h * 0.45, w * 0.65, bottom, 0, bottom);
+      s.bezierCurveTo(-w * 0.65, bottom, -x, corner - pad - h * 0.45, -x, corner);
+    });
+  const middle = -corner * 0.6;
+  return (
+    <group position={[0, 0.46, 0.956]}>
+      <mesh>
+        <shapeGeometry args={[lips(0.035), 24]} />
+        <meshStandardMaterial color={COLORS.ink} roughness={0.5} />
+      </mesh>
+      {open > 0.08 ? (
+        <>
+          <mesh position={[0, 0, 0.005]}>
+            <shapeGeometry args={[lips(0), 24]} />
+            <meshStandardMaterial color="#7a1c28" roughness={0.35} />
+          </mesh>
+          <mesh position={[0, middle - h * 0.47, 0.01]} scale={[w * 0.5, h * 0.17, 1]}>
+            <circleGeometry args={[1, 32]} />
+            <meshStandardMaterial color={TONGUE} roughness={0.35} />
+          </mesh>
+          <mesh position={[0, middle + h * 0.17, 0.012]} scale={[w * 0.56, h * 0.09, 1]}>
+            <circleGeometry args={[1, 32]} />
+            <meshStandardMaterial color={WHITE} roughness={0.35} />
+          </mesh>
+        </>
+      ) : null}
+    </group>
+  );
+};
+
 export const FACES = {
   happy: (
     <>
@@ -294,7 +345,9 @@ export const FACES = {
           <Cheek side={s} />
         </>
       ))}
-      <OpenSmile />
+      <Rest>
+        <OpenSmile />
+      </Rest>
     </>
   ),
   scared: (
@@ -307,10 +360,12 @@ export const FACES = {
           <Brow side={s} y={1.4} tilt={-0.3} />
         </>
       ))}
-      {/* Trembling zigzag mouth */}
-      {[-2.5, -1.5, -0.5, 0.5, 1.5, 2.5].map((i, n) => (
-        <Piece key={i} x={i * 0.13} y={0.46} w={0.2} h={0.08} tilt={n % 2 ? -0.75 : 0.75} />
-      ))}
+      <Rest>
+        {/* Trembling zigzag mouth */}
+        {[-2.5, -1.5, -0.5, 0.5, 1.5, 2.5].map((i, n) => (
+          <Piece key={i} x={i * 0.13} y={0.46} w={0.2} h={0.08} tilt={n % 2 ? -0.75 : 0.75} />
+        ))}
+      </Rest>
       <Piece x={0.88} y={1.12} w={0.13} h={0.2} color={TEAR} />
       <Piece x={-0.88} y={0.72} w={0.11} h={0.17} color={TEAR} />
     </>
@@ -324,8 +379,10 @@ export const FACES = {
           <Cheek side={s} />
         </>
       ))}
-      <Piece y={0.4} w={0.4} h={0.48} />
-      <Piece y={0.36} w={0.26} h={0.3} z={0.02} color={MOUTH} />
+      <Rest>
+        <Piece y={0.4} w={0.4} h={0.48} />
+        <Piece y={0.36} w={0.26} h={0.3} z={0.02} color={MOUTH} />
+      </Rest>
     </>
   ),
   sad: (
@@ -336,7 +393,9 @@ export const FACES = {
           <Brow side={s} y={1.33} tilt={-0.4} />
         </>
       ))}
-      <Mouth y={0.48} curve={-1} w={0.4} />
+      <Rest>
+        <Mouth y={0.48} curve={-1} w={0.4} />
+      </Rest>
       <Piece x={0.5} y={0.66} w={0.13} h={0.22} color={TEAR} />
       <Piece x={0.5} y={0.4} w={0.1} h={0.14} color={TEAR} />
     </>
@@ -350,13 +409,23 @@ export const FACES = {
           <Cheek side={s} color="#d9432f" />
         </>
       ))}
-      {/* Gritted teeth */}
-      <Piece y={0.44} w={0.76} h={0.32} />
-      {[-1.5, -0.5, 0.5, 1.5].flatMap((i) =>
-        [0.51, 0.37].map((y) => (
-          <Piece key={`${i}-${y}`} x={i * 0.165} y={y} w={0.145} h={0.115} z={0.02} color={WHITE} />
-        )),
-      )}
+      <Rest>
+        {/* Gritted teeth */}
+        <Piece y={0.44} w={0.76} h={0.32} />
+        {[-1.5, -0.5, 0.5, 1.5].flatMap((i) =>
+          [0.51, 0.37].map((y) => (
+            <Piece
+              key={`${i}-${y}`}
+              x={i * 0.165}
+              y={y}
+              w={0.145}
+              h={0.115}
+              z={0.02}
+              color={WHITE}
+            />
+          )),
+        )}
+      </Rest>
     </>
   ),
   sleepy: (
@@ -369,7 +438,9 @@ export const FACES = {
           <Cheek side={s} />
         </>
       ))}
-      <Piece y={0.44} w={0.2} h={0.2} />
+      <Rest>
+        <Piece y={0.44} w={0.2} h={0.2} />
+      </Rest>
       <Zed x={1.43} y={1.95} size={0.26} />
       <Zed x={1.5} y={2.5} size={0.4} />
     </>
@@ -383,9 +454,11 @@ export const FACES = {
           <Cheek side={s} />
         </>
       ))}
-      <Piece y={0.46} w={0.84} h={0.5} />
-      <Piece y={0.62} w={0.7} h={0.12} z={0.02} color={WHITE} />
-      <Piece y={0.31} w={0.44} h={0.16} z={0.02} color={TONGUE} />
+      <Rest>
+        <Piece y={0.46} w={0.84} h={0.5} />
+        <Piece y={0.62} w={0.7} h={0.12} z={0.02} color={WHITE} />
+        <Piece y={0.31} w={0.44} h={0.16} z={0.02} color={TONGUE} />
+      </Rest>
     </>
   ),
   winking: (
@@ -397,9 +470,11 @@ export const FACES = {
       {both((s) => (
         <Cheek side={s} />
       ))}
-      {/* Lopsided grin */}
-      <Piece x={0.02} y={0.46} w={0.46} h={0.1} tilt={0.15} />
-      <Piece x={0.27} y={0.56} w={0.1} h={0.2} />
+      <Rest>
+        {/* Lopsided grin */}
+        <Piece x={0.02} y={0.46} w={0.46} h={0.1} tilt={0.15} />
+        <Piece x={0.27} y={0.56} w={0.1} h={0.2} />
+      </Rest>
     </>
   ),
   confused: (
@@ -408,9 +483,11 @@ export const FACES = {
       <Eye side={1} w={0.24} h={0.24} y={0.93} />
       <Brow side={-1} y={1.41} tilt={0} />
       <Brow side={1} y={1.17} tilt={0.22} />
-      <Piece x={-0.2} y={0.42} w={0.26} h={0.1} />
-      <Piece x={0} y={0.48} w={0.22} h={0.1} tilt={0.7} />
-      <Piece x={0.2} y={0.54} w={0.26} h={0.1} />
+      <Rest>
+        <Piece x={-0.2} y={0.42} w={0.26} h={0.1} />
+        <Piece x={0} y={0.48} w={0.22} h={0.1} tilt={0.7} />
+        <Piece x={0.2} y={0.54} w={0.26} h={0.1} />
+      </Rest>
     </>
   ),
   inLove: (
@@ -421,10 +498,30 @@ export const FACES = {
           <Cheek side={s} />
         </>
       ))}
-      <Piece y={0.45} w={0.54} h={0.28} />
-      <Piece y={0.38} w={0.36} h={0.12} z={0.02} color={TONGUE} />
+      <Rest>
+        <Piece y={0.45} w={0.54} h={0.28} />
+        <Piece y={0.38} w={0.36} h={0.12} z={0.02} color={TONGUE} />
+      </Rest>
     </>
   ),
 } satisfies Record<string, ReactNode>;
 
 export type Expression = keyof typeof FACES;
+
+const MOODS: Partial<Record<Expression, number>> = {
+  happy: 1,
+  laughing: 1,
+  winking: 1,
+  inLove: 1,
+  scared: -0.6,
+  sad: -1,
+  angry: -0.8,
+};
+
+/** A face. With `talk` its mouth speaks, while eyes and brows keep the feeling. */
+export const Face = ({ expression, talk }: { expression: Expression; talk?: Talk }) => (
+  <TalkContext.Provider value={talk}>
+    {FACES[expression]}
+    {talk ? <TalkMouth {...talk} mood={MOODS[expression] ?? 0} /> : null}
+  </TalkContext.Provider>
+);

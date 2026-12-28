@@ -13,6 +13,8 @@ The owner approved this sound on 28 December 2026: natural pauses, even loudness
 
 ## 1. Read the script
 
+- **Short.** Stories for the town series stay under 35 seconds: about 9 or 10 short lines, and at most 30 s with `--plan`, because real voices take about a tenth longer. Too long: cut lines, never raise the tempo.
+- **Easy words.** Mainly everyday Malayalam. Where the Malayalam word is hard or bookish, use the English word people really say (password, enjoy). In `story.json` write it in Malayalam letters for the voice; the list `ENGLISH` in `src/story/plan.ts` shows it as English in the captions, and the rule board and the cover title may have English letters directly.
 - **Keep the user's words.** Fix nothing silently. If a line is English or Malayalam in English letters, write it in Malayalam script, and show those lines with their English meaning before making voices. The same if a line must be split or shortened. If the script is already in Malayalam, go on without asking.
 - **Feeling tags** in the script, as in ElevenLabs, are the user's own directing. Keep them in `text`: `"[scared] [whispers] ആരാ... [pause] അവിടെ?"`. The program turns them into this model's tags and leaves them out of the captions. All words: `scripts/voice_tags.py`. Without tags, you choose the feeling, with `tone` or with a tag.
   - Feelings: `[happy] [excited] [funny] [scared] [angry] [sad] [surprised] [confused] [calm] [serious] [loving] [sarcastic]` and more. A line has one feeling: a tag in the middle that changes it means two lines, so split there and say so.

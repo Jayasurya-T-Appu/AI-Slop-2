@@ -1,6 +1,7 @@
 {
  "voice": "made/01-chirikkaruth",
  "format": "tall",
+ "speakers": {"unni": "hero", "appu": "spikyBoy"},
  "shots": [
   {
    "line": 1,

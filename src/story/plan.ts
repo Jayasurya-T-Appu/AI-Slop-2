@@ -4,6 +4,7 @@ import { type LookName, LOOKS } from "../components/looks";
 import { SOUNDS } from "../components/sounds";
 import type { Voice } from "../components/Voice";
 import { type HeldName, HELD } from "../components/BlockCharacter";
+import type { OutdoorSpot } from "../sets/Outdoors";
 import type { RoomSpot } from "../sets/Room";
 import type { TownSpot } from "../sets/Town";
 import type { VillageHouse, VillageSpot, VillageTime } from "../sets/Village";
@@ -37,20 +38,20 @@ export type Shot = {
   /** Films from the other side */
   flip?: boolean;
   /** Where it happens. "hallway" when left out. */
-  place?: "hallway" | "village" | "room" | "town";
-  /** Which part of the village ("street" when left out), room ("bedroom") or town ("station") */
-  spot?: VillageSpot | RoomSpot | TownSpot;
+  place?: "hallway" | "village" | "room" | "town" | "outdoors" | "moon";
+  /** Which part of the village ("street" when left out), room ("bedroom"), town ("station") or outdoors ("lane") */
+  spot?: VillageSpot | RoomSpot | TownSpot | OutdoorSpot;
   /** Town at night: time has stopped. People and traffic are ice, the lamps are dim. */
   frozen?: boolean;
-  /** Town: without people and traffic when false */
+  /** Town and outdoors: without people and traffic when false */
   people?: boolean;
   /** Which door the village spot "door" shows, by its color. "purple" when left out. */
   house?: VillageHouse;
   /** Somebody pounds on the doors: they rattle */
   shake?: boolean;
   /** Things on the floor. x is to the right, z toward the camera. */
-  props?: { prop: PropName; x: number; z?: number; turn?: number }[];
-  /** "storm" exists only in the village and its rooms */
+  props?: { prop: PropName; x: number; z?: number; turn?: number; size?: number; text?: string }[];
+  /** "storm" does not exist in the hallway */
   time: VillageTime;
   /** Village: 0 is dry, 1 is knee-high water in the street. Two numbers change it during the shot. */
   flood?: number | [number, number];
@@ -74,6 +75,8 @@ export type Plan = {
   /** What the rule board in the town says, in one or two lines */
   rule?: string;
   format: "tall" | "wide";
+  /** Who has which voice, when the name in story.json is not the look: { "unni": "hero" } */
+  speakers?: Record<string, LookName | LookName[]>;
   shots: Shot[];
 };
 
@@ -100,12 +103,25 @@ const getJson = async (path: string) => {
   return response.json();
 };
 
+/**
+ * English words that captions show in English letters. In story.json they stay in Malayalam letters,
+ * because the voice reads them better that way. Only for words that are hard to read in Malayalam.
+ */
+const ENGLISH: Record<string, string> = { വൈഫൈ: "WiFi", പാസ്‌വേഡ്: "Password" };
+const inEnglish = (voice: StoryVoice): StoryVoice => ({
+  ...voice,
+  words: voice.words.map((word) => ({
+    ...word,
+    text: Object.entries(ENGLISH).reduce((text, [from, to]) => text.replace(from, to), word.text),
+  })),
+});
+
 /** Loads the shots of stories/<name>/ with its voice, and stops with a list of every mistake in it. */
 export const loadStory = async (name: string, strict = false) => {
   const planned: Omit<Plan, "shots"> & { shots: PlannedShot[] } = await getJson(
     `stories/${name}.json`,
   );
-  const voice: StoryVoice = await getJson(`voice/${planned.voice}.json`);
+  const voice = inEnglish(await getJson(`voice/${planned.voice}.json`));
   const plan: Plan = { ...planned, shots: withStarts(planned.shots, voice.sentences ?? []) };
   const { problems, timing } = findProblems(plan, voice);
   // Voices made on another PC can be a little longer or shorter. That must not stop a finished plan.
@@ -145,7 +161,10 @@ const withStarts = (shots: PlannedShot[], sentences: Sentence[]) => {
   });
 };
 
-const findProblems = ({ format, shots }: Plan, { seconds, mixed, sentences = [] }: StoryVoice) => {
+const findProblems = (
+  { format, shots, speakers = {} }: Plan,
+  { seconds, mixed, sentences = [] }: StoryVoice,
+) => {
   const problems: string[] = [];
   const timing: string[] = [];
   const known = (where: string, kind: string, value: string, all: object) => {
@@ -153,6 +172,7 @@ const findProblems = ({ format, shots }: Plan, { seconds, mixed, sentences = [] 
       problems.push(`${where}: unknown ${kind} "${value}". Use: ${Object.keys(all).join(", ")}`);
   };
   if (!["tall", "wide"].includes(format)) problems.push('format must be "tall" or "wide"');
+  for (const look of Object.values(speakers).flat()) known("speakers", "look", look, LOOKS);
   if (shots[0]?.start !== 0) problems.push("the first shot must start at 0");
 
   shots.forEach((shot, i) => {
@@ -161,7 +181,14 @@ const findProblems = ({ format, shots }: Plan, { seconds, mixed, sentences = [] 
     const before = shots[i - 1];
     known(where, "camera", shot.camera, CAMERAS);
     const place = shot.place ?? "hallway";
-    known(where, "place", place, { hallway: 1, village: 1, room: 1, town: 1 });
+    known(where, "place", place, {
+      hallway: 1,
+      village: 1,
+      room: 1,
+      town: 1,
+      outdoors: 1,
+      moon: 1,
+    });
     known(where, "time", shot.time, {
       morning: 1,
       night: 1,
@@ -169,15 +196,20 @@ const findProblems = ({ format, shots }: Plan, { seconds, mixed, sentences = [] 
     });
     const spots =
       place === "room"
-        ? { bedroom: 1, bed: 1, mayor: 1, kitchen: 1 }
+        ? { bedroom: 1, bed: 1, mayor: 1, kitchen: 1, home: 1, hall: 1, bus: 1 }
         : place === "town"
           ? { station: 1, terminal: 1, board: 1 }
-          : { street: 1, door: 1, river: 1, castle: 1 };
+          : place === "outdoors"
+            ? { lane: 1, beach: 1 }
+            : { street: 1, door: 1, river: 1, castle: 1 };
     if (shot.frozen && (place !== "town" || shot.time !== "night"))
       problems.push(`${where}: "frozen" works only in the town at night`);
     if (shot.spot) known(where, "spot", shot.spot, spots);
     if (shot.house) known(where, "house", shot.house, { purple: 1, blue: 1, green: 1, pink: 1 });
-    for (const { prop } of shot.props ?? []) known(where, "prop", prop, PROPS);
+    for (const { prop, text } of shot.props ?? []) {
+      known(where, "prop", prop, PROPS);
+      if (prop === "comment" && !text) problems.push(`${where}: a comment needs "text"`);
+    }
     const room =
       place === "hallway" || (place === "village" && (shot.spot ?? "street") === "street");
     const empty = !shot.cast.length && ["wide", "sign"].includes(shot.camera);

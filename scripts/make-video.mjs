@@ -46,6 +46,9 @@ const markOf = (paths) => {
   return hash.digest("hex");
 };
 
+/** Stories that were made on another PC and are not in git. The window shows them as done. */
+const ELSEWHERE = "stories/made-elsewhere.json";
+
 /** What someone said about a story by hand: "done", "not done" or nothing. Not in git, so a pull never changes it. */
 const markedBy = (folder) => {
   const file = `${folder}/sound/marked.txt`;
@@ -126,6 +129,19 @@ if (LIST) {
       state: finished ? "finished" : ready ? "ready" : missing ? "missing" : "new",
     }),
   );
+  for (const { name, title, added: when } of existsSync(ELSEWHERE) ? json(ELSEWHERE) : [])
+    if (!stories.some((story) => story.name === name))
+      rows.push({
+        name,
+        title,
+        missing: "the story",
+        made: "",
+        added: when,
+        marked: true,
+        edited: false,
+        elsewhere: true,
+        state: "ready",
+      });
   console.log(JSON.stringify(rows));
   process.exit(0);
 }

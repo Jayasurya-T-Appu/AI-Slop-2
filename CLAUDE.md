@@ -38,8 +38,9 @@ Remotion renders React to video; Three.js (via `@remotion/three` and React Three
 
 ## Characters
 
-- `<BlockCharacter look="hero" expression="happy" {...MOVES.walk(t)} />`. Looks: `hero`, `girl`, `curlyBoy`, `spikyBoy`, `grandma`, `bram`, `mayor`, `guard`, `tallMan`, `tallManNoHat`, `unni`, `appu`, `oldMan`, `amma` (sari), `police` (`looks.ts`). `unni` and `appu` are the main friends of the town series and wear everyday clothes (`outfit`, `chappal`, `watch`). `holding="hat" | "torch" | "package"` puts something in the hand.
+- `<BlockCharacter look="hero" expression="happy" {...MOVES.walk(t)} />`. Looks: `hero`, `girl`, `curlyBoy`, `spikyBoy`, `grandma`, `bram`, `mayor`, `guard`, `tallMan`, `tallManNoHat`, `unni`, `appu`, `oldMan`, `amma` (sari), `police`, `uncle`, `shopMan`, `conductor`, `aunty`, `unniMustache` (`looks.ts`). `unni` and `appu` are the main friends of the town series and wear everyday clothes (`outfit`, `chappal`, `watch`). `holding="hat" | "torch" | "package" | "tea" | "phone"` puts something in the hand.
 - They share one body, so all moves (`moves.ts`) and faces (`Faces.tsx`) work for everyone. Add a person by adding a look, plus a hair style in `Hair.tsx`.
+- `talk={{ open, wide }}` (0 to 1) moves the mouth and keeps the feeling of the face. In stories `src/story/talking.ts` fills it from the voice.
 - Style: rounded boxes, layered clothes as separate pieces, hair made of many tufts, flat shoes with soles.
 
 ## Sets
@@ -51,6 +52,10 @@ Remotion renders React to video; Three.js (via `@remotion/three` and React Three
 - `<Town time="morning" | "night" | "storm" spot="station" | "terminal" | "board" rule="..." />` (`src/sets/Town.tsx`), with `<Stage {...TOWN_STAGES[time]}>` and `<CameraRig far={420}>`: the town of the "one rule in this town" series. Railway station and bus stand of Thiruvananthapuram that face each other over a roundabout. Signs are English, the rule on the board is Malayalam. Buildings are lists of pieces joined with `merge` from `src/components/solid.tsx`. `people` (default on) adds the crowd of `src/sets/Townsfolk.tsx` and moving traffic, `frozen` stops them in mid-step, turns them to ice and dims the lamps (use it with time="night" and `TOWN_STAGES.frozen`). Preview it with the `Town` composition. In `shots.json` it is the place `town`; `stories/02-samayam-chodikkaruth/` is the example.
 
 - `<Room spot="bedroom" | "bed" | "mayor" | "kitchen" time door shake />` (`src/sets/Room.tsx`), with `<Stage {...roomStage(time)}>`: rooms inside the village houses. `Village` also takes `house` (which front door) and `shake`.
+
+- `<Room spot="home" | "hall" | "bus" />` (`src/sets/Kerala.tsx`, the bus in `Outdoors.tsx`): Kerala living room, feast hall, inside of a moving bus.
+
+- `<Outdoors spot="lane" | "beach" time people />` (`src/sets/Outdoors.tsx`), with `OUTDOOR_STAGES[time]`: a lane between Kerala houses, and a beach. `<Moon />` with `MOON_STAGE` is in `Kerala.tsx`. All use `<CameraRig far={420}>`.
 
 ## Reference look (close shots)
 
@@ -87,7 +92,7 @@ Remotion renders React to video; Three.js (via `@remotion/three` and React Three
 1. `voice-and-sound`: script to finished sound. Its engine, tunes and effects are in `sound/`. `sound/app` is a copy from `F:\AI-Instagram\Roblox-Video-Setup`; only its sound part is used here.
 2. `story-video`: finished sound to shots, cover and post texts.
 3. Each story is one folder, `stories/<name>/`. A friend pulls it and double-clicks its `MAKE VIDEO.bat` (`scripts/make-video.mjs`), which makes the voices, the cover (`scripts/cover_art.py`) and the video in that folder. `public/stories/` is a copy made by `scripts/sync-stories.mjs`: never edit it.
-   `3 - MAKE MANY VIDEOS.bat` opens a window (`scripts/bulk.ps1`, WPF in Windows PowerShell, ASCII only) that runs `make-video.mjs <name> --app` for one story after another and reads its `@step`, `@bar` and `@warn` lines. A story is done when its .mp4 exists, or as `sound/marked.txt` says (set by hand in the window, not in git). A later edit of the story does not undo that.
+   `3 - MAKE MANY VIDEOS.bat` opens a window (`scripts/bulk.ps1`, WPF in Windows PowerShell, ASCII only) that runs `make-video.mjs <name> --app` for one story after another and reads its `@step`, `@bar` and `@warn` lines. A story is done when its .mp4 exists, or as `sound/marked.txt` says (set by hand in the window, not in git). A later edit of the story does not undo that. A story made on the writer's PC is not sent: list it in `stories/made-elsewhere.json` (the window then shows it as done) and in `.gitignore`.
 4. Shots of such a story use `line` and `at`, never `start`: voice lengths differ a little between PCs.
 5. Models are in `models/audio` (Higgs TTS 3) and `models/image` (FLUX.2 klein), put there by `1 - SETUP (once).bat` and not in git. `sound/local.json` says what this PC uses. Every download in `setup/` has a fixed version and a checksum: keep it so.
 
