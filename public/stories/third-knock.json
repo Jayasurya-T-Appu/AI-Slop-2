@@ -1,0 +1,1742 @@
+{
+  "finished": true,
+  "voice": "third-knock",
+  "format": "tall",
+  "shots": [
+    {
+      "start": 0,
+      "text": "In this world, something knocks on every door at midnight.",
+      "camera": "wide",
+      "focus": "hero",
+      "place": "village",
+      "time": "night",
+      "cast": [
+        {
+          "look": "hero",
+          "action": "idle",
+          "face": "scared"
+        }
+      ],
+      "spot": "street",
+      "sounds": [
+        {
+          "sound": "knockOne",
+          "at": 1.74,
+          "volume": 1
+        }
+      ]
+    },
+    {
+      "start": 4.16,
+      "text": "Always three times.",
+      "camera": "medium",
+      "focus": "hero",
+      "place": "village",
+      "time": "night",
+      "cast": [
+        {
+          "look": "hero",
+          "action": "idle",
+          "face": "surprised"
+        }
+      ],
+      "spot": "door",
+      "shake": true,
+      "sounds": [
+        {
+          "sound": "knockThree",
+          "at": 4.6,
+          "volume": 1
+        }
+      ]
+    },
+    {
+      "start": 6.08,
+      "text": "You see, we have knocking manners here.",
+      "camera": "group",
+      "focus": "girl",
+      "place": "village",
+      "time": "morning",
+      "cast": [
+        {
+          "look": "girl",
+          "action": "wave"
+        },
+        {
+          "look": "mayor",
+          "action": "idle"
+        },
+        {
+          "look": "spikyBoy",
+          "action": "wave"
+        }
+      ],
+      "spot": "street",
+      "sounds": []
+    },
+    {
+      "start": 8.62,
+      "text": "One knock means a friend.",
+      "camera": "full",
+      "focus": "girl",
+      "place": "village",
+      "time": "morning",
+      "cast": [
+        {
+          "look": "girl",
+          "action": "knock",
+          "face": "happy",
+          "turn": 1.0
+        }
+      ],
+      "spot": "door",
+      "house": "pink",
+      "sounds": [
+        {
+          "sound": "knockOne",
+          "at": 8.95,
+          "volume": 1
+        }
+      ]
+    },
+    {
+      "start": 10.34,
+      "text": "Two knocks means a package.",
+      "camera": "medium",
+      "focus": "spikyBoy",
+      "place": "village",
+      "time": "morning",
+      "cast": [
+        {
+          "look": "spikyBoy",
+          "action": "hold",
+          "face": "laughing",
+          "holding": "package"
+        }
+      ],
+      "spot": "street",
+      "sounds": [
+        {
+          "sound": "knockOne",
+          "at": 10.5,
+          "volume": 0.9
+        },
+        {
+          "sound": "knockOne",
+          "at": 10.9,
+          "volume": 0.9
+        }
+      ]
+    },
+    {
+      "start": 12.24,
+      "text": "Three knocks means hide under your bed.",
+      "camera": "full",
+      "focus": "curlyBoy",
+      "place": "room",
+      "time": "night",
+      "cast": [
+        {
+          "look": "curlyBoy",
+          "action": "hide"
+        }
+      ],
+      "spot": "bed",
+      "sounds": [
+        {
+          "sound": "knockThree",
+          "at": 12.5,
+          "volume": 1
+        }
+      ]
+    },
+    {
+      "start": 15.08,
+      "text": "And there's only one rule.",
+      "camera": "low",
+      "focus": "mayor",
+      "place": "village",
+      "time": "night",
+      "cast": [
+        {
+          "look": "mayor",
+          "action": "point",
+          "face": "angry"
+        }
+      ],
+      "spot": "street",
+      "sounds": []
+    },
+    {
+      "start": 16.82,
+      "text": "Don't answer the third knock.",
+      "camera": "close",
+      "focus": "curlyBoy",
+      "place": "village",
+      "time": "night",
+      "cast": [
+        {
+          "look": "curlyBoy",
+          "action": "shiver",
+          "face": "scared"
+        }
+      ],
+      "spot": "door",
+      "house": "blue",
+      "sounds": [
+        {
+          "sound": "knockThree",
+          "at": 17.25,
+          "volume": 1
+        }
+      ]
+    },
+    {
+      "start": 18.74,
+      "text": "Nobody has in 300 years.",
+      "camera": "wide",
+      "place": "village",
+      "time": "night",
+      "cast": [],
+      "spot": "castle",
+      "sounds": []
+    },
+    {
+      "start": 21.16,
+      "text": "But here's the weird part.",
+      "camera": "close",
+      "focus": "girl",
+      "place": "village",
+      "time": "night",
+      "cast": [
+        {
+          "look": "girl",
+          "action": "think",
+          "face": "confused"
+        }
+      ],
+      "spot": "street",
+      "sounds": []
+    },
+    {
+      "start": 23.2,
+      "text": "The knocking always starts down by the river.",
+      "camera": "wide",
+      "place": "village",
+      "time": "night",
+      "cast": [],
+      "spot": "river",
+      "sounds": []
+    },
+    {
+      "start": 25.66,
+      "text": "Then it goes house by house, up the hill, and stops at the old castle.",
+      "camera": "back",
+      "focus": "tallMan",
+      "place": "village",
+      "time": "night",
+      "cast": [
+        {
+          "look": "tallMan",
+          "action": "walk"
+        }
+      ],
+      "spot": "street",
+      "sounds": [
+        {
+          "sound": "knockOne",
+          "at": 26.3,
+          "volume": 0.9
+        },
+        {
+          "sound": "knockOne",
+          "at": 27.0,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "start": 28.12,
+      "text": "Then it goes house by house, up the hill, and stops at the old castle.",
+      "camera": "group",
+      "focus": "tallMan",
+      "place": "village",
+      "time": "night",
+      "cast": [
+        {
+          "look": "tallMan",
+          "action": "idle",
+          "face": "sad"
+        }
+      ],
+      "spot": "castle",
+      "sounds": []
+    },
+    {
+      "start": 29.92,
+      "text": "And every morning, our doorsteps are wet.",
+      "camera": "high",
+      "focus": "grandma",
+      "place": "village",
+      "time": "morning",
+      "cast": [
+        {
+          "look": "grandma",
+          "action": "idle",
+          "face": "confused"
+        }
+      ],
+      "spot": "door",
+      "house": "green",
+      "sounds": []
+    },
+    {
+      "start": 32.96,
+      "text": "And me?",
+      "camera": "medium",
+      "focus": "hero",
+      "place": "village",
+      "time": "morning",
+      "cast": [
+        {
+          "look": "hero",
+          "action": "wave",
+          "face": "happy"
+        }
+      ],
+      "spot": "street",
+      "sounds": []
+    },
+    {
+      "start": 35.68,
+      "text": "I say sorry to chairs.",
+      "camera": "full",
+      "focus": "hero",
+      "place": "room",
+      "time": "morning",
+      "cast": [
+        {
+          "look": "hero",
+          "action": "bow",
+          "face": "sad",
+          "turn": 0.7
+        }
+      ],
+      "spot": "bedroom",
+      "props": [
+        {
+          "prop": "chair",
+          "x": 2.3,
+          "z": 0.4,
+          "turn": -0.7
+        }
+      ],
+      "sounds": []
+    },
+    {
+      "start": 37.56,
+      "text": "I once held a door open for two hours.",
+      "camera": "full",
+      "focus": "hero",
+      "place": "village",
+      "time": "morning",
+      "cast": [
+        {
+          "look": "hero",
+          "action": "idle",
+          "face": "sleepy"
+        }
+      ],
+      "spot": "door",
+      "door": 1,
+      "sounds": []
+    },
+    {
+      "start": 40.32,
+      "text": "A kid named Bram, the strongest in school, wiped his shoes on my backpack.",
+      "camera": "low",
+      "focus": "bram",
+      "place": "village",
+      "time": "morning",
+      "cast": [
+        {
+          "look": "bram",
+          "action": "idle",
+          "face": "angry"
+        }
+      ],
+      "spot": "street",
+      "sounds": []
+    },
+    {
+      "start": 42.78,
+      "text": "A kid named Bram, the strongest in school, wiped his shoes on my backpack.",
+      "camera": "group",
+      "focus": "bram",
+      "place": "village",
+      "time": "morning",
+      "cast": [
+        {
+          "look": "bram",
+          "action": "wipeShoe",
+          "face": "laughing"
+        },
+        {
+          "look": "hero",
+          "action": "idle",
+          "face": "sad"
+        }
+      ],
+      "spot": "street",
+      "props": [
+        {
+          "prop": "backpack",
+          "x": -1.9,
+          "z": 1.2
+        }
+      ],
+      "sounds": []
+    },
+    {
+      "start": 44.78,
+      "text": "And I said thank you.",
+      "camera": "close",
+      "focus": "hero",
+      "place": "village",
+      "time": "morning",
+      "cast": [
+        {
+          "look": "hero",
+          "action": "idle",
+          "face": "happy"
+        }
+      ],
+      "spot": "street",
+      "sounds": []
+    },
+    {
+      "start": 46.28,
+      "text": "Now everyone calls me Doormat.",
+      "camera": "group",
+      "focus": "hero",
+      "place": "village",
+      "time": "morning",
+      "cast": [
+        {
+          "look": "girl",
+          "action": "laugh"
+        },
+        {
+          "look": "spikyBoy",
+          "action": "point",
+          "face": "laughing"
+        },
+        {
+          "look": "hero",
+          "action": "sad",
+          "face": "sad"
+        },
+        {
+          "look": "bram",
+          "action": "laugh"
+        }
+      ],
+      "spot": "street",
+      "sounds": []
+    },
+    {
+      "start": 48.9,
+      "text": "Grandma always says one thing.",
+      "camera": "medium",
+      "focus": "grandma",
+      "place": "room",
+      "time": "night",
+      "cast": [
+        {
+          "look": "grandma",
+          "action": "talk",
+          "face": "happy"
+        }
+      ],
+      "spot": "bedroom",
+      "sounds": []
+    },
+    {
+      "start": 51.22,
+      "text": "If somebody knocks, somebody cares.",
+      "camera": "close",
+      "focus": "grandma",
+      "place": "room",
+      "time": "night",
+      "cast": [
+        {
+          "look": "grandma",
+          "action": "idle",
+          "face": "winking"
+        }
+      ],
+      "spot": "bedroom",
+      "sounds": []
+    },
+    {
+      "start": 53.64,
+      "text": "Everyone thinks she's just old.",
+      "camera": "full",
+      "focus": "grandma",
+      "place": "room",
+      "time": "night",
+      "cast": [
+        {
+          "look": "grandma",
+          "action": "idle",
+          "face": "sleepy"
+        }
+      ],
+      "spot": "bedroom",
+      "flip": true,
+      "sounds": []
+    },
+    {
+      "start": 56.28,
+      "text": "",
+      "camera": "wide",
+      "place": "village",
+      "time": "storm",
+      "cast": [],
+      "spot": "river",
+      "sounds": [
+        {
+          "sound": "thunder",
+          "at": 56.35,
+          "volume": 1
+        }
+      ]
+    },
+    {
+      "start": 58.66,
+      "text": "Then came the biggest storm in 300 years.",
+      "camera": "wide",
+      "focus": "guard",
+      "place": "village",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "guard",
+          "action": "shiver",
+          "face": "scared"
+        },
+        {
+          "look": "girl",
+          "action": "shiver"
+        }
+      ],
+      "spot": "street",
+      "sounds": []
+    },
+    {
+      "start": 60.82,
+      "text": "Knock, knock, knock, but this time it didn't stop.",
+      "camera": "medium",
+      "focus": "hero",
+      "place": "village",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "hero",
+          "action": "idle",
+          "face": "surprised"
+        }
+      ],
+      "spot": "door",
+      "shake": true,
+      "sounds": [
+        {
+          "sound": "knockOne",
+          "at": 60.94,
+          "volume": 1
+        },
+        {
+          "sound": "knockOne",
+          "at": 61.62,
+          "volume": 1
+        },
+        {
+          "sound": "knockOne",
+          "at": 62.38,
+          "volume": 1
+        }
+      ]
+    },
+    {
+      "start": 63.26,
+      "text": "Knock, knock, knock, but this time it didn't stop.",
+      "camera": "close",
+      "focus": "hero",
+      "place": "room",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "hero",
+          "action": "shiver",
+          "face": "scared"
+        }
+      ],
+      "spot": "bedroom",
+      "shake": true,
+      "sounds": [
+        {
+          "sound": "knockPounding",
+          "at": 63.3,
+          "volume": 1
+        }
+      ]
+    },
+    {
+      "start": 65.22,
+      "text": "Every door was shaking.",
+      "camera": "wide",
+      "place": "village",
+      "time": "storm",
+      "cast": [],
+      "spot": "street",
+      "shake": true,
+      "sounds": [
+        {
+          "sound": "knockPounding",
+          "at": 65.3,
+          "volume": 1
+        }
+      ]
+    },
+    {
+      "start": 67.02,
+      "text": "The mayor pushed a piano against his door and the knocking got louder.",
+      "camera": "full",
+      "focus": "mayor",
+      "place": "room",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "mayor",
+          "action": "brace"
+        }
+      ],
+      "spot": "mayor",
+      "shake": true,
+      "sounds": [
+        {
+          "sound": "knockPounding",
+          "at": 67.2,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "start": 69.46,
+      "text": "The mayor pushed a piano against his door and the knocking got louder.",
+      "camera": "close",
+      "focus": "mayor",
+      "place": "room",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "mayor",
+          "action": "shiver",
+          "face": "scared"
+        }
+      ],
+      "spot": "mayor",
+      "shake": true,
+      "sounds": [
+        {
+          "sound": "knockPounding",
+          "at": 69.5,
+          "volume": 1
+        }
+      ]
+    },
+    {
+      "start": 71.26,
+      "text": "The guards threw torches at it and the rain put them out.",
+      "camera": "low",
+      "focus": "guard",
+      "place": "village",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "guard",
+          "action": "hold",
+          "face": "angry",
+          "holding": "torch"
+        }
+      ],
+      "spot": "street",
+      "sounds": []
+    },
+    {
+      "start": 72.82,
+      "text": "The guards threw torches at it and the rain put them out.",
+      "camera": "close",
+      "focus": "guard",
+      "place": "village",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "guard",
+          "action": "idle",
+          "face": "surprised"
+        }
+      ],
+      "spot": "street",
+      "sounds": [
+        {
+          "sound": "thunder",
+          "at": 73.3,
+          "volume": 0.9
+        }
+      ]
+    },
+    {
+      "start": 74.6,
+      "text": "Bram held his door shut and it bounced him across the kitchen.",
+      "camera": "full",
+      "focus": "bram",
+      "place": "room",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "bram",
+          "action": "brace"
+        }
+      ],
+      "spot": "kitchen",
+      "shake": true,
+      "sounds": [
+        {
+          "sound": "knockPounding",
+          "at": 74.7,
+          "volume": 1
+        }
+      ]
+    },
+    {
+      "start": 76.28,
+      "text": "Bram held his door shut and it bounced him across the kitchen.",
+      "camera": "group",
+      "focus": "bram",
+      "place": "room",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "bram",
+          "action": "thrown"
+        }
+      ],
+      "spot": "kitchen",
+      "door": [
+        0,
+        0.6
+      ],
+      "sounds": [
+        {
+          "sound": "doorOpen",
+          "at": 76.35,
+          "volume": 1
+        }
+      ]
+    },
+    {
+      "start": 78.98,
+      "text": "Then it came to my house.",
+      "camera": "wide",
+      "place": "village",
+      "time": "storm",
+      "cast": [],
+      "spot": "door",
+      "shake": true,
+      "sounds": [
+        {
+          "sound": "knockPounding",
+          "at": 79.1,
+          "volume": 1
+        },
+        {
+          "sound": "thunder",
+          "at": 79.8,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "start": 81.22,
+      "text": "I hid under my bed for four whole seconds.",
+      "camera": "full",
+      "focus": "hero",
+      "place": "room",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "hero",
+          "action": "hide"
+        }
+      ],
+      "spot": "bed",
+      "sounds": [
+        {
+          "sound": "heartbeat",
+          "at": 81.3,
+          "volume": 1
+        }
+      ]
+    },
+    {
+      "start": 84.2,
+      "text": "It just felt so rude.",
+      "camera": "medium",
+      "focus": "hero",
+      "place": "room",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "hero",
+          "action": "think",
+          "face": "confused"
+        }
+      ],
+      "spot": "bedroom",
+      "sounds": []
+    },
+    {
+      "start": 85.86,
+      "text": "So I opened the door.",
+      "camera": "full",
+      "focus": "hero",
+      "place": "room",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "hero",
+          "action": "knock",
+          "face": "scared",
+          "turn": 0.9
+        }
+      ],
+      "spot": "bedroom",
+      "door": [
+        0,
+        1
+      ],
+      "sounds": [
+        {
+          "sound": "doorOpen",
+          "at": 86.6,
+          "volume": 1
+        }
+      ]
+    },
+    {
+      "start": 87.24,
+      "text": "There stood a very tall man in a dripping coat.",
+      "camera": "full",
+      "focus": "tallMan",
+      "place": "village",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "tallMan",
+          "action": "idle",
+          "face": "sad"
+        }
+      ],
+      "spot": "door",
+      "door": 1,
+      "sounds": [
+        {
+          "sound": "thunder",
+          "at": 87.9,
+          "volume": 1
+        }
+      ]
+    },
+    {
+      "start": 90.8,
+      "text": "He opened his mouth, but nothing came out.",
+      "camera": "close",
+      "focus": "tallMan",
+      "place": "village",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "tallMan",
+          "action": "idle",
+          "face": "surprised"
+        }
+      ],
+      "spot": "door",
+      "door": 1,
+      "sounds": []
+    },
+    {
+      "start": 93.34,
+      "text": "So he pointed.",
+      "camera": "low",
+      "focus": "tallMan",
+      "place": "village",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "tallMan",
+          "action": "point",
+          "face": "sad"
+        }
+      ],
+      "spot": "street",
+      "sounds": []
+    },
+    {
+      "start": 94.56,
+      "text": "The river was coming up our street.",
+      "camera": "wide",
+      "place": "village",
+      "time": "storm",
+      "cast": [],
+      "spot": "street",
+      "flood": [
+        0.2,
+        0.8
+      ],
+      "sounds": [
+        {
+          "sound": "river",
+          "at": 94.6,
+          "volume": 1
+        }
+      ]
+    },
+    {
+      "start": 96.68,
+      "text": "The river, the hill, the castle.",
+      "camera": "wide",
+      "place": "village",
+      "time": "storm",
+      "cast": [],
+      "spot": "river",
+      "flood": 0.6,
+      "sounds": []
+    },
+    {
+      "start": 97.54,
+      "text": "The river, the hill, the castle.",
+      "camera": "back",
+      "focus": "tallMan",
+      "place": "village",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "tallMan",
+          "action": "walk"
+        }
+      ],
+      "spot": "street",
+      "flood": 0.4,
+      "sounds": []
+    },
+    {
+      "start": 98.32,
+      "text": "The river, the hill, the castle.",
+      "camera": "wide",
+      "place": "village",
+      "time": "storm",
+      "cast": [],
+      "spot": "castle",
+      "sounds": []
+    },
+    {
+      "start": 99.18,
+      "text": "He never wanted to get in.",
+      "camera": "close",
+      "focus": "hero",
+      "place": "village",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "hero",
+          "action": "idle",
+          "face": "surprised"
+        }
+      ],
+      "spot": "door",
+      "flood": 0.4,
+      "sounds": []
+    },
+    {
+      "start": 100.9,
+      "text": "He was trying to get us out.",
+      "camera": "group",
+      "focus": "tallMan",
+      "place": "village",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "hero",
+          "action": "idle",
+          "face": "surprised"
+        },
+        {
+          "look": "tallMan",
+          "action": "point",
+          "face": "sad"
+        }
+      ],
+      "spot": "door",
+      "flood": 0.4,
+      "sounds": []
+    },
+    {
+      "start": 102.5,
+      "text": "Every night for 300 years, he had been showing us the way.",
+      "camera": "back",
+      "focus": "tallMan",
+      "place": "village",
+      "time": "night",
+      "cast": [
+        {
+          "look": "tallMan",
+          "action": "walk"
+        }
+      ],
+      "spot": "street",
+      "sounds": [
+        {
+          "sound": "knockThree",
+          "at": 103.4,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "start": 105.1,
+      "text": "Every night for 300 years, he had been showing us the way.",
+      "camera": "full",
+      "focus": "tallMan",
+      "place": "village",
+      "time": "night",
+      "cast": [
+        {
+          "look": "tallMan",
+          "action": "point",
+          "face": "sad"
+        }
+      ],
+      "spot": "castle",
+      "sounds": []
+    },
+    {
+      "start": 106.82,
+      "text": "If somebody knocks, somebody cares.",
+      "camera": "close",
+      "focus": "grandma",
+      "place": "room",
+      "time": "night",
+      "cast": [
+        {
+          "look": "grandma",
+          "action": "idle",
+          "face": "happy"
+        }
+      ],
+      "spot": "bedroom",
+      "sounds": []
+    },
+    {
+      "start": 109.58,
+      "text": "I ran next door and yelled, \"Flood!\"",
+      "camera": "full",
+      "focus": "hero",
+      "place": "village",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "hero",
+          "action": "run",
+          "face": "scared"
+        }
+      ],
+      "spot": "street",
+      "flood": 0.4,
+      "sounds": []
+    },
+    {
+      "start": 110.9,
+      "text": "I ran next door and yelled, \"Flood!\"",
+      "camera": "close",
+      "focus": "hero",
+      "place": "village",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "hero",
+          "action": "talk",
+          "face": "scared"
+        }
+      ],
+      "spot": "door",
+      "house": "blue",
+      "flood": 0.5,
+      "sounds": []
+    },
+    {
+      "start": 111.78,
+      "text": "Nobody opened.",
+      "camera": "high",
+      "focus": "hero",
+      "place": "village",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "hero",
+          "action": "sad",
+          "face": "sad"
+        }
+      ],
+      "spot": "door",
+      "house": "blue",
+      "flood": 0.5,
+      "sounds": []
+    },
+    {
+      "start": 113.24,
+      "text": "I knocked three times and somebody screamed, \"Wrong number!\"",
+      "camera": "full",
+      "focus": "hero",
+      "place": "village",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "hero",
+          "action": "knock",
+          "face": "scared",
+          "turn": 1.0
+        }
+      ],
+      "spot": "door",
+      "house": "blue",
+      "flood": 0.5,
+      "sounds": [
+        {
+          "sound": "knockThree",
+          "at": 113.9,
+          "volume": 1
+        }
+      ]
+    },
+    {
+      "start": 114.86,
+      "text": "I knocked three times and somebody screamed, \"Wrong number!\"",
+      "camera": "full",
+      "focus": "mayor",
+      "place": "room",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "mayor",
+          "action": "brace",
+          "face": "angry"
+        }
+      ],
+      "spot": "mayor",
+      "sounds": []
+    },
+    {
+      "start": 117.22,
+      "text": "One knock means a friend.",
+      "camera": "close",
+      "focus": "hero",
+      "place": "village",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "hero",
+          "action": "think",
+          "face": "confused"
+        }
+      ],
+      "spot": "door",
+      "house": "blue",
+      "flood": 0.6,
+      "sounds": []
+    },
+    {
+      "start": 119.06,
+      "text": "So I knocked once, and the door opened.",
+      "camera": "full",
+      "focus": "hero",
+      "place": "village",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "hero",
+          "action": "knock",
+          "face": "happy",
+          "turn": 1.0
+        }
+      ],
+      "spot": "door",
+      "house": "blue",
+      "flood": 0.6,
+      "sounds": [
+        {
+          "sound": "knockOne",
+          "at": 120.05,
+          "volume": 1
+        }
+      ]
+    },
+    {
+      "start": 120.4,
+      "text": "So I knocked once, and the door opened.",
+      "camera": "group",
+      "focus": "hero",
+      "place": "village",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "hero",
+          "action": "idle",
+          "face": "happy"
+        },
+        {
+          "look": "curlyBoy",
+          "action": "idle",
+          "face": "surprised"
+        }
+      ],
+      "spot": "door",
+      "house": "blue",
+      "flood": 0.6,
+      "door": 1,
+      "sounds": [
+        {
+          "sound": "doorOpen",
+          "at": 120.7,
+          "volume": 1
+        }
+      ]
+    },
+    {
+      "start": 121.54,
+      "text": "\"Sorry to bother you,\" I said, \"but please run!\"",
+      "camera": "medium",
+      "focus": "hero",
+      "place": "village",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "hero",
+          "action": "talk",
+          "face": "scared"
+        }
+      ],
+      "spot": "door",
+      "house": "blue",
+      "flood": 0.6,
+      "door": 1,
+      "sounds": []
+    },
+    {
+      "start": 124.64,
+      "text": "One knock, open.",
+      "camera": "full",
+      "focus": "hero",
+      "place": "village",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "hero",
+          "action": "knock",
+          "face": "happy",
+          "turn": 1.0
+        }
+      ],
+      "spot": "door",
+      "house": "pink",
+      "flood": 0.6,
+      "door": [
+        0,
+        1
+      ],
+      "sounds": [
+        {
+          "sound": "knockOne",
+          "at": 125.4,
+          "volume": 1
+        },
+        {
+          "sound": "doorOpen",
+          "at": 125.7,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "start": 126.22,
+      "text": "One knock, open.",
+      "camera": "medium",
+      "focus": "grandma",
+      "place": "village",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "grandma",
+          "action": "wave",
+          "face": "happy"
+        }
+      ],
+      "spot": "door",
+      "house": "green",
+      "flood": 0.7,
+      "door": [
+        0,
+        1
+      ],
+      "sounds": [
+        {
+          "sound": "knockOne",
+          "at": 126.95,
+          "volume": 1
+        },
+        {
+          "sound": "doorOpen",
+          "at": 127.2,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "start": 127.78,
+      "text": "The whole town ran for the castle.",
+      "camera": "group",
+      "focus": "mayor",
+      "place": "village",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "girl",
+          "action": "run",
+          "face": "scared"
+        },
+        {
+          "look": "mayor",
+          "action": "run",
+          "face": "scared"
+        },
+        {
+          "look": "grandma",
+          "action": "run",
+          "face": "scared"
+        },
+        {
+          "look": "curlyBoy",
+          "action": "run",
+          "face": "scared"
+        }
+      ],
+      "spot": "street",
+      "flood": 0.6,
+      "sounds": []
+    },
+    {
+      "start": 130.16,
+      "text": "Only Bram was left, and the water was up to my knees.",
+      "camera": "wide",
+      "place": "village",
+      "time": "storm",
+      "cast": [],
+      "spot": "door",
+      "house": "green",
+      "flood": 0.8,
+      "sounds": [
+        {
+          "sound": "thunder",
+          "at": 130.6,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "start": 131.64,
+      "text": "Only Bram was left, and the water was up to my knees.",
+      "camera": "high",
+      "focus": "hero",
+      "place": "village",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "hero",
+          "action": "shiver",
+          "face": "scared"
+        }
+      ],
+      "spot": "door",
+      "house": "green",
+      "flood": [
+        0.8,
+        1.15
+      ],
+      "sounds": [
+        {
+          "sound": "river",
+          "at": 131.7,
+          "volume": 0.9
+        }
+      ]
+    },
+    {
+      "start": 133.62,
+      "text": "I knocked once.",
+      "camera": "full",
+      "focus": "hero",
+      "place": "village",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "hero",
+          "action": "knock",
+          "face": "scared",
+          "turn": 1.0
+        }
+      ],
+      "spot": "door",
+      "house": "green",
+      "flood": 1.1,
+      "sounds": [
+        {
+          "sound": "knockOne",
+          "at": 134.2,
+          "volume": 1
+        }
+      ]
+    },
+    {
+      "start": 134.62,
+      "text": "\"Who is it?\"",
+      "camera": "medium",
+      "focus": "bram",
+      "place": "room",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "bram",
+          "action": "brace",
+          "face": "scared"
+        }
+      ],
+      "spot": "kitchen",
+      "sounds": []
+    },
+    {
+      "start": 135.64,
+      "text": "\"It's Doormat.\"",
+      "camera": "close",
+      "focus": "hero",
+      "place": "village",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "hero",
+          "action": "idle",
+          "face": "happy"
+        }
+      ],
+      "spot": "door",
+      "house": "green",
+      "flood": 1.1,
+      "sounds": []
+    },
+    {
+      "start": 136.72,
+      "text": "The door flew open.",
+      "camera": "group",
+      "focus": "bram",
+      "place": "village",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "hero",
+          "action": "idle",
+          "face": "surprised"
+        },
+        {
+          "look": "bram",
+          "action": "idle",
+          "face": "surprised"
+        }
+      ],
+      "spot": "door",
+      "house": "green",
+      "flood": 1.1,
+      "door": [
+        0,
+        1
+      ],
+      "sounds": [
+        {
+          "sound": "doorOpen",
+          "at": 136.9,
+          "volume": 1
+        }
+      ]
+    },
+    {
+      "start": 138.36,
+      "text": "The tall man scooped us both up and ran.",
+      "camera": "group",
+      "focus": "tallMan",
+      "place": "village",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "hero",
+          "action": "carried"
+        },
+        {
+          "look": "tallMan",
+          "action": "run",
+          "face": "angry"
+        },
+        {
+          "look": "bram",
+          "action": "carried",
+          "face": "scared"
+        }
+      ],
+      "spot": "street",
+      "flood": 1.1,
+      "sounds": []
+    },
+    {
+      "start": 141.06,
+      "text": "Crash!",
+      "camera": "wide",
+      "place": "village",
+      "time": "storm",
+      "cast": [],
+      "spot": "street",
+      "flood": [
+        1.2,
+        3.4
+      ],
+      "sounds": [
+        {
+          "sound": "waterCrash",
+          "at": 141.1,
+          "volume": 1
+        }
+      ]
+    },
+    {
+      "start": 144.42,
+      "text": "At the castle, everyone just stared at him.",
+      "camera": "group",
+      "focus": "mayor",
+      "place": "village",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "girl",
+          "action": "idle",
+          "face": "surprised"
+        },
+        {
+          "look": "mayor",
+          "action": "idle",
+          "face": "surprised"
+        },
+        {
+          "look": "guard",
+          "action": "idle",
+          "face": "surprised"
+        },
+        {
+          "look": "grandma",
+          "action": "idle",
+          "face": "happy"
+        }
+      ],
+      "spot": "castle",
+      "sounds": []
+    },
+    {
+      "start": 146.0,
+      "text": "At the castle, everyone just stared at him.",
+      "camera": "full",
+      "focus": "tallMan",
+      "place": "village",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "tallMan",
+          "action": "idle",
+          "face": "sad"
+        }
+      ],
+      "spot": "castle",
+      "sounds": []
+    },
+    {
+      "start": 147.12,
+      "text": "So I said, \"Thank you.\"",
+      "camera": "group",
+      "focus": "hero",
+      "place": "village",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "hero",
+          "action": "bow",
+          "face": "happy",
+          "turn": 0.5
+        },
+        {
+          "look": "tallMan",
+          "action": "idle",
+          "face": "surprised",
+          "turn": -0.35
+        }
+      ],
+      "spot": "castle",
+      "sounds": []
+    },
+    {
+      "start": 148.9,
+      "text": "He took off his hat and cried.",
+      "camera": "medium",
+      "focus": "tallManNoHat",
+      "place": "village",
+      "time": "storm",
+      "cast": [
+        {
+          "look": "tallManNoHat",
+          "action": "hold",
+          "face": "sad",
+          "holding": "hat"
+        }
+      ],
+      "spot": "castle",
+      "sounds": []
+    },
+    {
+      "start": 150.96,
+      "text": "Nobody called me Doormat again.",
+      "camera": "group",
+      "focus": "hero",
+      "place": "village",
+      "time": "morning",
+      "cast": [
+        {
+          "look": "girl",
+          "action": "cheer",
+          "face": "happy"
+        },
+        {
+          "look": "hero",
+          "action": "idle",
+          "face": "happy"
+        },
+        {
+          "look": "bram",
+          "action": "wave",
+          "face": "happy"
+        },
+        {
+          "look": "grandma",
+          "action": "idle",
+          "face": "happy"
+        }
+      ],
+      "spot": "castle",
+      "sounds": []
+    },
+    {
+      "start": 153.3,
+      "text": "Now every midnight, the whole town hears three knocks and yells, \"Come in!\"",
+      "camera": "wide",
+      "place": "village",
+      "time": "night",
+      "cast": [],
+      "spot": "street",
+      "sounds": [
+        {
+          "sound": "knockThree",
+          "at": 156.0,
+          "volume": 1
+        }
+      ]
+    },
+    {
+      "start": 156.82,
+      "text": "Now every midnight, the whole town hears three knocks and yells, \"Come in!\"",
+      "camera": "group",
+      "focus": "hero",
+      "place": "village",
+      "time": "night",
+      "cast": [
+        {
+          "look": "curlyBoy",
+          "action": "cheer",
+          "face": "laughing"
+        },
+        {
+          "look": "hero",
+          "action": "wave",
+          "face": "happy"
+        },
+        {
+          "look": "grandma",
+          "action": "idle",
+          "face": "happy"
+        },
+        {
+          "look": "bram",
+          "action": "cheer",
+          "face": "laughing"
+        }
+      ],
+      "spot": "street",
+      "sounds": []
+    },
+    {
+      "start": 158.1,
+      "text": "But he never does.",
+      "camera": "back",
+      "focus": "tallMan",
+      "place": "village",
+      "time": "night",
+      "cast": [
+        {
+          "look": "tallMan",
+          "action": "walk"
+        }
+      ],
+      "spot": "street",
+      "sounds": []
+    },
+    {
+      "start": 160.04,
+      "text": "He's too polite.",
+      "camera": "close",
+      "focus": "tallMan",
+      "place": "village",
+      "time": "night",
+      "cast": [
+        {
+          "look": "tallMan",
+          "action": "wave",
+          "face": "happy"
+        }
+      ],
+      "spot": "door",
+      "sounds": []
+    }
+  ]
+}

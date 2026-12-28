@@ -1,0 +1,31 @@
+# Downloaded by setup
+node_modules/
+/tools/
+.venv-captions/
+
+# Made on each PC
+/out/
+/videos/
+/dist/
+.remotion/
+sound/work/
+sound/narrator/
+sound/videos/
+sound/stories/*/sound/
+public/voice/made/
+sound/stories/*/*.srt
+__pycache__/
+*.pyc
+
+# Only for this PC
+sound/local.json
+.env
+.claude/settings.local.json
+
+# Tests
+public/voice/test.*
+public/voice/third-knock-opening.*
+public/stories/third-knock-opening.json
+
+# Recordings that stay on the PC of the writer
+/public/voice/third-knock.*

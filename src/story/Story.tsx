@@ -1,0 +1,328 @@
+import { Fragment } from "react";
+import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { BlockCharacter } from "../components/BlockCharacter";
+import { CameraRig } from "../components/CameraRig";
+import { Dust } from "../components/Dust";
+import type { Expression } from "../components/Faces";
+import { type Look, LOOKS } from "../components/looks";
+import { SOUNDS } from "../components/sounds";
+import { Stage } from "../components/Stage";
+import { Sfx, WithVoice } from "../components/Voice";
+import { Hallway, HALLWAY_NIGHT_STAGE, HALLWAY_STAGE } from "../sets/Hallway";
+import { Village, VILLAGE_STAGES, villageGround, type VillageSpot } from "../sets/Village";
+import { Room, type RoomSpot, roomStage } from "../sets/Room";
+import { ACTIONS, FACE_FROM_ACTION, SPEED } from "./acting";
+import { CAMERAS, frameShot } from "./cameras";
+import { Drips, PROPS } from "./props";
+import type { Plan, Shot, StoryVoice } from "./plan";
+
+/** Where people stand, by how many there are. */
+const MARKS: [x: number, z: number][][] = [
+  [[0, 0]],
+  [
+    [-1.4, 0],
+    [1.4, 0],
+  ],
+  [
+    [-2.45, 0.3],
+    [0, -0.3],
+    [2.45, 0.3],
+  ],
+  [
+    [-2.95, 0.9],
+    [-1.05, -0.8],
+    [1.05, -0.8],
+    [2.95, 0.9],
+  ],
+];
+const STAGE_Z = -1;
+const HAT_HEIGHT: Partial<Record<Look["hair"], number>> = { topHat: 1, wideHat: 0.4, bun: 0.5 };
+
+/** A value that may change during the shot, mostly in its first second. */
+const during = (value: number | [number, number] | undefined, t: number) => {
+  if (!Array.isArray(value)) return value ?? 0;
+  return interpolate(t, [0.2, 1.3], value, {
+    easing: Easing.inOut(Easing.cubic),
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+};
+
+export type StoryProps = {
+  name: string;
+  /** Also stops for shots that are too short or too long */
+  strict?: boolean;
+  plan?: Plan | null;
+  voice?: StoryVoice | null;
+};
+
+export const Story = ({ plan, voice }: StoryProps) => {
+  const { durationInFrames, fps } = useVideoConfig();
+  if (!plan || !voice) return null;
+  const end = durationInFrames / fps;
+  const shots = plan.shots.map((shot, i) => ({
+    ...shot,
+    index: i,
+    length: (plan.shots[i + 1]?.start ?? end) - shot.start,
+  }));
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#0c1c52" }}>
+      <Picture shots={shots} voice={voice} />
+      <WithVoice voice={voice}>{voice.mixed ? null : <StorySounds shots={shots} />}</WithVoice>
+    </AbsoluteFill>
+  );
+};
+
+type TimedShot = Shot & { index: number; length: number };
+
+const Picture = ({ shots, voice }: { shots: TimedShot[]; voice: StoryVoice }) => {
+  const frame = useCurrentFrame();
+  const { fps, width, height } = useVideoConfig();
+  const now = frame / fps;
+  const shot = shots.filter((s) => Math.round(s.start * fps) <= frame).at(-1) ?? shots[0];
+  const t = Math.max(0, now - shot.start);
+  const progress = Math.min(1, t / shot.length);
+  const word = voice.words.find((w) => w.start <= now && now < w.end);
+  const beat = word ? Math.sin(((now - word.start) / (word.end - word.start)) * Math.PI) : 0;
+
+  const village = shot.place === "village";
+  const room = shot.place === "room";
+  const spot = (shot.spot ?? "street") as VillageSpot;
+  const roomSpot = (shot.spot ?? "bedroom") as RoomSpot;
+  const behind = "behind" in CAMERAS[shot.camera];
+  const marks = MARKS[Math.max(0, shot.cast.length - 1)];
+  // Big people need more space beside them
+  const biggest = Math.max(1, ...shot.cast.map((a) => LOOKS[a.look].size));
+  const carrying = shot.cast.some((a) => a.action === "carried");
+  const spacing = carrying ? 1.12 : 1 + (biggest - 1) * 0.8;
+  const doorShift =
+    village && spot === "door" ? (shot.cast.length > 1 ? -2.2 : -1.2) - (biggest - 1) * 1.8 : 0;
+  const people = shot.cast.map((actor, i) => {
+    const speed = SPEED[actor.action] ?? 0;
+    // Walkers arrive at their mark at the end of the shot, or leave it when seen from behind.
+    const travel = behind ? -speed * t : -speed * (shot.length - t);
+    const [mark, z] = marks[i];
+    // Leaves room for the door to swing open
+    const x = mark * spacing + doorShift;
+    const carried = actor.action === "carried";
+    const run = SPEED.run ?? 0;
+    const placeZ = STAGE_Z + (carried ? 0.2 - run * (shot.length - t) : z + travel);
+    const y = (village ? villageGround(spot, placeZ) : 0) + (carried ? 0.95 : 0);
+    const turn = actor.turn ?? mark * -0.05;
+    return { ...actor, x, y, z: placeZ, turn, offset: i + shot.index * 1.7 };
+  });
+  const focus = people.find((p) => p.look === shot.focus) ??
+    people[0] ?? { x: 0, y: 0, z: STAGE_Z, look: "hero" as const, action: "idle" as const };
+  const wholeCast = !("w" in CAMERAS[shot.camera].box);
+  // Shows some of the door, except in a close shot of a face
+  const doorSide = village && spot === "door" && shot.camera !== "close" ? 0.75 : 0;
+  const sitting = focus.action === "sit" || (focus.action === "sitDown" && t > 0.8);
+  const front = Math.max(focus.z, ...people.map((p) => p.z));
+  // Lying under the bed, his face is near the floor
+  const lower = sitting ? -0.6 : focus.action === "hide" ? -2.1 : 0;
+  const { distance, ...camera } = frameShot({
+    camera: shot.camera,
+    target: [
+      (wholeCast ? doorShift : shot.camera === "wide" ? focus.x * 0.5 : focus.x) + doorSide,
+      focus.y + lower,
+      wholeCast ? front : focus.z,
+    ],
+    castWidth: ((marks[marks.length - 1][0] - marks[0][0]) * spacing) / biggest + 2.7,
+    size: wholeCast ? biggest : LOOKS[focus.look].size,
+    hat: Math.max(
+      0,
+      ...(wholeCast ? people : [focus]).map((p) => HAT_HEIGHT[LOOKS[p.look].hair] ?? 0),
+    ),
+    aspect: width / height,
+    progress,
+    index: shot.index,
+    flip: shot.flip ?? false,
+  });
+
+  const night = shot.time !== "morning";
+  const stage = village
+    ? VILLAGE_STAGES[shot.time]
+    : room
+      ? roomStage(shot.time)
+      : night
+        ? HALLWAY_NIGHT_STAGE
+        : HALLWAY_STAGE;
+  // Lightning: the picture lights up twice, quickly, at each thunder
+  const thunders = [
+    ...shots.flatMap((s) => (s.sounds ?? []).filter((x) => x.sound === "thunder").map((x) => x.at)),
+    ...(shot.time === "storm" ? (voice.effects ?? []) : [])
+      .filter((x) => x.sfx === "thunder")
+      .map((x) => x.start),
+  ];
+  const flash = thunders
+    .filter((at) => now >= at && now < at + 0.6)
+    .reduce((sum, at) => {
+      const since = now - at;
+      return sum + Math.exp(-since * 14) + (since > 0.2 ? Math.exp(-(since - 0.2) * 11) * 0.7 : 0);
+    }, 0);
+  const flood = during(shot.flood, t);
+  // Everyone near the focus stays sharp; only the hall behind them melts.
+  const depth = Math.min(8, Math.max(0, ...people.map((p) => camera.lookAt[2] - p.z)));
+  return (
+    <Stage
+      key={`${shot.place}-${shot.time}`}
+      {...stage}
+      exposure={stage.exposure * (1 + flash * (room ? 0.35 : 1.1))}
+      blur={
+        village
+          ? // The village is much deeper than the hallway, and should stay readable
+            { from: distance + depth + 4, to: distance + depth + 60, strength: 3 }
+          : room
+            ? { from: distance + depth + 5, to: distance + depth + 40, strength: 2 }
+            : {
+                from: distance + depth + 1.6,
+                to: distance + depth + 16,
+                strength: shot.camera === "wide" ? 3 : 6,
+              }
+      }
+      subject={distance}
+    >
+      <CameraRig {...camera} far={village ? 420 : 100} />
+      {village ? (
+        <Village
+          time={shot.time}
+          spot={spot}
+          flood={flood}
+          door={during(shot.door, t)}
+          house={shot.house}
+          shake={shot.shake}
+        />
+      ) : room ? (
+        <Room spot={roomSpot} time={shot.time} door={during(shot.door, t)} shake={shot.shake} />
+      ) : (
+        <Hallway time={night ? "night" : "morning"} />
+      )}
+      {night ? (
+        <spotLight
+          position={[-6, 9, 13]}
+          color="#ffc58a"
+          intensity={room ? 420 : village ? 620 : 900}
+          angle={0.42}
+          penumbra={1}
+          castShadow
+          shadow-mapSize={[2048, 2048]}
+          shadow-normalBias={0.03}
+          shadow-radius={6}
+        />
+      ) : null}
+      {(shot.props ?? []).map(({ prop, x, z = 0, turn = 0 }, i) => {
+        const Prop = PROPS[prop];
+        return (
+          <group key={i} position={[x, 0, STAGE_Z + z]} rotation={[0, turn, 0]}>
+            <Prop />
+          </group>
+        );
+      })}
+      {people.map(({ look, action, face, holding, x, y, z, turn, offset }) => {
+        const pose = ACTIONS[action]({ t, offset, beat });
+        // Bystanders glance at whoever the shot is about.
+        const glance =
+          look === focus.look ||
+          pose.headTurn === undefined ||
+          SPEED[action] ||
+          action === "lookBehind"
+            ? 0
+            : Math.sign(focus.x - x) * 0.4;
+        return (
+          <group
+            key={look}
+            position={action === "hide" ? [x, 0.85, z - 1.7] : [x, y, z]}
+            rotation={action === "hide" ? [Math.PI / 2, 0, 0] : [0, behind ? Math.PI : turn, 0]}
+          >
+            <BlockCharacter
+              look={look}
+              {...pose}
+              headTurn={(pose.headTurn ?? 0) + (behind ? -glance : glance)}
+              expression={
+                face ?? (FACE_FROM_ACTION[action] as Expression) ?? pose.expression ?? "happy"
+              }
+              holding={holding}
+            />
+            {LOOKS[look].dripping ? (
+              <group scale={LOOKS[look].size}>
+                <Drips t={now} puddle={!flood && !SPEED[action]} />
+              </group>
+            ) : null}
+          </group>
+        );
+      })}
+      <Dust
+        center={[camera.lookAt[0], 3.2, camera.lookAt[2] + 1]}
+        size={[11, 6, 5]}
+        color={night ? "#bcd0ff" : "#fff3d8"}
+      />
+    </Stage>
+  );
+};
+
+const StorySounds = ({ shots }: { shots: TimedShot[] }) => {
+  // Background sounds for each stretch of shots, without a break at the cuts
+  const stretches = (test: (shot: TimedShot) => boolean) => {
+    const found: { from: number; length: number }[] = [];
+    shots.forEach((shot, i) => {
+      if (!test(shot)) return;
+      if (shots[i - 1] && test(shots[i - 1])) found[found.length - 1].length += shot.length;
+      else found.push({ from: shot.start, length: shot.length });
+    });
+    return found;
+  };
+  const backgrounds = [
+    { sound: "wind", volume: 0.5, when: stretches((s) => s.time !== "morning") },
+    { sound: "rain", volume: 0.6, when: stretches((s) => s.time === "storm") },
+    {
+      sound: "river",
+      volume: 0.7,
+      when: stretches((s) => s.place === "village" && s.spot === "river"),
+    },
+  ] as const;
+  return (
+    <>
+      {backgrounds.flatMap(({ sound, volume, when }) =>
+        when.map(({ from, length }) => (
+          <Sfx key={`${sound}${from}`} sound={sound} at={from} seconds={length} volume={volume} />
+        )),
+      )}
+      {shots.map((shot) => {
+        const moving = shot.cast.map((a) => a.action);
+        const manual = shot.sounds ?? [];
+        return (
+          <Fragment key={shot.index}>
+            {/* Steps start when the first foot lands */}
+            {moving.includes("walk") ? (
+              <Sfx
+                sound="footstepsWalk"
+                at={shot.start + 0.25}
+                seconds={shot.length - 0.25}
+                volume={0.8}
+              />
+            ) : null}
+            {moving.includes("run") ? (
+              <Sfx
+                sound="footstepsRun"
+                at={shot.start + 0.15}
+                seconds={shot.length - 0.15}
+                volume={0.7}
+              />
+            ) : null}
+            {manual.map(({ sound, at, volume = 0.6, seconds }) => (
+              <Sfx
+                key={`${sound}${at}`}
+                sound={sound}
+                at={Math.max(0, at)}
+                volume={volume}
+                seconds={
+                  seconds ?? ("loop" in SOUNDS[sound] ? shot.start + shot.length - at : undefined)
+                }
+              />
+            ))}
+          </Fragment>
+        );
+      })}
+    </>
+  );
+};

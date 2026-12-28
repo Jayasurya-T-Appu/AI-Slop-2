@@ -1,0 +1,194 @@
+import { staticFile } from "remotion";
+import { type Expression, FACES } from "../components/Faces";
+import { type LookName, LOOKS } from "../components/looks";
+import { SOUNDS } from "../components/sounds";
+import type { Voice } from "../components/Voice";
+import { type HeldName, HELD } from "../components/BlockCharacter";
+import type { RoomSpot } from "../sets/Room";
+import type { VillageHouse, VillageSpot, VillageTime } from "../sets/Village";
+import { type ActionName, ACTIONS, SPEED } from "./acting";
+import { type CameraName, CAMERAS } from "./cameras";
+import { type PropName, PROPS } from "./props";
+
+export type Actor = {
+  look: LookName;
+  action: ActionName;
+  face?: Expression;
+  /** Turns the person, in radians. 1.3 faces a door on the right, -1.3 someone on the left. */
+  turn?: number;
+  /** Something in the right hand */
+  holding?: HeldName;
+};
+export type Shot = {
+  /** Seconds from the start of the voice. The shot lasts until the next one starts. */
+  start: number;
+  /** The sentence, only as a reminder for whoever edits the plan */
+  text?: string;
+  camera: CameraName;
+  /** Who the camera follows. Leave out only when the cast is empty. */
+  focus?: LookName;
+  /** Films from the other side */
+  flip?: boolean;
+  /** Where it happens. "hallway" when left out. */
+  place?: "hallway" | "village" | "room";
+  /** Which part of the village ("street" when left out) or which room ("bedroom" when left out) */
+  spot?: VillageSpot | RoomSpot;
+  /** Which door the village spot "door" shows, by its color. "purple" when left out. */
+  house?: VillageHouse;
+  /** Somebody pounds on the doors: they rattle */
+  shake?: boolean;
+  /** Things on the floor. x is to the right, z toward the camera. */
+  props?: { prop: PropName; x: number; z?: number; turn?: number }[];
+  /** "storm" exists only in the village and its rooms */
+  time: VillageTime;
+  /** Village: 0 is dry, 1 is knee-high water in the street. Two numbers change it during the shot. */
+  flood?: number | [number, number];
+  /** Village door or room door: 0 is closed, 1 is open. Two numbers move it during the shot. */
+  door?: number | [number, number];
+  /** From left to right. May be empty in a wide shot, to show only the place. */
+  cast: Actor[];
+  /** `at` is in seconds from the start of the video. Sounds marked loop stop with the shot unless `seconds` is set. */
+  sounds?: { sound: keyof typeof SOUNDS; at: number; volume?: number; seconds?: number }[];
+};
+/**
+ * In a plan, a shot has a `start` in seconds, or follows a spoken line: `line` counts from 1, and `at` is 0 (the default)
+ * for its first word, 0.5 for its middle, or "end" for the moment its words stop. Shots with `line` still fit when
+ * the voices are made again and are a little longer or shorter.
+ */
+type PlannedShot = Omit<Shot, "start"> & { start?: number; line?: number; at?: number | "end" };
+export type Plan = {
+  /** Already posted: "Enter" in MAKE VIDEO leaves it out */
+  finished?: boolean;
+  voice: string;
+  format: "tall" | "wide";
+  shots: Shot[];
+};
+
+type Sentence = { text: string; start: number; end: number; by?: string; en?: string };
+export type StoryVoice = Voice & {
+  sentences?: Sentence[];
+  effects?: { sfx: string; start: number; end: number }[];
+};
+
+const getJson = async (path: string) => {
+  const response = await fetch(staticFile(path));
+  if (!response.ok) throw new Error(`public/${path} does not exist. Run "story.py align" first.`);
+  return response.json();
+};
+
+/** Loads a plan from public/stories with its voice, and stops with a list of every mistake in it. */
+export const loadStory = async (name: string, strict = false) => {
+  const planned: Omit<Plan, "shots"> & { shots: PlannedShot[] } = await getJson(
+    `stories/${name}.json`,
+  );
+  const voice: StoryVoice = await getJson(`voice/${planned.voice}.json`);
+  const plan: Plan = { ...planned, shots: withStarts(planned.shots, voice.sentences ?? []) };
+  const { problems, timing } = findProblems(plan, voice);
+  // Voices made on another PC can be a little longer or shorter. That must not stop a finished plan.
+  if (strict || !planned.shots.some((shot) => shot.line)) problems.push(...timing);
+  if (problems.length) throw new Error(`Problems in ${name}.json:\n- ${problems.join("\n- ")}\n`);
+  return { plan, voice };
+};
+
+/** Works out when each shot starts. scripts/story.py has the same rule in `starts_of`. */
+const withStarts = (shots: PlannedShot[], sentences: Sentence[]) => {
+  let before = -Infinity;
+  return shots.map(({ line, at = 0, ...shot }, i): Shot => {
+    const said = line === undefined ? undefined : sentences[line - 1];
+    if (line !== undefined && !said) throw new Error(`shot ${i + 1}: there is no line ${line}`);
+    // The cut comes just before the word, as an editor would do it
+    const start = said
+      ? at === "end"
+        ? said.end + 0.1
+        : said.start + at * (said.end - said.start) - 0.12
+      : (shot.start ?? 0);
+    before = i === 0 ? 0 : line === undefined ? start : Math.max(start, before + 0.4);
+    return { ...shot, start: Math.round(before * 1000) / 1000 };
+  });
+};
+
+const findProblems = ({ format, shots }: Plan, { seconds, mixed, sentences = [] }: StoryVoice) => {
+  const problems: string[] = [];
+  const timing: string[] = [];
+  const known = (where: string, kind: string, value: string, all: object) => {
+    if (!(value in all))
+      problems.push(`${where}: unknown ${kind} "${value}". Use: ${Object.keys(all).join(", ")}`);
+  };
+  if (!["tall", "wide"].includes(format)) problems.push('format must be "tall" or "wide"');
+  if (shots[0]?.start !== 0) problems.push("the first shot must start at 0");
+
+  shots.forEach((shot, i) => {
+    const where = `shot ${i + 1} (${shot.start} s)`;
+    const length = (shots[i + 1]?.start ?? seconds) - shot.start;
+    const before = shots[i - 1];
+    known(where, "camera", shot.camera, CAMERAS);
+    const place = shot.place ?? "hallway";
+    known(where, "place", place, { hallway: 1, village: 1, room: 1 });
+    known(where, "time", shot.time, {
+      morning: 1,
+      night: 1,
+      ...(place !== "hallway" ? { storm: 1 } : {}),
+    });
+    const spots =
+      place === "room"
+        ? { bedroom: 1, bed: 1, mayor: 1, kitchen: 1 }
+        : { street: 1, door: 1, river: 1, castle: 1 };
+    if (shot.spot) known(where, "spot", shot.spot, spots);
+    if (shot.house) known(where, "house", shot.house, { purple: 1, blue: 1, green: 1, pink: 1 });
+    for (const { prop } of shot.props ?? []) known(where, "prop", prop, PROPS);
+    const room =
+      place === "hallway" || (place === "village" && (shot.spot ?? "street") === "street");
+    const empty = !shot.cast.length && shot.camera === "wide";
+    if ((!shot.cast.length && !empty) || shot.cast.length > 4)
+      problems.push(`${where}: needs 1 to 4 people. Only a wide shot may be empty.`);
+    if (new Set(shot.cast.map((a) => a.look)).size < shot.cast.length)
+      problems.push(`${where}: the same person is in the cast twice`);
+    if (!empty && !shot.cast.some((a) => a.look === shot.focus))
+      problems.push(`${where}: focus "${shot.focus}" is not in the cast`);
+    for (const { look, action, face, holding } of shot.cast) {
+      if (holding) known(where, "holding", holding, HELD);
+      known(where, "look", look, LOOKS);
+      known(where, "action", action, ACTIONS);
+      if (face) known(where, "face", face, FACES);
+      if (!room && SPEED[action])
+        problems.push(
+          `${where}: there is only room to ${action} in the hallway or the village street`,
+        );
+      if (length * (SPEED[action] ?? 0) > 23)
+        timing.push(
+          `${where}: ${look} would ${action} too far in ${length.toFixed(1)} s. Split the shot.`,
+        );
+    }
+    if (mixed && shot.sounds?.length)
+      problems.push(
+        `${where}: this recording already has its music and effects. Add sounds in sound/stories instead.`,
+      );
+    for (const { sound, at } of shot.sounds ?? []) {
+      known(where, "sound", sound, SOUNDS);
+      if (at < shot.start - 0.5 || at > shot.start + length)
+        problems.push(`${where}: ${sound} at ${at} s is outside the shot`);
+    }
+    if (length < 0.7) timing.push(`${where}: lasts only ${length.toFixed(2)} s, too short to read`);
+    if (length > 7)
+      timing.push(`${where}: lasts ${length.toFixed(1)} s. Add a second angle in the middle.`);
+    if (
+      before &&
+      before.camera === shot.camera &&
+      before.focus === shot.focus &&
+      before.place === shot.place &&
+      before.spot === shot.spot
+    )
+      problems.push(
+        `${where}: same camera and focus as the shot before, so the cut looks like a glitch`,
+      );
+  });
+
+  const kept = sentences.filter(
+    (s) => !shots.some((shot) => Math.abs(shot.start - s.start) < 0.6),
+  ).length;
+  if (sentences.length > 4 && kept / sentences.length > 0.2)
+    problems.push(
+      `${kept} of ${sentences.length} sentences start without a new shot. Change it on almost every one.`,
+    );
+  return { problems, timing };
+};

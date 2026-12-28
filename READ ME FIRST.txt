@@ -1,0 +1,28 @@
+MAKE THE VIDEOS
+===============
+Needs: Windows 10 or 11 (64-bit), an NVIDIA card with 12 GB memory and a recent
+driver, 25 GB free space (SSD is best).
+
+ONLY ONCE
+1. In GitHub Desktop, clone this repository to a short path, such as D:\Videos
+2. Double-click "1 - SETUP (once)". It asks for the old video maker folder: if you
+   have it, drag it into the window, and the voice is not downloaded again.
+   Otherwise it downloads about 13 GB. If the internet drops, run it again: it goes
+   on where it stopped. Wait for READY.
+
+EVERY VIDEO
+1. In GitHub Desktop press "Fetch origin", then "Pull".
+2. Close games, browsers and other heavy programs.
+3. Double-click "2 - MAKE VIDEO".
+   Press Enter to make everything that is new, or type a number for one video.
+4. First it speaks the voices and mixes the sound, then it draws the pictures.
+   A bar shows how much is done and how long it still takes.
+5. The finished video is in the folder "videos" and starts playing.
+
+BEFORE POSTING
+Listen to the whole video once.
+Copy the line from videos\<name>-post.txt into the post, if that file is there.
+The licence of the voice asks for it. Turn on the label for AI content.
+
+IF IT SAYS "NOT MADE" OR "NO SOUND"
+Send a picture of the window.

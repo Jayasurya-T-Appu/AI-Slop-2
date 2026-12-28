@@ -1,0 +1,183 @@
+import type { Pose } from "../components/BlockCharacter";
+import { MOVES } from "../components/moves";
+
+/** Seconds since the shot began, a number that makes each person different, and a 0 to 1 beat on each spoken word. */
+type Moment = { t: number; offset: number; beat: number };
+
+const idle = ({ t, offset }: Moment): Pose => ({
+  sway: Math.sin(t * 1.6 + offset) * 0.012,
+  headTurn: Math.sin(t * 0.8 + offset) * 0.1,
+  headTilt: Math.sin(t * 1.1 + offset * 2) * 0.035,
+  leftArm: [Math.sin(t * 1.6 + offset) * 0.05, 0, 0.14],
+  rightArm: [-Math.sin(t * 1.6 + offset) * 0.05, 0, -0.14],
+  scarfSwing: Math.sin(t * 1.6 + offset) * 0.04,
+});
+
+/** What a character can do in a shot. Add new ones here. */
+export const ACTIONS = {
+  idle,
+  /** Moves his hands and nods with the spoken words */
+  talk: (m: Moment): Pose => ({
+    ...idle(m),
+    headNod: m.beat * 0.07,
+    leftArm: [-0.45 - Math.sin(m.t * 3.1 + m.offset) * 0.18, 0, 0.2],
+    rightArm: [-0.45 + Math.sin(m.t * 2.7 + m.offset) * 0.18, 0, -0.2],
+    leftElbow: [-0.95 - m.beat * 0.2, 0, 0],
+    rightElbow: [-0.95 - m.beat * 0.2, 0, 0],
+  }),
+  walk: ({ t, offset }: Moment): Pose => MOVES.walk(t + (offset % 2) * 0.5),
+  run: ({ t }: Moment): Pose => MOVES.run(t),
+  wave: ({ t }: Moment): Pose => MOVES.wave(t % 3),
+  /** Drops down during the shot */
+  sitDown: ({ t }: Moment): Pose => MOVES.sitDown(t),
+  /** Already sitting when the shot begins */
+  sit: ({ t }: Moment): Pose => MOVES.sitDown(t + 2),
+  /** Turns less than the full move, so the camera still sees his face */
+  lookBehind: ({ t }: Moment): Pose => {
+    const pose = MOVES.lookBehind(t);
+    return { ...pose, headTurn: (pose.headTurn ?? 0) * 0.62 };
+  },
+  cheer: ({ t, offset }: Moment): Pose => {
+    const bounce = Math.abs(Math.sin(t * 6 + offset));
+    return {
+      hop: bounce * 0.32,
+      headNod: -0.1,
+      leftArm: [0, 0, 1.75 + bounce * 0.2],
+      rightArm: [0, 0, -1.75 - bounce * 0.2],
+      leftElbow: [0, 0, 0.7],
+      rightElbow: [0, 0, -0.7],
+      scarfSwing: Math.sin(t * 6 + offset) * 0.15,
+    };
+  },
+  /** Holds one arm out toward the camera */
+  point: (m: Moment): Pose => ({
+    ...idle(m),
+    lean: 0.05,
+    rightArm: [-1.35 + Math.sin(m.t * 2) * 0.03, 0, -0.25],
+  }),
+  think: (m: Moment): Pose => ({
+    ...idle(m),
+    headTilt: 0.13 + Math.sin(m.t * 1.3) * 0.03,
+    headNod: -0.06,
+    rightArm: [-0.75, 0, 0.1],
+    rightElbow: [-1.75, 0, 0],
+  }),
+  /** Shakes with fear or cold, arms pulled in */
+  shiver: ({ t, offset }: Moment): Pose => ({
+    sway: Math.sin(t * 38 + offset) * 0.012,
+    headTurn: Math.sin(t * 31 + offset) * 0.03,
+    headNod: 0.05,
+    lean: 0.05,
+    leftArm: [-0.65, 0, -0.05],
+    rightArm: [-0.65, 0, 0.05],
+    leftElbow: [-1.55 + Math.sin(t * 38) * 0.04, 0, 0],
+    rightElbow: [-1.55 - Math.sin(t * 38) * 0.04, 0, 0],
+  }),
+  sad: (m: Moment): Pose => ({
+    ...idle(m),
+    headTurn: Math.sin(m.t * 0.9 + m.offset) * 0.05,
+    headNod: 0.24,
+    lean: 0.07,
+    leftArm: [0.05, 0, 0.06],
+    rightArm: [0.05, 0, -0.06],
+  }),
+  laugh: ({ t, offset }: Moment): Pose => {
+    const shake = Math.sin(t * 15 + offset);
+    return {
+      headNod: -0.12 + shake * 0.035,
+      lean: -0.04 + shake * 0.015,
+      hop: Math.max(0, shake) * 0.05,
+      leftArm: [-0.5, 0, 0.12],
+      rightArm: [-0.5, 0, -0.12],
+      leftElbow: [-1.3, 0, 0],
+      rightElbow: [-1.3, 0, 0],
+      scarfSwing: shake * 0.05,
+    };
+  },
+  /** Bows politely, twice */
+  bow: (m: Moment): Pose => {
+    const down = Math.max(0, Math.sin(m.t * 3.4 - 0.3)) ** 0.7;
+    return { ...idle(m), lean: down * 0.5, headNod: down * 0.3, headTurn: 0 };
+  },
+  /** Knocks with the right hand. Turn the person toward the door. */
+  knock: ({ t }: Moment): Pose => ({
+    lean: 0.04,
+    rightArm: [-1.5, 0, 0],
+    rightElbow: [-0.65 + Math.max(0, Math.sin(t * 11.4)) * 0.6, 0, 0],
+    leftArm: [0, 0, 0.14],
+  }),
+  /** Back against a door or a piano, arms spread, shaken by the pounding */
+  brace: ({ t }: Moment): Pose => {
+    const jolt = Math.sin(t * 61) * (0.5 + 0.5 * Math.sin(t * 21));
+    return {
+      lean: -0.06 + Math.abs(jolt) * 0.05,
+      sway: jolt * 0.025,
+      leftArm: [0.25, 0, 1.15],
+      rightArm: [0.25, 0, -1.15],
+      leftElbow: [0, 0, 0.35],
+      rightElbow: [0, 0, -0.35],
+      leftLeg: { hip: -0.35, knee: 0.1, ankle: 0.25 },
+      rightLeg: { hip: -0.35, knee: 0.1, ankle: 0.25 },
+    };
+  },
+  /** Thrown toward the camera, lands and wobbles */
+  thrown: ({ t }: Moment): Pose => {
+    const p = Math.min(1, t / 0.75);
+    const wobble = Math.exp(-Math.max(0, t - 0.75) * 2.5) * Math.sin(t * 13);
+    const air = Math.sin(p * Math.PI);
+    return {
+      shiftZ: p * 2.6,
+      hop: air * 1.5,
+      lean: air * -0.5 + wobble * 0.15,
+      sway: wobble * 0.14,
+      leftArm: [-air * 2.2, 0, 0.3 + air],
+      rightArm: [-air * 2.2, 0, -0.3 - air],
+      leftLeg: { hip: -air * 0.9, knee: air * 0.5 },
+      rightLeg: { hip: -air * 0.5, knee: air * 0.9 },
+    };
+  },
+  /** Wipes one shoe forward and back */
+  wipeShoe: (m: Moment): Pose => ({
+    ...idle(m),
+    rightLeg: { hip: -0.3 + Math.sin(m.t * 9) * 0.3, knee: 0.1, ankle: 0.15 },
+    leftArm: [-0.2, 0, 0.35],
+    rightArm: [-0.2, 0, -0.35],
+    leftElbow: [-1.2, 0, 0],
+    rightElbow: [-1.2, 0, 0],
+  }),
+  /** Lies on the floor and looks out. For the room spot "bed". */
+  hide: ({ t }: Moment): Pose => ({
+    headNod: -1.42,
+    headTilt: Math.sin(t * 34) * 0.012,
+    headTurn: 0,
+    leftArm: [-2.75, 0, 0.35],
+    rightArm: [-2.75, 0, -0.35],
+  }),
+  /** Held by the runner in the middle of the cast, legs kicking */
+  carried: ({ t, offset }: Moment): Pose => ({
+    lean: 0.35,
+    leftArm: [-1.1, 0, 0.5],
+    rightArm: [-1.1, 0, -0.5],
+    leftLeg: { hip: Math.sin(t * 9 + offset) * 0.5, knee: 0.5 },
+    rightLeg: { hip: -Math.sin(t * 9 + offset) * 0.5, knee: 0.5 },
+  }),
+  /** Holds something up in the right hand */
+  hold: (m: Moment): Pose => ({
+    ...idle(m),
+    rightArm: [-0.75, 0, -0.12],
+    rightElbow: [-0.75, 0, 0],
+  }),
+} satisfies Record<string, (m: Moment) => Pose>;
+export type ActionName = keyof typeof ACTIONS;
+
+/** Units per second at which the feet do not slide. */
+export const SPEED: Partial<Record<ActionName, number>> = { walk: 2.17, run: 5.6 };
+export const FACE_FROM_ACTION: Partial<Record<ActionName, string>> = {
+  shiver: "scared",
+  laugh: "laughing",
+  run: "laughing",
+  brace: "scared",
+  thrown: "surprised",
+  hide: "scared",
+  carried: "surprised",
+};
