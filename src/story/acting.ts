@@ -1,13 +1,17 @@
 import type { Pose } from "../components/BlockCharacter";
 import { MOVES } from "../components/moves";
+import { mixPose, startle, swingIn } from "./life";
 
-/** Seconds since the shot began, a number that makes each person different, and a 0 to 1 beat on each spoken word. */
-type Moment = { t: number; offset: number; beat: number };
+/** Seconds since the shot began, a number that makes each person different, a 0 to 1 beat on each spoken word, and how much this person speaks (0 to 1). */
+type Moment = { t: number; offset: number; beat: number; speech: number };
 
+/** Breathes, and moves the weight from one leg to the other */
 const idle = ({ t, offset }: Moment): Pose => ({
-  sway: Math.sin(t * 1.6 + offset) * 0.012,
+  stretch: 1 + Math.sin(t * 2.6 + offset) * 0.008,
+  sway: Math.sin(t * 1.3 + offset) * 0.028,
+  twist: Math.sin(t * 0.9 + offset * 1.7) * 0.05,
   headTurn: Math.sin(t * 0.8 + offset) * 0.1,
-  headTilt: Math.sin(t * 1.1 + offset * 2) * 0.035,
+  headTilt: -Math.sin(t * 1.3 + offset - 0.4) * 0.05,
   leftArm: [Math.sin(t * 1.6 + offset) * 0.05, 0, 0.14],
   rightArm: [-Math.sin(t * 1.6 + offset) * 0.05, 0, -0.14],
   scarfSwing: Math.sin(t * 1.6 + offset) * 0.04,
@@ -16,15 +20,24 @@ const idle = ({ t, offset }: Moment): Pose => ({
 /** What a character can do in a shot. Add new ones here. */
 export const ACTIONS = {
   idle,
-  /** Moves his hands and nods with the spoken words */
-  talk: (m: Moment): Pose => ({
-    ...idle(m),
-    headNod: m.beat * 0.07,
-    leftArm: [-0.45 - Math.sin(m.t * 3.1 + m.offset) * 0.18, 0, 0.2],
-    rightArm: [-0.45 + Math.sin(m.t * 2.7 + m.offset) * 0.18, 0, -0.2],
-    leftElbow: [-0.95 - m.beat * 0.2, 0, 0],
-    rightElbow: [-0.95 - m.beat * 0.2, 0, 0],
-  }),
+  /** One hand leads, then the other, with a push on each spoken word. The hands sink when he is silent. */
+  talk: (m: Moment): Pose => {
+    const turn = Math.sin(m.t * 2.3 + m.offset);
+    const right = 0.5 + 0.5 * Math.tanh(turn * 2.2);
+    const left = 1 - right;
+    const speaking: Pose = {
+      ...idle(m),
+      headNod: m.beat * 0.09,
+      headTilt: (right - 0.5) * 0.12,
+      twist: (right - 0.5) * 0.2,
+      lean: 0.03 + m.beat * 0.02,
+      leftArm: [-0.2 - left * (0.62 + m.beat * 0.14), 0, 0.16 + left * 0.16],
+      rightArm: [-0.2 - right * (0.62 + m.beat * 0.14), 0, -0.16 - right * 0.16],
+      leftElbow: [-0.4 - left * (0.8 + m.beat * 0.3), 0, 0],
+      rightElbow: [-0.4 - right * (0.8 + m.beat * 0.3), 0, 0],
+    };
+    return mixPose(idle(m), speaking, m.speech);
+  },
   walk: ({ t, offset }: Moment): Pose => MOVES.walk(t + (offset % 2) * 0.5),
   run: ({ t }: Moment): Pose => MOVES.run(t),
   wave: ({ t }: Moment): Pose => MOVES.wave(t % 3),
@@ -41,6 +54,8 @@ export const ACTIONS = {
     const bounce = Math.abs(Math.sin(t * 6 + offset));
     return {
       hop: bounce * 0.32,
+      stretch: 0.94 + bounce * 0.1,
+      sway: Math.sin(t * 3 + offset) * 0.04,
       headNod: -0.1,
       leftArm: [0, 0, 1.75 + bounce * 0.2],
       rightArm: [0, 0, -1.75 - bounce * 0.2],
@@ -52,8 +67,10 @@ export const ACTIONS = {
   /** Holds one arm out toward the camera */
   point: (m: Moment): Pose => ({
     ...idle(m),
-    lean: 0.05,
-    rightArm: [-1.35 + Math.sin(m.t * 2) * 0.03, 0, -0.25],
+    lean: 0.05 + m.beat * 0.03,
+    headNod: m.beat * 0.07,
+    twist: 0.1,
+    rightArm: [-1.35 + Math.sin(m.t * 2) * 0.03 - m.beat * 0.12, 0, -0.25],
   }),
   think: (m: Moment): Pose => ({
     ...idle(m),
@@ -198,6 +215,7 @@ export const ACTIONS = {
     return {
       headNod: -0.22 - flap * 0.1,
       hop: flap * 0.18,
+      stretch: 0.95 + flap * 0.09,
       leftArm: [0.2, 0, 0.7 + flap * 0.75],
       rightArm: [0.2, 0, -0.7 - flap * 0.75],
       leftElbow: [0, 0, -1.5],
@@ -209,6 +227,7 @@ export const ACTIONS = {
     const s = Math.sin(t * 8);
     return {
       hop: Math.abs(s) * 0.22,
+      stretch: 0.95 + Math.abs(s) * 0.09,
       twist: s * 0.3,
       sway: s * 0.09,
       headTilt: -s * 0.16,
@@ -239,6 +258,18 @@ export const ACTIONS = {
   }),
 } satisfies Record<string, (m: Moment) => Pose>;
 export type ActionName = keyof typeof ACTIONS;
+
+/** Gestures that begin from standing. The others are already going on when a shot begins. */
+const STARTS_STANDING: ActionName[] = ["talk", "point", "think", "cheer", "sad", "bow"];
+
+/** The pose of one person at this moment. `again`: this person did the same in the shot before, so it just goes on. */
+export const act = (action: ActionName, m: Moment, face?: string, again = false): Pose => {
+  const pose = ACTIONS[action](m);
+  const moved =
+    again || !STARTS_STANDING.includes(action) ? pose : mixPose(idle(m), pose, swingIn(m.t));
+  if (again || SPEED[action] || (face !== "surprised" && face !== "scared")) return moved;
+  return { ...moved, stretch: (moved.stretch ?? 1) * startle(m.t) };
+};
 
 /** Units per second at which the feet do not slide. */
 export const SPEED: Partial<Record<ActionName, number>> = { walk: 2.17, run: 5.6 };

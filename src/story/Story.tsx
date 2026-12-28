@@ -16,11 +16,12 @@ import { Town, TOWN_STAGES, type TownSpot } from "../sets/Town";
 import { Moon, MOON_STAGE } from "../sets/Kerala";
 import { OUTDOOR_STAGES, type OutdoorSpot, Outdoors } from "../sets/Outdoors";
 import { Room, type RoomSpot, roomStage } from "../sets/Room";
-import { ACTIONS, FACE_FROM_ACTION, SPEED } from "./acting";
+import { act, FACE_FROM_ACTION, SPEED } from "./acting";
 import { CAMERAS, frameShot } from "./cameras";
 import { Drips, drawProp } from "./props";
 import type { Plan, Shot, StoryVoice } from "./plan";
-import { talkOf } from "./talking";
+import { blinkOf, speechOf } from "./life";
+import { linesOf, talkOf } from "./talking";
 
 /** Where people stand, by how many there are. */
 const MARKS: [x: number, z: number][][] = [
@@ -275,7 +276,30 @@ export const Picture = ({
         );
       })}
       {people.map(({ look, action, face, holding, frozen, grow, x, y, z, turn, offset }) => {
-        const pose = ACTIONS[action](frozen ? { t: 0.7, offset, beat: 0 } : { t, offset, beat });
+        const talk = frozen ? undefined : talkOf(look, now, beat, voice, speakers);
+        const lines = linesOf(look, voice, speakers).filter(
+          (line) => line.start < shot.start + shot.length && line.end > shot.start,
+        );
+        const before = shots[shot.index - 1]?.cast.find((a) => a.look === look);
+        const mood = face ?? FACE_FROM_ACTION[action];
+        const pose = frozen
+          ? act(action, { t: 0.7, offset, beat: 0, speech: 1 })
+          : act(
+              action,
+              // Someone without a line in this shot may stand for the narrator
+              { t, offset, beat, speech: lines.length ? speechOf(now, lines) : 1 },
+              mood,
+              before?.action === action,
+            );
+        // Speakers nod with their words, and listeners now and then
+        const nod =
+          frozen || action === "talk" || action === "point" || SPEED[action]
+            ? 0
+            : talk
+              ? beat * 0.06
+              : word && action === "idle"
+                ? Math.max(0, Math.sin(now * 2.1 + offset * 2)) ** 6 * 0.1
+                : 0;
         // Bystanders glance at whoever the shot is about.
         const glance =
           frozen ||
@@ -296,12 +320,14 @@ export const Picture = ({
               <BlockCharacter
                 look={look}
                 {...pose}
+                blink={frozen ? 0 : blinkOf(now, look)}
+                headNod={(pose.headNod ?? 0) + nod}
                 headTurn={(pose.headTurn ?? 0) + (behind ? -glance : glance)}
                 expression={
                   face ?? (FACE_FROM_ACTION[action] as Expression) ?? pose.expression ?? "happy"
                 }
                 holding={holding}
-                talk={frozen ? undefined : talkOf(look, now, beat, voice, speakers)}
+                talk={talk}
               />
             </FrostContext.Provider>
             {LOOKS[look].dripping ? (

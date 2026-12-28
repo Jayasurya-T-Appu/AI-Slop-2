@@ -11,7 +11,7 @@
  "voice": {"style": "talk", "seed": 7, "tempo": 1.0, "flow": "natural", "narrator": "blox-machan"},
  "characters": {"unni": {"pos": [-2, 5]}, "uncle": {"pos": [2, 5], "voice": -3}, "aunty": {"pos": [-1, 4], "voice": 3.5}, "police": {"pos": [0, 3], "voice": -3.5}, "amma": {"pos": [1, 4], "voice": 2.5}},
  "lines": [
-  {"by": "unni", "text": "[excited] ചോദിക്ക് അമ്മാവാ, ഇനിയും ചോദിക്ക്!", "en": "Ask, uncle, ask me more!", "bgm": 0, "pause": 0.9, "do": [{"at": 0, "sfx": "cash", "vol": 0.6}, {"at": "end", "sfx": "cheers", "vol": 0.45, "len": 1.4}]},
+  {"by": "unni", "text": "[excited] അമ്മാവാ, ഇനിയും ചോദിക്ക്!", "en": "Uncle, ask me more!", "bgm": 0, "pause": 0.9, "do": [{"at": 0, "sfx": "cash", "vol": 0.6}, {"at": "end", "sfx": "cheers", "vol": 0.45, "len": 1.4}]},
   {"text": "[serious] ഈ നഗരത്തിൽ ഒരു നിയമമുണ്ട്. വേണ്ടാത്ത ചോദ്യത്തിന്... ഫൈൻ!", "en": "This town has one rule. For an unwanted question... a fine!", "bgm": 0, "pause": 0.7, "do": [{"at": "end", "sfx": "boom", "vol": 0.7}]},
   {"by": "uncle", "text": "[happy] മോനേ, കല്യാണം എപ്പോഴാ?", "en": "Son, when is your wedding?", "pause": 1.0, "hush": ["end", 0.8], "do": [{"at": 0, "sfx": "rewind", "vol": 0.35}, {"at": 0, "sfx": "town", "vol": 0.3, "len": 20}, {"at": "end", "sfx": "whistle", "vol": 0.6}]},
   {"by": "police", "text": "[serious] [deep] ഫൈൻ! നൂറ് രൂപ!", "en": "Fine! A hundred rupees!", "pause": 0.6, "do": [{"at": "end", "sfx": "cash", "vol": 0.9}]},
@@ -19,7 +19,7 @@
   {"by": "uncle", "text": "[curious] [fast] ജോലി ആയോ? വീട് വെച്ചോ?", "en": "Got a job? Built a house?", "pause": 0.6, "do": [{"at": 0.3, "sfx": "cash", "vol": 0.6}, {"at": 0.65, "sfx": "cash", "vol": 0.6}, {"at": "end", "sfx": "cash", "vol": 0.9}]},
   {"by": "police", "text": "[confused] ഇത്രയും പണം എവിടുന്നാ?", "en": "Where did you get so much money?", "pause": 0.8, "hush": ["end", 0.6]},
   {"by": "unni", "text": "[funny] സാറേ... അതും ചോദ്യമാ! നൂറ് രൂപ!", "en": "Sir... that's a question too! A hundred rupees!", "pause": 0.8, "do": [{"at": "end", "sfx": "cash", "vol": 1}]},
-  {"by": "unni", "text": "[happy] അമ്മേ, അമ്മയ്ക്ക് എത്ര വയസ്സായി?", "en": "Amma, how old are you?", "bgm": 0, "pause": 1.8, "do": [{"at": "end", "sfx": "heart", "vol": 0.8, "len": 1.6}]},
+  {"by": "unni", "text": "[happy] അമ്മേ, എത്ര വയസ്സായി?", "en": "Amma, how old are you?", "bgm": 0, "pause": 1.8, "do": [{"at": "end", "sfx": "heart", "vol": 0.8, "len": 1.6}]},
   {"by": "amma", "text": "[angry] [deep] [slow] അതിന് ഫൈൻ... ഒരു കോടി!", "en": "The fine for that is... ten million!", "bgm": 0, "pause": 1.4, "do": [{"at": "end", "sfx": "powerdown", "vol": 0.9}, {"at": "end", "sfx": "sting", "vol": 0.6}]}
  ]
 }

@@ -41,6 +41,7 @@ Remotion renders React to video; Three.js (via `@remotion/three` and React Three
 - `<BlockCharacter look="hero" expression="happy" {...MOVES.walk(t)} />`. Looks: `hero`, `girl`, `curlyBoy`, `spikyBoy`, `grandma`, `bram`, `mayor`, `guard`, `tallMan`, `tallManNoHat`, `unni`, `appu`, `oldMan`, `amma` (sari), `police`, `uncle`, `shopMan`, `conductor`, `aunty`, `unniMustache` (`looks.ts`). `unni` and `appu` are the main friends of the town series and wear everyday clothes (`outfit`, `chappal`, `watch`). `holding="hat" | "torch" | "package" | "tea" | "phone"` puts something in the hand.
 - They share one body, so all moves (`moves.ts`) and faces (`Faces.tsx`) work for everyone. Add a person by adding a look, plus a hair style in `Hair.tsx`.
 - `talk={{ open, wide }}` (0 to 1) moves the mouth and keeps the feeling of the face. In stories `src/story/talking.ts` fills it from the voice.
+- `src/story/life.ts` holds what makes people look alive in every action: uneven blinks, a swing into gestures after a cut, a start of surprise, hands that rest when the person is silent. `stretch` squashes and stretches the whole body. New actions build on `idle` and use `beat` (each word) and `speech` (is this person speaking).
 - Style: rounded boxes, layered clothes as separate pieces, hair made of many tufts, flat shoes with soles.
 
 ## Sets

@@ -5,6 +5,16 @@ import type { Plan, StoryVoice } from "./plan";
 /** Samples per second in `voice.mouth`. scripts/story.py has the same number. */
 const RATE = 30;
 
+/** The lines that this person speaks */
+export const linesOf = (look: LookName, voice: StoryVoice, speakers: Plan["speakers"] = {}) =>
+  (voice.sentences ?? []).filter((line) =>
+    line.by
+      ?.split("+")
+      .some((name) =>
+        [speakers[name] ?? name].flat().some((l) => l.toLowerCase() === look.toLowerCase()),
+      ),
+  );
+
 /**
  * The mouth of one person at this moment, or nothing when they are silent. The narrator has no mouth on screen.
  * Without `voice.mouth` (voices that are not made yet) the mouth opens once per word.
@@ -16,13 +26,8 @@ export const talkOf = (
   voice: StoryVoice,
   speakers: Plan["speakers"] = {},
 ): Talk | undefined => {
-  const line = voice.sentences?.find((s) => now >= s.start - 0.05 && now < s.end + 0.08);
-  const speaks = line?.by
-    ?.split("+")
-    .some((name) =>
-      [speakers[name] ?? name].flat().some((l) => l.toLowerCase() === look.toLowerCase()),
-    );
-  if (!speaks) return undefined;
+  if (!linesOf(look, voice, speakers).some((s) => now >= s.start - 0.05 && now < s.end + 0.08))
+    return undefined;
   if (!voice.mouth) return { open: beat * 0.7, wide: 0.5 };
   const at = Math.round(now * RATE);
   const digit = (track: string) => Number(track[at] ?? 0) / 9;

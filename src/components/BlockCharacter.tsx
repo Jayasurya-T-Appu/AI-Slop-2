@@ -41,6 +41,10 @@ export type Pose = {
   /** Move the whole body forward or back */
   shiftZ?: number;
   scarfSwing?: number;
+  /** Squash (below 1) and stretch (above 1), from the ground up */
+  stretch?: number;
+  /** 0 is open and 1 is closed */
+  blink?: number;
 };
 
 /** Things for the right hand. Add new ones here. */
@@ -573,6 +577,8 @@ export const BlockCharacter = ({
   hop = 0,
   shiftZ = 0,
   scarfSwing = 0,
+  stretch = 1,
+  blink = 0,
   holding,
 }: Pose & { look?: LookName; holding?: HeldName }) => {
   const person = LOOKS[look];
@@ -581,10 +587,14 @@ export const BlockCharacter = ({
     <LookContext.Provider value={person}>
       <FoldsContext.Provider value={person.outfit !== undefined}>
         <group
-          scale={person.size}
+          scale={[
+            person.size / Math.sqrt(stretch),
+            person.size * stretch,
+            person.size / Math.sqrt(stretch),
+          ]}
           position={[
             0,
-            person.size * (Math.max(legReach(leftLeg), legReach(rightLeg)) + hop),
+            person.size * (Math.max(legReach(leftLeg), legReach(rightLeg)) * stretch + hop),
             person.size * shiftZ,
           ]}
         >
@@ -790,7 +800,7 @@ export const BlockCharacter = ({
                 scale={HEAD_SCALE}
               >
                 <Block size={[2.1, 2, 1.9]} color={c.skin} position={[0, 1, 0]} radius={0.27} />
-                <Face expression={expression} talk={talk} />
+                <Face expression={expression} talk={talk} blink={blink} />
                 <Hair />
                 {person.glasses ? <Glasses /> : null}
               </group>

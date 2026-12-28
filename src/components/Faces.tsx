@@ -81,6 +81,7 @@ const both = (draw: (side: Side) => ReactNode) =>
   SIDES.map((side) => <group key={side}>{draw(side)}</group>);
 
 const EYE_X = 0.46;
+const BlinkContext = createContext(0);
 
 const Eye = ({
   side,
@@ -93,7 +94,11 @@ const Eye = ({
   h?: number;
   y?: number;
 }) => (
-  <>
+  // Closes toward a point a little below the middle
+  <group
+    position={[0, (y - 0.06) * 0.88 * useContext(BlinkContext), 0]}
+    scale={[1, 1 - 0.88 * useContext(BlinkContext), 1]}
+  >
     <Oval x={side * EYE_X} y={y} w={w * 1.12} h={h * 1.08} shine />
     {useLook().lashes ? (
       <>
@@ -129,7 +134,7 @@ const Eye = ({
       z={0.035}
       color={WHITE}
     />
-  </>
+  </group>
 );
 
 /** Positive tilt lowers the inner end (angry); negative raises it (worried). */
@@ -519,9 +524,17 @@ const MOODS: Partial<Record<Expression, number>> = {
 };
 
 /** A face. With `talk` its mouth speaks, while eyes and brows keep the feeling. */
-export const Face = ({ expression, talk }: { expression: Expression; talk?: Talk }) => (
+export const Face = ({
+  expression,
+  talk,
+  blink = 0,
+}: {
+  expression: Expression;
+  talk?: Talk;
+  blink?: number;
+}) => (
   <TalkContext.Provider value={talk}>
-    {FACES[expression]}
+    <BlinkContext.Provider value={blink}>{FACES[expression]}</BlinkContext.Provider>
     {talk ? <TalkMouth {...talk} mood={MOODS[expression] ?? 0} /> : null}
   </TalkContext.Provider>
 );
