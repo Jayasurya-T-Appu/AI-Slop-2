@@ -1,0 +1,29 @@
+{
+  "title": [
+    "അമ്മ പറഞ്ഞു:",
+    "ഒന്നുമില്ല!"
+  ],
+  "part": "",
+  "shot": {
+    "place": "town",
+    "spot": "station",
+    "time": "night",
+    "people": false,
+    "camera": "group",
+    "focus": "amma",
+    "cast": [
+      {
+        "look": "unni",
+        "action": "shiver",
+        "face": "scared"
+      },
+      {
+        "look": "amma",
+        "action": "idle",
+        "face": "angry"
+      }
+    ]
+  },
+  "paint": "On the left a terrified boy with black hair and a blue checked shirt. On the right his angry mother in a green sari with a red blouse, white jasmine in her hair, arms down, a red glow of anger behind her. The town square behind them is completely empty, dark blue night, thin fog, leaves in the wind.",
+  "seed": 7
+}

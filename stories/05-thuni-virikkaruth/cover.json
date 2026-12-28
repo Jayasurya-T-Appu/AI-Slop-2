@@ -1,0 +1,23 @@
+{
+  "title": [
+    "തുണി",
+    "വിരിക്കരുത്!"
+  ],
+  "part": "",
+  "shot": {
+    "place": "town",
+    "spot": "station",
+    "time": "storm",
+    "camera": "low",
+    "focus": "amma",
+    "cast": [
+      {
+        "look": "amma",
+        "action": "point",
+        "face": "angry"
+      }
+    ]
+  },
+  "paint": "One angry mother in a green sari with a red blouse and white jasmine in her hair stands in heavy rain and points forward, as if she gives orders to the storm. A huge lightning bolt splits the dark sky behind her, wet shining road, warm lights in the windows.",
+  "seed": 7
+}

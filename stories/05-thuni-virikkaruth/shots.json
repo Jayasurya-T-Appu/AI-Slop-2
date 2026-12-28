@@ -1,0 +1,24 @@
+{
+ "voice": "made/05-thuni-virikkaruth",
+ "format": "tall",
+ "rule": "തുണി വിരിക്കരുത്",
+ "shots": [
+  {"line": 1, "text": "Hey rain!", "camera": "low", "focus": "amma", "place": "town", "spot": "station", "time": "storm", "cast": [{"look": "amma", "action": "point", "face": "angry"}]},
+  {"line": 1, "at": "end", "text": "Unni and Appu watch", "camera": "group", "focus": "unni", "place": "town", "spot": "terminal", "time": "storm", "cast": [{"look": "unni", "action": "shiver", "face": "scared"}, {"look": "appu", "action": "shiver", "face": "surprised"}]},
+  {"line": 2, "text": "This town has one rule.", "camera": "wide", "place": "town", "spot": "terminal", "time": "storm", "cast": []},
+  {"line": 2, "at": 0.48, "text": "Don't hang out your washing.", "camera": "sign", "place": "town", "spot": "board", "time": "storm", "cast": []},
+  {"line": 3, "text": "This morning...", "camera": "wide", "place": "town", "spot": "station", "time": "morning", "cast": []},
+  {"line": 4, "text": "Lovely sun!", "camera": "full", "focus": "amma", "place": "town", "spot": "terminal", "time": "morning", "props": [{"prop": "clothesline", "x": 0, "z": -1.6}], "cast": [{"look": "amma", "action": "cheer", "face": "happy"}]},
+  {"line": 4, "at": "end", "text": "rain at once", "camera": "full", "focus": "amma", "place": "town", "spot": "station", "time": "storm", "props": [{"prop": "clothesline", "x": 0, "z": -1.6}], "cast": [{"look": "amma", "action": "brace", "face": "surprised"}]},
+  {"line": 5, "text": "My clothes!", "camera": "close", "focus": "amma", "place": "town", "spot": "terminal", "time": "storm", "cast": [{"look": "amma", "action": "shiver", "face": "sad"}]},
+  {"line": 6, "text": "When you took them in...", "camera": "medium", "focus": "unni", "place": "town", "spot": "station", "time": "morning", "cast": [{"look": "unni", "action": "talk", "face": "surprised"}]},
+  {"line": 7, "text": "One towel, a little rain.", "camera": "medium", "focus": "appu", "place": "town", "spot": "terminal", "time": "morning", "cast": [{"look": "appu", "action": "think", "face": "confused"}]},
+  {"line": 7, "at": 0.6, "text": "Then... a blanket?", "camera": "close", "focus": "appu", "place": "town", "spot": "station", "time": "morning", "cast": [{"look": "appu", "action": "idle", "face": "surprised"}]},
+  {"line": 8, "text": "The town has no water.", "camera": "group", "focus": "police", "place": "town", "spot": "terminal", "time": "morning", "cast": [{"look": "police", "action": "bow", "face": "sad"}, {"look": "amma", "action": "idle", "face": "confused"}]},
+  {"line": 9, "text": "One thousand rupees!", "camera": "close", "focus": "amma", "place": "town", "spot": "terminal", "time": "morning", "cast": [{"look": "amma", "action": "talk", "face": "winking"}]},
+  {"line": 10, "text": "Amma became a millionaire!", "camera": "group", "focus": "amma", "place": "town", "spot": "station", "time": "storm", "cast": [{"look": "unni", "action": "cheer", "face": "laughing"}, {"look": "amma", "action": "cheer", "face": "laughing"}, {"look": "appu", "action": "cheer", "face": "happy"}]},
+  {"line": 11, "text": "If you don't invite me...", "camera": "medium", "focus": "amma", "place": "town", "spot": "station", "time": "morning", "cast": [{"look": "amma", "action": "point", "face": "angry"}]},
+  {"line": 12, "text": "That day I will...", "camera": "close", "focus": "amma", "place": "town", "spot": "terminal", "time": "morning", "cast": [{"look": "amma", "action": "idle", "face": "angry"}]},
+  {"line": 12, "at": "end", "text": "...hang out the blanket!", "camera": "low", "focus": "amma", "place": "town", "spot": "station", "time": "storm", "cast": [{"look": "amma", "action": "cheer", "face": "laughing", "grow": 1.4}]}
+ ]
+}

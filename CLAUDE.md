@@ -38,7 +38,7 @@ Remotion renders React to video; Three.js (via `@remotion/three` and React Three
 
 ## Characters
 
-- `<BlockCharacter look="hero" expression="happy" {...MOVES.walk(t)} />`. Looks: `hero`, `girl`, `curlyBoy`, `spikyBoy`, `grandma`, `bram`, `mayor`, `guard`, `tallMan`, `tallManNoHat`, `unni`, `appu`, `oldMan` (`looks.ts`). `unni` and `appu` are the main friends of the town series and wear everyday clothes (`outfit`, `chappal`, `watch`). `holding="hat" | "torch" | "package"` puts something in the hand.
+- `<BlockCharacter look="hero" expression="happy" {...MOVES.walk(t)} />`. Looks: `hero`, `girl`, `curlyBoy`, `spikyBoy`, `grandma`, `bram`, `mayor`, `guard`, `tallMan`, `tallManNoHat`, `unni`, `appu`, `oldMan`, `amma` (sari), `police` (`looks.ts`). `unni` and `appu` are the main friends of the town series and wear everyday clothes (`outfit`, `chappal`, `watch`). `holding="hat" | "torch" | "package"` puts something in the hand.
 - They share one body, so all moves (`moves.ts`) and faces (`Faces.tsx`) work for everyone. Add a person by adding a look, plus a hair style in `Hair.tsx`.
 - Style: rounded boxes, layered clothes as separate pieces, hair made of many tufts, flat shoes with soles.
 

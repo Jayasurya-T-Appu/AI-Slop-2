@@ -103,8 +103,10 @@ export const Picture = ({
   const roomSpot = (shot.spot ?? "bedroom") as RoomSpot;
   const behind = "behind" in CAMERAS[shot.camera];
   const marks = MARKS[Math.max(0, shot.cast.length - 1)];
+  /** The camera makes room for the biggest size in the shot */
+  const most = (a: Shot["cast"][number]) => LOOKS[a.look].size * Math.max(...[a.grow ?? 1].flat());
   // Big people need more space beside them
-  const biggest = Math.max(1, ...shot.cast.map((a) => LOOKS[a.look].size));
+  const biggest = Math.max(1, ...shot.cast.filter((a) => !a.far).map(most));
   const carrying = shot.cast.some((a) => a.action === "carried");
   const spacing = carrying ? 1.12 : 1 + (biggest - 1) * 0.8;
   const doorShift =
@@ -118,7 +120,8 @@ export const Picture = ({
     const x = mark * spacing + doorShift;
     const carried = actor.action === "carried";
     const run = SPEED.run ?? 0;
-    const placeZ = STAGE_Z + (carried ? 0.2 - run * (shot.length - t) : z + travel);
+    const placeZ =
+      STAGE_Z + (carried ? 0.2 - run * (shot.length - t) : z + travel) - (actor.far ?? 0);
     const y = (village ? villageGround(spot, placeZ) : 0) + (carried ? 0.95 : 0);
     const turn = actor.turn ?? mark * -0.05;
     return { ...actor, x, y, z: placeZ, turn, offset: i + shot.index * 1.7 };
@@ -140,7 +143,7 @@ export const Picture = ({
       wholeCast ? front : focus.z,
     ],
     castWidth: ((marks[marks.length - 1][0] - marks[0][0]) * spacing) / biggest + 2.7,
-    size: wholeCast ? biggest : LOOKS[focus.look].size,
+    size: wholeCast ? biggest : "grow" in focus ? most(focus) : LOOKS[focus.look].size,
     hat: Math.max(
       0,
       ...(wholeCast ? people : [focus]).map((p) => HAT_HEIGHT[LOOKS[p.look].hair] ?? 0),
@@ -251,7 +254,7 @@ export const Picture = ({
           </group>
         );
       })}
-      {people.map(({ look, action, face, holding, frozen, x, y, z, turn, offset }) => {
+      {people.map(({ look, action, face, holding, frozen, grow, x, y, z, turn, offset }) => {
         const pose = ACTIONS[action](frozen ? { t: 0.7, offset, beat: 0 } : { t, offset, beat });
         // Bystanders glance at whoever the shot is about.
         const glance =
@@ -266,6 +269,7 @@ export const Picture = ({
           <group
             key={look}
             position={action === "hide" ? [x, 0.85, z - 1.7] : [x, y, z]}
+            scale={grow === undefined ? 1 : during(grow, t)}
             rotation={action === "hide" ? [Math.PI / 2, 0, 0] : [0, behind ? Math.PI : turn, 0]}
           >
             <FrostContext.Provider value={frozen ?? false}>

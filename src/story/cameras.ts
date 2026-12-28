@@ -29,6 +29,8 @@ export const CAMERAS = {
   wide: { box: { y: 3.9, h: 9, w: 8 }, fov: 46 },
   /** The rule board of the town, for the spot "board" */
   sign: { box: { y: 8.7, h: 6.4, w: 8 }, fov: 40 },
+  /** From the ground up at somebody huge, who stands `far` behind the others */
+  giant: { box: { y: 2.75, h: 5.9, w: 3.2 }, side: -0.1, up: -0.35, fov: 62 },
   /** From behind the characters, toward the doors */
   back: { box: { y: 2.7, h: 6 }, side: 0.12, up: 0.08, fov: 48, behind: true },
 } satisfies Record<string, Framing>;

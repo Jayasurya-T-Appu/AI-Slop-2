@@ -1,0 +1,28 @@
+{
+ "title": "അമ്മ \"ഒന്നുമില്ല\" എന്ന് പറഞ്ഞാൽ...",
+ "language": "ml",
+ "tune": "tiptoe",
+ "look": "studio",
+ "sets": true,
+ "sound": "wide",
+ "captions": "word",
+ "captionY": 0.73,
+ "music": {"volume": 0},
+ "voice": {"style": "talk", "seed": 7, "tempo": 1.0, "flow": "natural", "narrator": "blox-machan"},
+ "characters": {"unni": {"pos": [-2, 5]}, "appu": {"pos": [2, 5], "voice": -2.5}, "amma": {"pos": [1, 4], "voice": 2.5}, "police": {"pos": [0, 3], "voice": -3.5}},
+ "lines": [
+  {"by": "police", "text": "[scared] [whispers] ആരും അനങ്ങരുത്... അമ്മ വരുന്നു!", "en": "Nobody move... Amma is coming!", "bgm": 0, "pause": 2.2, "do": [{"at": 0, "sfx": "emptywind", "vol": 0.4, "len": 9}, {"at": "end", "sfx": "slippers", "vol": 0.8}]},
+  {"text": "[serious] ഈ നഗരത്തിൽ ഒരു നിയമമുണ്ട്. അമ്മ 'ഒന്നുമില്ല' എന്ന് പറഞ്ഞാൽ... ഓടിക്കോ!", "en": "This town has one rule. If Amma says 'nothing'... run!", "bgm": 0, "pause": 0.8, "do": [{"at": "end", "sfx": "boom", "vol": 0.7}]},
+  {"text": "[calm] രണ്ട് മിനിറ്റ് മുമ്പ്...", "en": "Two minutes earlier...", "bgm": 0, "do": [{"at": 0, "sfx": "rewind", "vol": 0.35}, {"at": 0, "sfx": "town", "vol": 0.4, "len": 6}]},
+  {"by": "unni", "text": "[confused] അമ്മേ, എന്താ മുഖം വല്ലാതിരിക്കുന്നേ?", "en": "Amma, why do you look upset?"},
+  {"by": "amma", "text": "[calm] ഒന്നുമില്ല.", "en": "Nothing.", "bgm": 0, "pause": 2.6, "do": [{"at": "end", "sfx": "runaway", "vol": 0.9}]},
+  {"by": "unni", "text": "[surprised] അയ്യോ! നഗരം മുഴുവൻ കാലി!", "en": "Oh no! The whole town is empty!", "do": [{"at": 0, "sfx": "emptywind", "vol": 0.35, "len": 20}]},
+  {"by": "appu", "text": "[scared] [whispers] എടാ, നീ എന്താ മറന്നത്? പാത്രം? തുണി? ഗ്യാസ്?", "en": "Dude, what did you forget? The dishes? The clothes? The gas?"},
+  {"by": "unni", "text": "[loving] അമ്മേ, സോറി! ഇന്ന് അമ്മയുടെ പിറന്നാളല്ലേ?", "en": "Amma, sorry! It's your birthday today, right?", "pause": 0.9, "hush": ["end", 1], "do": [{"at": "end", "sfx": "ding", "vol": 0.4}]},
+  {"by": "amma", "text": "[serious] [slow] അല്ല.", "en": "No.", "bgm": 0, "pause": 1.4, "do": [{"at": "end", "sfx": "heart", "vol": 0.8, "len": 1.3}]},
+  {"by": "amma", "text": "[angry] [shouts] ടിവി റിമോട്ട് എവിടെ?", "en": "Where is the TV remote?", "bgm": 0, "pause": 1.2, "do": [{"at": "end", "sfx": "boom", "vol": 0.9}, {"at": "end", "sfx": "thunder", "vol": 0.5, "len": 1.6}]},
+  {"by": "unni", "text": "[scared] അയ്യോ... അത് എന്റെ പോക്കറ്റിലാ!", "en": "Oh no... it's in my pocket!"},
+  {"by": "appu", "text": "[scared] അമ്മേ... വേറെ എന്തെങ്കിലും ഉണ്ടോ?", "en": "Amma... is there anything else?", "pause": 0.7},
+  {"by": "amma", "text": "[happy] ഇല്ല മോനേ... വേറെ ഒന്നുമില്ല!", "en": "No, dear... nothing else!", "bgm": 0, "pause": 2.2, "do": [{"at": "end", "sfx": "runaway", "vol": 1}]}
+ ]
+}

@@ -19,6 +19,10 @@ export type Actor = {
   turn?: number;
   /** Something in the right hand */
   holding?: HeldName;
+  /** Grows or shrinks: 2 is twice as big. Two numbers change it during the shot. Up to 2, or 4 with `far`. */
+  grow?: number | [number, number];
+  /** Stands this much further back than the others. In the town 12 is on the road: the place for a giant. */
+  far?: number;
   /** Turned to ice, in the middle of the action */
   frozen?: boolean;
 };

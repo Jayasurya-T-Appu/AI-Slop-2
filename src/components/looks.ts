@@ -31,10 +31,11 @@ export type Look = {
     | "helmet"
     | "wideHat"
     | "wet"
-    | "sidePart";
+    | "sidePart"
+    | "policeCap";
   neck: "scarf" | "hood";
   /** Everyday clothes with half sleeves instead of the winter coat. `scarfDark` is the line of the checks, `scarf` the stripe of the T-shirt. */
-  outfit?: "shirt" | "tshirt";
+  outfit?: "shirt" | "tshirt" | "sari";
   /** Slippers instead of shoes: `boots` is the strap */
   chappal?: boolean;
   watch?: boolean;
@@ -275,6 +276,54 @@ export const LOOKS = makeLooks({
     outfit: "shirt",
     watch: true,
     size: 1,
+  },
+  /** Mother of Unni, in a sari: `shirt` is the sari, `scarfDark` its border, `scarf` the jasmine in her hair */
+  amma: {
+    colors: {
+      skin: "#bd8052",
+      cheek: "#cf6a55",
+      hair: "#1d1718",
+      hairLight: "#2c2325",
+      coat: "#c8344a",
+      coatDark: "#a02438",
+      scarf: "#fffdf2",
+      scarfDark: "#f0c040",
+      shirt: "#1f8f87",
+      trousers: "#1f8f87",
+      trouserCuff: "#176f69",
+      boots: "#7a4a2a",
+      sole: "#3a2a22",
+    },
+    hair: "bun",
+    neck: "hood",
+    outfit: "sari",
+    lashes: true,
+    chappal: true,
+    size: 1.06,
+  },
+  police: {
+    colors: {
+      skin: "#a4683f",
+      cheek: "#b9543f",
+      hair: "#1d1718",
+      hairLight: "#2c2325",
+      coat: "#c2a26c",
+      coatDark: "#9c7f4e",
+      scarf: "#c2a26c",
+      scarfDark: "#c2a26c",
+      shirt: "#cfb27e",
+      trousers: "#b3935c",
+      trouserCuff: "#96794a",
+      boots: "#5a3825",
+      sole: "#2e211a",
+    },
+    hair: "policeCap",
+    neck: "hood",
+    outfit: "shirt",
+    mustache: true,
+    hat: "#28406a",
+    hatBand: "#f0c040",
+    size: 1.1,
   },
   /** Thin, old and very tall, in the shirt of another time. He waited fifty years. */
   oldMan: {

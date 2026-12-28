@@ -414,6 +414,25 @@ const CurlTips = () => {
   return <Solid geometry={tips} roughness={0.42} />;
 };
 
+/** Cap of the Kerala police: blue, with a badge */
+const PoliceCap = () => {
+  const { hat = "#28406a", hatBand = "#f0c040" } = useLook();
+  return (
+    <>
+      <Crop low />
+      <Block size={[2.3, 0.34, 2.12]} color={hat} position={[0, 1.94, 0]} radius={0.1} />
+      <Block size={[2.6, 0.42, 2.4]} color={hat} position={[0, 2.26, 0]} radius={0.18} />
+      <Block
+        size={[1.9, 0.1, 0.7]}
+        color="#1b2434"
+        position={[0, 1.82, 1.2]}
+        rotation={[0.2, 0, 0]}
+      />
+      <Block size={[0.34, 0.34, 0.1]} color={hatBand} position={[0, 2.16, 1.2]} radius={0.05} />
+    </>
+  );
+};
+
 /** Hair parted in the middle, with a bun on top. */
 const Bun = () => {
   const { hair, hairLight, scarf } = useLook().colors;
@@ -558,6 +577,10 @@ export const Hair = () => {
       {hair === "bun" ? <Bun /> : null}
       {hair === "crop" ? <Crop /> : null}
       {hair === "sidePart" ? <SidePart /> : null}
+      {hair === "policeCap" ? <PoliceCap /> : null}
+      {outfit === "sari" ? (
+        <Block size={[0.15, 0.15, 0.05]} color="#c8242c" position={[0, 1.5, 0.93]} radius={0.06} />
+      ) : null}
       {hair === "wet" ? <Wet /> : null}
       {hair === "helmet" ? <Helmet /> : null}
       {hair === "topHat" || hair === "wideHat" ? (

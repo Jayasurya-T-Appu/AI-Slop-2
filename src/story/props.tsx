@@ -4,6 +4,42 @@ import { Chair } from "../sets/Room";
 
 /** Things that stand on the floor in a shot. Add new ones here. */
 export const PROPS = {
+  /** Washing on a line between two posts */
+  clothesline: () => (
+    <group>
+      {[-3.3, 3.3].map((x) => (
+        <Block
+          key={x}
+          size={[0.22, 5.4, 0.22]}
+          color="#8a5a32"
+          position={[x, 2.7, 0]}
+          radius={0.06}
+        />
+      ))}
+      <Block size={[6.6, 0.06, 0.06]} color="#f4efe6" position={[0, 5.1, 0]} radius={0.02} />
+      {(
+        [
+          [-2.35, 1.3, 1.7, "#f2efe6"],
+          [-0.85, 1.35, 2.2, "#d9527f"],
+          [0.75, 1.4, 1.5, "#ffc21f"],
+          [2.3, 1.25, 2, "#3f7fb8"],
+        ] as const
+      ).map(([x, w, h, color], i) => (
+        <group key={x} position={[x, 5.1, 0]} rotation={[i % 2 ? 0.05 : -0.04, 0, 0]}>
+          <Block size={[w, h, 0.1]} color={color} fabric position={[0, -h / 2, 0]} />
+          <Block
+            size={[w + 0.02, 0.14, 0.12]}
+            color="#fff6df"
+            fabric
+            position={[0, -h + 0.25, 0]}
+          />
+          {[-0.42, 0.42].map((p) => (
+            <Block key={p} size={[0.1, 0.3, 0.2]} color="#d9343a" position={[p, 0.02, 0]} />
+          ))}
+        </group>
+      ))}
+    </group>
+  ),
   chair: Chair,
   backpack: () => (
     <group rotation={[-1.25, 0, 0]} position={[0, 0.4, 0.4]}>

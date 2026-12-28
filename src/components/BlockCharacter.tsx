@@ -323,6 +323,65 @@ const Sewing = () => {
   return <Solid geometry={geometry} shadow={false} />;
 };
 
+/** A sari: blouse, long skirt with a border, and the end of the cloth over the shoulder */
+const Sari = () => {
+  const { colors: c } = useLook();
+  return (
+    <>
+      <Block size={[0.72, 0.5, 0.7]} color={c.skin} position={[0, 2.3, 0]} radius={0.14} />
+      <Block size={[1.48, 1.2, 0.96]} color={c.coat} fabric position={[0, 1.64, 0]} radius={0.2} />
+      <Block
+        size={[1.5, 1, 1.12]}
+        color={c.shirt}
+        fabric
+        position={[0, 0.74, 0.02]}
+        radius={0.16}
+      />
+      <Block size={[1.55, 0.13, 1.17]} color={c.scarfDark} fabric position={[0, 0.3, 0.02]} />
+      {/* Pleats */}
+      {[-0.2, 0, 0.2].map((x) => (
+        <Block
+          key={x}
+          size={[0.13, 0.86, 0.1]}
+          color={c.trouserCuff}
+          fabric
+          position={[x, 0.78, 0.58]}
+        />
+      ))}
+      {/* Over the left shoulder, front and back */}
+      <Block
+        size={[0.62, 1.72, 0.12]}
+        color={c.shirt}
+        fabric
+        position={[0.12, 1.66, 0.5]}
+        rotation={[0, 0, -0.55]}
+      />
+      <Block
+        size={[0.09, 1.74, 0.14]}
+        color={c.scarfDark}
+        position={[-0.14, 1.8, 0.51]}
+        rotation={[0, 0, -0.55]}
+      />
+      <Block
+        size={[0.66, 0.14, 1.12]}
+        color={c.shirt}
+        fabric
+        position={[0.5, 2.24, 0]}
+        rotation={[0, 0, -0.15]}
+      />
+      <Block size={[0.66, 1.75, 0.12]} color={c.shirt} fabric position={[0.45, 1.4, -0.55]} />
+      <Block size={[0.68, 0.14, 0.14]} color={c.scarfDark} position={[0.45, 0.56, -0.55]} />
+      {/* Gold chain */}
+      <Block
+        size={[0.5, 0.07, 0.06]}
+        color={c.scarfDark}
+        position={[-0.1, 2.12, 0.44]}
+        rotation={[0, 0, -0.1]}
+      />
+    </>
+  );
+};
+
 /** Half-sleeve shirt with a collar, or a T-shirt, worn over the trousers. */
 const EverydayTop = () => {
   const { colors: c, outfit } = useLook();
@@ -462,8 +521,8 @@ export const BlockCharacter = ({
             <group position={[0, -HIP, 0]}>
               {person.outfit ? (
                 <>
-                  <EverydayTop />
-                  <Sewing />
+                  {person.outfit === "sari" ? <Sari /> : <EverydayTop />}
+                  {person.outfit === "sari" ? null : <Sewing />}
                 </>
               ) : (
                 <>
