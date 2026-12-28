@@ -1,0 +1,27 @@
+{
+  "title": [
+    "അത് എന്റെ",
+    "വയറാ!"
+  ],
+  "part": "ഭാഗം 1",
+  "shot": {
+    "camera": "group",
+    "focus": "hero",
+    "place": "village",
+    "time": "storm",
+    "cast": [
+      {
+        "look": "hero",
+        "action": "shiver",
+        "face": "scared"
+      },
+      {
+        "look": "spikyBoy",
+        "action": "laugh",
+        "face": "laughing"
+      }
+    ]
+  },
+  "paint": "A giant bright lightning bolt splits the stormy night sky behind the two different boys: the scared boy with the green hat and yellow coat, and the laughing blond boy with the red hoodie. Warm window light and wet shining stones.",
+  "seed": 7
+}

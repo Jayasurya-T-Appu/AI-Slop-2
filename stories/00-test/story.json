@@ -1,0 +1,64 @@
+{
+ "title": "test",
+ "language": "ml",
+ "tune": "tiptoe",
+ "look": "studio",
+ "sets": true,
+ "sound": "wide",
+ "captions": "word",
+ "music": {
+  "volume": 0
+ },
+ "voice": {
+  "style": "talk",
+  "seed": 7,
+  "tempo": 1.0,
+  "flow": "natural",
+  "narrator": "blox-machan"
+ },
+ "characters": {
+  "unni": {
+   "pos": [
+    -2,
+    5
+   ]
+  },
+  "appu": {
+   "pos": [
+    2,
+    5
+   ],
+   "voice": -2.5
+  }
+ },
+ "lines": [
+  {
+   "by": "unni",
+   "text": "[scared] [whispers] എടാ, അത് കേട്ടോ?",
+   "en": "Hey, did you hear that?",
+   "around": "night",
+   "do": [
+    {
+     "at": "end",
+     "sfx": "thunder",
+     "vol": 0.6
+    }
+   ],
+   "pause": 1.2
+  },
+  {
+   "by": "appu",
+   "text": "[laughs] അത് എന്റെ വയറാ!",
+   "en": "That is my stomach!",
+   "tone": [
+    "emotion:amusement"
+   ],
+   "do": [
+    {
+     "at": "end",
+     "sfx": "ding"
+    }
+   ]
+  }
+ ]
+}
