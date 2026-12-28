@@ -1,0 +1,25 @@
+{
+  "title": [
+    "സമയം",
+    "ചോദിക്കരുത്!"
+  ],
+  "part": "",
+  "shot": {
+    "camera": "medium",
+    "focus": "appu",
+    "place": "town",
+    "spot": "terminal",
+    "time": "night",
+    "frozen": true,
+    "cast": [
+      {
+        "look": "appu",
+        "action": "hold",
+        "face": "scared",
+        "holding": "watch"
+      }
+    ]
+  },
+  "paint": "One frightened boy with black curly hair and a yellow T-shirt stands alone and holds up an old golden pocket watch that glows warmly. Behind him the whole town square is frozen in time: people and buses made of pale blue ice, with frost on the ground. Warm golden light on the boy, cold blue moonlight and thin fog on everything else.",
+  "seed": 7
+}

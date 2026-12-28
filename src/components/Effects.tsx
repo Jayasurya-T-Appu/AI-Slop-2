@@ -10,6 +10,7 @@ import {
   SMAAPreset,
   ToneMappingEffect,
   ToneMappingMode,
+  VignetteEffect,
 } from "postprocessing";
 import { useLayoutEffect, useMemo } from "react";
 import { useDelayRender } from "remotion";
@@ -57,6 +58,7 @@ export const Effects = ({
   shafts,
   subject = 0,
   exposure = 1,
+  vignette = 0,
 }: {
   tone?: Tone;
   ao?: number;
@@ -68,6 +70,8 @@ export const Effects = ({
   /** Distance from the camera to the characters. Beams in front of them are fainter. */
   subject?: number;
   exposure?: number;
+  /** Darker corners: 0 is off, about 0.5 is strong */
+  vignette?: number;
 }) => {
   const { delayRender, continueRender } = useDelayRender();
   const get = useThree((s) => s.get);
@@ -100,6 +104,7 @@ export const Effects = ({
     const dof = hasBlur ? makeBlur(camera) : null;
     if (dof) c.addPass(new EffectPass(camera, dof));
     const toneMapping = new ToneMappingEffect({ mode: MODES[tone] });
+    const corners = vignette > 0 ? [new VignetteEffect({ offset: 0.32, darkness: vignette })] : [];
     if (glow > 0) {
       const bloomEffect = new BloomEffect({
         mipmapBlur: true,
@@ -107,15 +112,15 @@ export const Effects = ({
         intensity: glow,
         radius: glowRadius,
       });
-      c.addPass(new EffectPass(camera, bloomEffect, toneMapping));
+      c.addPass(new EffectPass(camera, bloomEffect, toneMapping, ...corners));
     } else {
-      c.addPass(new EffectPass(camera, toneMapping));
+      c.addPass(new EffectPass(camera, toneMapping, ...corners));
     }
     // SMAA looks for visible edges, so it must run after tone mapping.
     const effect = smaa ? new SMAAEffect({ preset: SMAAPreset.HIGH }) : null;
     if (effect) c.addPass(new EffectPass(camera, effect));
     return { composer: c, smaaEffect: effect, blurEffect: dof, shaftsEffect: beams };
-  }, [gl, scene, camera, tone, ao, smaa, hasBlur, glow, threshold, glowRadius, shafts]);
+  }, [gl, scene, camera, tone, ao, smaa, hasBlur, glow, threshold, glowRadius, shafts, vignette]);
 
   // SMAA loads two lookup images. Hold the frame until they are ready, then redraw it.
   useLayoutEffect(() => {

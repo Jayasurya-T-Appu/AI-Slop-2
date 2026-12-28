@@ -1,6 +1,8 @@
+import { useMemo } from "react";
 import { random } from "remotion";
 import { Block, COLORS, type Vec3 } from "./Block";
 import { useLook } from "./looks";
+import { lock, merge, Solid } from "./solid";
 
 type Tuft = { at: Vec3; size: Vec3; tilt?: Vec3; radius?: number };
 const SIDES = [-1, 1] as const;
@@ -307,6 +309,111 @@ const Crop = ({ low = false }: { low?: boolean }) => {
   );
 };
 
+/** Neat hair of pointed locks, parted on one side and combed over. */
+const SidePart = () => {
+  const { hair, hairLight } = useLook().colors;
+  const locks = useMemo(() => {
+    const r = (k: string) => random(`part-${k}`) - 0.5;
+    const shade = (i: number) => [hair, hairLight, hair][i % 3];
+    const list = [];
+    // From the parting over the top, in two layers
+    for (const layer of [0, 1])
+      for (let i = 0; i < 9; i++) {
+        const z = -0.86 + i * 0.22;
+        list.push(
+          lock(
+            [0.34, 1.95 - layer * 0.35 + r(`l${i}${layer}`) * 0.3, 0.42],
+            shade(i + layer),
+            [0.68 - layer * 0.12, 2.16 + layer * 0.17, z],
+            [0, r(`a${i}${layer}`) * 0.2, -1.72 + layer * 0.06 + r(`b${i}${layer}`) * 0.08],
+            [0.42 + layer * 0.08, 0],
+          ),
+        );
+      }
+    // The short side of the parting
+    for (let i = 0; i < 7; i++)
+      list.push(
+        lock(
+          [0.26, 0.95 + r(`s${i}`) * 0.2, 0.42],
+          shade(i),
+          [0.72, 2.28, -0.8 + i * 0.27],
+          [0, 0, 0.75],
+          [-0.3, 0],
+        ),
+      );
+    // Fringe, swept to one side
+    for (let i = 0; i < 8; i++)
+      list.push(
+        lock(
+          [0.42, 0.72 + r(`f${i}`) * 0.24, 0.26],
+          shade(i + 1),
+          [0.72 - i * 0.2, 2.16 - (i > 5 ? 0.04 : 0), 0.93],
+          [-0.12, 0, -0.62 + r(`t${i}`) * 0.2],
+          [0.06, -0.02],
+        ),
+      );
+    // Sides and back
+    for (const s of SIDES)
+      for (let i = 0; i < 6; i++)
+        list.push(
+          lock(
+            [0.24, 1.15 - i * 0.12 + r(`d${s}${i}`) * 0.16, 0.42],
+            shade(i),
+            [s * 1.02, 2, -0.82 + i * 0.3],
+            [0.08, 0, s * 0.05],
+            [s * -0.04, 0],
+          ),
+        );
+    for (let i = 0; i < 9; i++)
+      list.push(
+        lock(
+          [0.38, 1.28 + r(`k${i}`) * 0.26, 0.28],
+          shade(i),
+          [-0.88 + i * 0.22, 2, -0.94],
+          [-0.06, 0, r(`m${i}`) * 0.2],
+          [0, 0.06],
+        ),
+      );
+    return merge(list);
+  }, [hair, hairLight]);
+  return (
+    <>
+      <Block size={[2.14, 0.5, 1.96]} color={hair} position={[0, 1.95, 0]} radius={0.2} />
+      <Solid geometry={locks} roughness={0.42} />
+    </>
+  );
+};
+
+/** Small loose tips that stick out of the curls */
+const CurlTips = () => {
+  const { hair, hairLight } = useLook().colors;
+  const tips = useMemo(
+    () =>
+      merge(
+        new Array(46).fill(0).map((_, i) => {
+          const r = (k: string) => random(`tip-${i}-${k}`);
+          const a = r("a") * Math.PI * 2;
+          const up = 0.15 + r("u") * 1.25;
+          const at: Vec3 = [
+            Math.cos(a) * Math.cos(up) * 1.12,
+            1.86 + Math.sin(up) * 0.86,
+            Math.sin(a) * Math.cos(up) * 1.02,
+          ];
+          // Points outward, with a twist
+          return lock(
+            [0.24, 0.24 + r("l") * 0.12, 0.2],
+            i % 2 ? hairLight : hair,
+            at,
+            [Math.sin(a) * -(up + 1.2), 0, Math.cos(a) * (up + 1.2)],
+            [(r("b") - 0.5) * 0.36, (r("c") - 0.5) * 0.36],
+          );
+        }),
+      ),
+    [hair, hairLight],
+  );
+  return <Solid geometry={tips} roughness={0.42} />;
+};
+
 /** Hair parted in the middle, with a bun on top. */
 const Bun = () => {
   const { hair, hairLight, scarf } = useLook().colors;
@@ -435,7 +542,7 @@ const Mustache = () => {
 
 /** Everything on top of the 2-unit-tall head. */
 export const Hair = () => {
-  const { hair, mustache } = useLook();
+  const { hair, mustache, outfit } = useLook();
   return (
     <>
       {hair === "beanie" ? (
@@ -446,9 +553,11 @@ export const Hair = () => {
       ) : null}
       {hair === "pigtails" ? <Pigtails /> : null}
       {hair === "curls" ? <Curls /> : null}
+      {hair === "curls" && outfit ? <CurlTips /> : null}
       {hair === "spikes" ? <Spikes /> : null}
       {hair === "bun" ? <Bun /> : null}
       {hair === "crop" ? <Crop /> : null}
+      {hair === "sidePart" ? <SidePart /> : null}
       {hair === "wet" ? <Wet /> : null}
       {hair === "helmet" ? <Helmet /> : null}
       {hair === "topHat" || hair === "wideHat" ? (

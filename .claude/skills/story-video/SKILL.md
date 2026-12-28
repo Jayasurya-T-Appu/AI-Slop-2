@@ -99,6 +99,7 @@ A sound from `voice-and-sound` is marked `"mixed": true` in `public/voice/made/<
 - **holding** (optional, per person): `hat` `torch` `package`, with the action `hold`
 - **face** (optional): `happy` `scared` `surprised` `sad` `angry` `sleepy` `laughing` `winking` `confused` `inLove`
 - **place** (optional): `hallway` (school, the default) · `village` (a street from a river up to an old castle) · `room` (inside the houses, with **spot** `bedroom` (default) `bed` `mayor` `kitchen`)
+- **place** `town` (the series town, Thiruvananthapuram): **spot** `station` (default) `terminal` `board`; camera `sign` with an empty cast reads the rule board, whose words are `rule` at the top of the plan; `"frozen": true` (night only) stops time: everybody turns to ice. A person with `"frozen": true` is ice too. `"people": false` empties the streets. No walking or running there. Looks `unni`, `appu`, `oldMan`; holding `watch`. `group` at the spot `board` hides the writing under the caption: use `sign`. `lookBehind` hides the face in close shots.
 - **time**: `morning` `night`, and in the village and rooms also `storm` (rain; each `thunder` sound also flashes lightning)
 - Village only: **spot** `street` (default) `door` `river` `castle` · **flood** 0 to 1, where 1 is knee-high water in the street and 3.4 is a huge wave (empty cast only) · **house** `purple` (default) `blue` `green` `pink` picks the front door in the `door` spot · **door** 0 closed to 1 open, in the `door` spot. Write `[0, 1]` to change flood or door during the shot. Walking and running work only in the street.
 - Village and rooms: **door** and **shake** (`true` makes the doors rattle)
@@ -117,7 +118,7 @@ A sound from `voice-and-sound` is marked `"mixed": true` in `public/voice/made/<
 
 ## When the story needs something new
 
-Only the school hallway, the village and its rooms exist. For another place, a prop or an animal, choose the closest honest staging and tell the user what is missing, or build it if the story depends on it. Do not show something that contradicts the words.
+Only the school hallway, the village with its rooms, and the town exist. For another place, a prop or an animal, choose the closest honest staging and tell the user what is missing, or build it if the story depends on it. Do not show something that contradicts the words.
 
 - Place: a file in `src/sets/`, then `place` in `src/story/plan.ts` and `Story.tsx`. `src/sets/Village.tsx` is the pattern to follow.
 - Action: `src/story/acting.ts` · camera: `src/story/cameras.ts` · person: `src/components/looks.ts` · prop: `src/story/props.tsx` · sound: `src/components/sounds.ts` (and its license in `public/sfx/CREDITS.md`)

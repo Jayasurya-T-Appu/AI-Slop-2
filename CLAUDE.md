@@ -38,7 +38,7 @@ Remotion renders React to video; Three.js (via `@remotion/three` and React Three
 
 ## Characters
 
-- `<BlockCharacter look="hero" expression="happy" {...MOVES.walk(t)} />`. Looks: `hero`, `girl`, `curlyBoy`, `spikyBoy`, `grandma`, `bram`, `mayor`, `guard`, `tallMan`, `tallManNoHat` (`looks.ts`). `holding="hat" | "torch" | "package"` puts something in the hand.
+- `<BlockCharacter look="hero" expression="happy" {...MOVES.walk(t)} />`. Looks: `hero`, `girl`, `curlyBoy`, `spikyBoy`, `grandma`, `bram`, `mayor`, `guard`, `tallMan`, `tallManNoHat`, `unni`, `appu`, `oldMan` (`looks.ts`). `unni` and `appu` are the main friends of the town series and wear everyday clothes (`outfit`, `chappal`, `watch`). `holding="hat" | "torch" | "package"` puts something in the hand.
 - They share one body, so all moves (`moves.ts`) and faces (`Faces.tsx`) work for everyone. Add a person by adding a look, plus a hair style in `Hair.tsx`.
 - Style: rounded boxes, layered clothes as separate pieces, hair made of many tufts, flat shoes with soles.
 
@@ -47,6 +47,8 @@ Remotion renders React to video; Three.js (via `@remotion/three` and React Three
 - `<Hallway />` (`src/sets/Hallway.tsx`): school hallway along z, floor at y = 0, lockers on the left, windows on the right. Walkable area is about x -5 to 5, z -22 to 10. Use it with `<Stage {...HALLWAY_STAGE}>`, which aims the sun through the windows.
 
 - `<Village time="morning" | "night" | "storm" spot="street" | "door" | "river" | "castle" flood door />` (`src/sets/Village.tsx`), with `<Stage {...VILLAGE_STAGES[time]}>` and `<CameraRig far={420}>`. The set moves so that characters always stand at the origin; `villageGround(spot, z)` gives the height of the street. Preview it with the `Village` composition.
+
+- `<Town time="morning" | "night" | "storm" spot="station" | "terminal" | "board" rule="..." />` (`src/sets/Town.tsx`), with `<Stage {...TOWN_STAGES[time]}>` and `<CameraRig far={420}>`: the town of the "one rule in this town" series. Railway station and bus stand of Thiruvananthapuram that face each other over a roundabout. Signs are English, the rule on the board is Malayalam. Buildings are lists of pieces joined with `merge` from `src/components/solid.tsx`. `people` (default on) adds the crowd of `src/sets/Townsfolk.tsx` and moving traffic, `frozen` stops them in mid-step, turns them to ice and dims the lamps (use it with time="night" and `TOWN_STAGES.frozen`). Preview it with the `Town` composition. In `shots.json` it is the place `town`; `stories/02-samayam-chodikkaruth/` is the example.
 
 - `<Room spot="bedroom" | "bed" | "mayor" | "kitchen" time door shake />` (`src/sets/Room.tsx`), with `<Stage {...roomStage(time)}>`: rooms inside the village houses. `Village` also takes `house` (which front door) and `shake`.
 
@@ -63,6 +65,11 @@ Remotion renders React to video; Three.js (via `@remotion/three` and React Three
 - `blur={{ from, to, strength }}`: blurs only what is further than `from` units from the camera. Work it out from the characters' positions so faces stay sharp.
 - `bloom`, `haze`, `exposure`, `tone`: see `HALLWAY_STAGE` for approved values. ACES was compared again in the hallway and still washes out the colors.
 - `lighting.sunSize`: above 0, shadows soften with distance. It uses 8 shadow lights, so it renders slower.
+
+- `vignette`: darker corners, about 0.35 by day and 0.5 at night.
+- `<HeroLight>` and `<Beam>` (`src/components/Atmosphere.tsx`): bright edge light plus warm front light for people at the origin, and a visible light beam. See `TownView.tsx` for approved values.
+- `wear` on `<Solid>` (`src/components/wear.ts`): stains, grain and cracks without pictures. Pass a constant object.
+- `<FrostContext.Provider value>` (`Block.tsx`) turns everything inside to ice.
 
 ## Sounds
 

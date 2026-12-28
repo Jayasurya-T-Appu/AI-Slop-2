@@ -1,0 +1,43 @@
+{
+ "title": "സമയം ചോദിക്കരുത്!",
+ "language": "ml",
+ "tune": "ukulele",
+ "look": "studio",
+ "sets": true,
+ "sound": "wide",
+ "captions": "word",
+ "captionY": 0.73,
+ "music": { "volume": 0 },
+ "voice": { "style": "talk", "seed": 7, "tempo": 1.0, "flow": "natural", "narrator": "blox-machan" },
+ "characters": {
+  "unni": { "pos": [-2, 5] },
+  "appu": { "pos": [2, 5], "voice": -2.5 },
+  "oldman": { "pos": [0, 3], "voice": -4 }
+ },
+ "lines": [
+  { "by": "appu", "text": "[scared] ഉണ്ണീ... എല്ലാവരും എന്താ അനങ്ങാത്തത്?", "en": "Unni... why is nobody moving?", "bgm": 0, "pause": 0.7,
+    "do": [{ "at": 0, "sfx": "stillair", "vol": 0.45, "len": 9 }, { "at": "end", "sfx": "heart", "vol": 0.6, "len": 1.2 }] },
+  { "text": "[serious] ഈ നഗരത്തിൽ ഒരു നിയമമുണ്ട്. ഇവിടെ സമയം ചോദിക്കരുത്.", "en": "This town has one rule. Don't ask the time here.", "bgm": 0,
+    "do": [{ "at": "end", "sfx": "boom", "vol": 0.7 }], "pause": 0.8 },
+  { "text": "[calm] അഞ്ച് മിനിറ്റ് മുമ്പ്...", "en": "Five minutes earlier...", "bgm": 0,
+    "do": [{ "at": 0, "sfx": "rewind", "vol": 0.35 }, { "at": 0, "sfx": "town", "vol": 0.4, "len": 10.5 }] },
+  { "by": "unni", "text": "[serious] അപ്പൂ, ബോർഡ് കണ്ടോ? സമയം ചോദിക്കരുതെന്ന്!", "en": "Appu, did you see the board? It says don't ask the time!" },
+  { "by": "appu", "text": "[funny] ചോദിച്ചാൽ എന്താ, വാച്ച് കരയുമോ?", "en": "What if I ask, will the watch cry?",
+    "do": [{ "at": "end", "sfx": "ding", "vol": 0.5 }], "pause": 0.7 },
+  { "by": "appu", "text": "[happy] ചേട്ടാ... സമയം എത്രയായി?", "en": "Chetta... what time is it?", "pause": 3.2, "hush": ["end", 1],
+    "do": [{ "at": "end", "sfx": "tickstop", "vol": 0.95 }] },
+  { "text": "[serious] [slow] ബസ് നിന്നു. ആളുകൾ നിന്നു. ഉണ്ണിയും... നിന്നു.", "en": "The bus stopped. The people stopped. Even Unni... stopped.", "bgm": 0, "pause": 0.8,
+    "do": [{ "at": 0, "sfx": "ice", "vol": 0.5 }, { "at": 0, "sfx": "stillair", "vol": 0.5, "len": 17 }] },
+  { "by": "appu", "text": "[scared] ഉണ്ണീ! കളിക്കല്ലേടാ!", "en": "Unni! Stop joking!", "bgm": 0, "pause": 2.4,
+    "do": [{ "at": "end", "sfx": "slippers", "vol": 0.8 }] },
+  { "by": "oldman", "text": "[calm] [deep] [slow] അമ്പത് വർഷം... ഒരാൾ ചോദിക്കാൻ ഞാൻ കാത്തിരുന്നു.", "en": "Fifty years... I waited for someone to ask.", "bgm": 0 },
+  { "by": "appu", "text": "[scared] [whispers] അപ്പോൾ... ഞാനോ?", "en": "Then... what about me?", "bgm": 0, "pause": 1.0,
+    "do": [{ "at": "end", "sfx": "heart", "vol": 0.8, "len": 1.2 }] },
+  { "by": "oldman", "text": "[serious] [deep] ഇനി നിന്റെ ഊഴം.", "en": "Now it's your turn.", "bgm": 0, "pause": 1.7,
+    "do": [{ "at": "end", "sfx": "timeback", "vol": 0.8 }] },
+  { "by": "unni", "text": "[confused] അപ്പൂ? അപ്പൂ... നീ എവിടെയാ?", "en": "Appu? Appu... where are you?", "bgm": 0, "pause": 0.9,
+    "do": [{ "at": 0, "sfx": "town", "vol": 0.35, "len": 3.6 }] },
+  { "by": "appu", "text": "[sad] [whispers] എന്നോട് ഒന്ന് ചോദിക്കാമോ... സമയം എത്രയായെന്ന്?", "en": "Will you ask me... what time it is?", "bgm": 0, "pause": 1.6,
+    "do": [{ "at": 0, "sfx": "stillair", "vol": 0.45, "len": 8 }, { "at": "end", "sfx": "watch", "vol": 0.7, "len": 1.5 }] }
+ ]
+}

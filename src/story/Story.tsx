@@ -2,6 +2,8 @@ import { Fragment } from "react";
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { BlockCharacter } from "../components/BlockCharacter";
 import { CameraRig } from "../components/CameraRig";
+import { HeroLight } from "../components/Atmosphere";
+import { FrostContext } from "../components/Block";
 import { Dust } from "../components/Dust";
 import type { Expression } from "../components/Faces";
 import { type Look, LOOKS } from "../components/looks";
@@ -10,6 +12,7 @@ import { Stage } from "../components/Stage";
 import { Sfx, WithVoice } from "../components/Voice";
 import { Hallway, HALLWAY_NIGHT_STAGE, HALLWAY_STAGE } from "../sets/Hallway";
 import { Village, VILLAGE_STAGES, villageGround, type VillageSpot } from "../sets/Village";
+import { Town, TOWN_STAGES, type TownSpot } from "../sets/Town";
 import { Room, type RoomSpot, roomStage } from "../sets/Room";
 import { ACTIONS, FACE_FROM_ACTION, SPEED } from "./acting";
 import { CAMERAS, frameShot } from "./cameras";
@@ -67,7 +70,7 @@ export const Story = ({ plan, voice }: StoryProps) => {
   }));
   return (
     <AbsoluteFill style={{ backgroundColor: "#0c1c52" }}>
-      <Picture shots={shots} voice={voice} />
+      <Picture shots={shots} voice={voice} rule={plan.rule} />
       <WithVoice voice={voice}>{voice.mixed ? null : <StorySounds shots={shots} />}</WithVoice>
     </AbsoluteFill>
   );
@@ -75,7 +78,15 @@ export const Story = ({ plan, voice }: StoryProps) => {
 
 type TimedShot = Shot & { index: number; length: number };
 
-export const Picture = ({ shots, voice }: { shots: TimedShot[]; voice: StoryVoice }) => {
+export const Picture = ({
+  shots,
+  voice,
+  rule,
+}: {
+  shots: TimedShot[];
+  voice: StoryVoice;
+  rule?: string;
+}) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const now = frame / fps;
@@ -87,6 +98,7 @@ export const Picture = ({ shots, voice }: { shots: TimedShot[]; voice: StoryVoic
 
   const village = shot.place === "village";
   const room = shot.place === "room";
+  const town = shot.place === "town";
   const spot = (shot.spot ?? "street") as VillageSpot;
   const roomSpot = (shot.spot ?? "bedroom") as RoomSpot;
   const behind = "behind" in CAMERAS[shot.camera];
@@ -140,13 +152,15 @@ export const Picture = ({ shots, voice }: { shots: TimedShot[]; voice: StoryVoic
   });
 
   const night = shot.time !== "morning";
-  const stage = village
-    ? VILLAGE_STAGES[shot.time]
-    : room
-      ? roomStage(shot.time)
-      : night
-        ? HALLWAY_NIGHT_STAGE
-        : HALLWAY_STAGE;
+  const stage = town
+    ? TOWN_STAGES[shot.frozen ? "frozen" : shot.time]
+    : village
+      ? VILLAGE_STAGES[shot.time]
+      : room
+        ? roomStage(shot.time)
+        : night
+          ? HALLWAY_NIGHT_STAGE
+          : HALLWAY_STAGE;
   // Lightning: the picture lights up twice, quickly, at each thunder
   const thunders = [
     ...shots.flatMap((s) => (s.sounds ?? []).filter((x) => x.sound === "thunder").map((x) => x.at)),
@@ -165,11 +179,11 @@ export const Picture = ({ shots, voice }: { shots: TimedShot[]; voice: StoryVoic
   const depth = Math.min(8, Math.max(0, ...people.map((p) => camera.lookAt[2] - p.z)));
   return (
     <Stage
-      key={`${shot.place}-${shot.time}`}
+      key={`${shot.place}-${shot.time}-${shot.frozen ?? false}`}
       {...stage}
       exposure={stage.exposure * (1 + flash * (room ? 0.35 : 1.1))}
       blur={
-        village
+        village || town
           ? // The village is much deeper than the hallway, and should stay readable
             { from: distance + depth + 4, to: distance + depth + 60, strength: 3 }
           : room
@@ -182,8 +196,16 @@ export const Picture = ({ shots, voice }: { shots: TimedShot[]; voice: StoryVoic
       }
       subject={distance}
     >
-      <CameraRig {...camera} far={village ? 420 : 100} />
-      {village ? (
+      <CameraRig {...camera} far={village || town ? 420 : 100} />
+      {town ? (
+        <Town
+          time={shot.time}
+          spot={(shot.spot ?? "station") as TownSpot}
+          rule={rule}
+          people={shot.people}
+          frozen={shot.frozen}
+        />
+      ) : village ? (
         <Village
           time={shot.time}
           spot={spot}
@@ -197,7 +219,18 @@ export const Picture = ({ shots, voice }: { shots: TimedShot[]; voice: StoryVoic
       ) : (
         <Hallway time={night ? "night" : "morning"} />
       )}
-      {night ? (
+      {town ? (
+        // The same light as in TownView.tsx
+        night ? (
+          <HeroLight
+            edge={shot.frozen ? "#a9dcff" : "#a9c8ff"}
+            edgePower={shot.frozen ? 2300 : 1500}
+            warmPower={shot.frozen ? 950 : 620}
+          />
+        ) : (
+          <HeroLight edge="#fff0d0" edgePower={900} warmPower={0} />
+        )
+      ) : night ? (
         <spotLight
           position={[-6, 9, 13]}
           color="#ffc58a"
@@ -218,10 +251,11 @@ export const Picture = ({ shots, voice }: { shots: TimedShot[]; voice: StoryVoic
           </group>
         );
       })}
-      {people.map(({ look, action, face, holding, x, y, z, turn, offset }) => {
-        const pose = ACTIONS[action]({ t, offset, beat });
+      {people.map(({ look, action, face, holding, frozen, x, y, z, turn, offset }) => {
+        const pose = ACTIONS[action](frozen ? { t: 0.7, offset, beat: 0 } : { t, offset, beat });
         // Bystanders glance at whoever the shot is about.
         const glance =
+          frozen ||
           look === focus.look ||
           pose.headTurn === undefined ||
           SPEED[action] ||
@@ -234,15 +268,17 @@ export const Picture = ({ shots, voice }: { shots: TimedShot[]; voice: StoryVoic
             position={action === "hide" ? [x, 0.85, z - 1.7] : [x, y, z]}
             rotation={action === "hide" ? [Math.PI / 2, 0, 0] : [0, behind ? Math.PI : turn, 0]}
           >
-            <BlockCharacter
-              look={look}
-              {...pose}
-              headTurn={(pose.headTurn ?? 0) + (behind ? -glance : glance)}
-              expression={
-                face ?? (FACE_FROM_ACTION[action] as Expression) ?? pose.expression ?? "happy"
-              }
-              holding={holding}
-            />
+            <FrostContext.Provider value={frozen ?? false}>
+              <BlockCharacter
+                look={look}
+                {...pose}
+                headTurn={(pose.headTurn ?? 0) + (behind ? -glance : glance)}
+                expression={
+                  face ?? (FACE_FROM_ACTION[action] as Expression) ?? pose.expression ?? "happy"
+                }
+                holding={holding}
+              />
+            </FrostContext.Provider>
             {LOOKS[look].dripping ? (
               <group scale={LOOKS[look].size}>
                 <Drips t={now} puddle={!flood && !SPEED[action]} />
@@ -251,11 +287,14 @@ export const Picture = ({ shots, voice }: { shots: TimedShot[]; voice: StoryVoic
           </group>
         );
       })}
-      <Dust
-        center={[camera.lookAt[0], 3.2, camera.lookAt[2] + 1]}
-        size={[11, 6, 5]}
-        color={night ? "#bcd0ff" : "#fff3d8"}
-      />
+      {/* The town has its own dust */}
+      {town ? null : (
+        <Dust
+          center={[camera.lookAt[0], 3.2, camera.lookAt[2] + 1]}
+          size={[11, 6, 5]}
+          color={night ? "#bcd0ff" : "#fff3d8"}
+        />
+      )}
     </Stage>
   );
 };

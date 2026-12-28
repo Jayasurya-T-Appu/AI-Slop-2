@@ -19,6 +19,7 @@ export const Stage = ({
   haze,
   tone,
   exposure,
+  vignette,
   children,
 }: {
   background: string;
@@ -36,6 +37,8 @@ export const Stage = ({
   haze?: { color: string; density: number };
   tone?: Tone;
   exposure?: number;
+  /** Darker corners: 0 is off, about 0.5 is strong */
+  vignette?: number;
   children: ReactNode;
 }) => {
   const { width, height } = useVideoConfig();
@@ -61,6 +64,7 @@ export const Stage = ({
         subject={subject}
         tone={tone}
         exposure={exposure}
+        vignette={vignette}
       />
     </ThreeCanvas>
   );

@@ -1,5 +1,7 @@
 import { RoundedBox } from "@react-three/drei";
-import { FELT } from "./fabric";
+import { createContext, useContext, useMemo } from "react";
+import { Color, type Texture } from "three";
+import { FELT, FOLDS } from "./fabric";
 
 export type Vec3 = [number, number, number];
 
@@ -24,6 +26,11 @@ export const COLORS = {
   shirt: "#f4efe6",
 };
 
+/** Everything inside turns to ice. Used when time stops. */
+export const FrostContext = createContext(false);
+/** Clothes inside get soft folds */
+export const FoldsContext = createContext(false);
+
 export const Block = ({
   size,
   color,
@@ -33,6 +40,7 @@ export const Block = ({
   roughness = 0.7,
   metalness = 0,
   fabric = false,
+  pattern,
 }: {
   size: Vec3;
   color: string;
@@ -43,22 +51,35 @@ export const Block = ({
   metalness?: number;
   /** Adds a soft felt grain and a matte finish */
   fabric?: boolean;
-}) => (
-  <RoundedBox
-    args={size}
-    radius={Math.min(radius, Math.min(...size) * 0.45)}
-    smoothness={6}
-    position={position}
-    rotation={rotation}
-    castShadow
-    receiveShadow
-  >
-    <meshStandardMaterial
-      color={color}
-      roughness={fabric ? 0.85 : roughness}
-      metalness={metalness}
-      bumpMap={fabric ? FELT : null}
-      bumpScale={fabric ? 0.35 : 0}
-    />
-  </RoundedBox>
-);
+  /** Printed or woven picture, used instead of the color */
+  pattern?: Texture;
+}) => {
+  const frost = useContext(FrostContext);
+  const folds = useContext(FoldsContext) && fabric;
+  const shown = useMemo(() => {
+    if (!frost) return pattern ? "#ffffff" : color;
+    return new Color(pattern ? "#ffffff" : color).lerp(new Color("#8fc4ff"), 0.62);
+  }, [frost, pattern, color]);
+  return (
+    <RoundedBox
+      args={size}
+      radius={Math.min(radius, Math.min(...size) * 0.45)}
+      smoothness={6}
+      position={position}
+      rotation={rotation}
+      castShadow
+      receiveShadow
+    >
+      <meshStandardMaterial
+        color={shown}
+        emissive={frost ? "#2f78d8" : "#000000"}
+        emissiveIntensity={frost ? 0.28 : 0}
+        map={pattern ?? null}
+        roughness={frost ? 0.3 : fabric ? 0.85 : roughness}
+        metalness={metalness}
+        bumpMap={folds ? FOLDS : fabric ? FELT : null}
+        bumpScale={folds ? 1.6 : fabric ? 0.35 : 0}
+      />
+    </RoundedBox>
+  );
+};

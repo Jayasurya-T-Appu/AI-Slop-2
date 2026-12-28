@@ -54,10 +54,10 @@ const SPOTS: Record<VillageSpot, { x: number; z: number; turn: number }> = {
   castle: { x: 0, z: -66, turn: 0 },
 };
 
-type Item = { position: Vec3; rotation?: Vec3; scale?: Vec3; color?: string };
+export type Item = { position: Vec3; rotation?: Vec3; scale?: Vec3; color?: string };
 
 /** Many copies of one shape, drawn together so that they stay fast. */
-const Many = ({
+export const Many = ({
   geometry,
   items,
   roughness = 0.8,
@@ -104,7 +104,7 @@ const Many = ({
   );
 };
 
-const NIGHT_LIGHTING = {
+export const NIGHT_LIGHTING = {
   keyPosition: [-16, 26, 14] as Vec3,
   keyColor: "#86a6ff",
   keyLight: 1.7,
@@ -830,7 +830,7 @@ const Water = ({ time, flood }: { time: VillageTime; flood: number }) => {
 };
 
 const DROP = new RoundedBoxGeometry(0.022, 1.1, 0.022, 1, 0.008);
-const Rain = () => {
+export const Rain = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -856,7 +856,7 @@ const SKY: Record<VillageTime, [top: string, low: string]> = {
   morning: ["#6fb7ea", "#ffe3bd"],
 };
 
-const Sky = ({ time }: { time: VillageTime }) => {
+export const Sky = ({ time }: { time: VillageTime }) => {
   const geometry = useMemo(() => {
     const g = new SphereGeometry(230, 32, 24);
     const p = g.getAttribute("position");

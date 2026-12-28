@@ -1,3 +1,5 @@
+import { TownView } from "./videos/TownView";
+import type { TownSpot, TownTime } from "./sets/Town";
 import { VillageView } from "./videos/VillageView";
 import type { VillageSpot, VillageTime } from "./sets/Village";
 import { Cover, type CoverProps } from "./story/Cover";
@@ -190,6 +192,20 @@ export const Root = () => (
         spot: "street" as VillageSpot,
         flood: 0,
         door: 0,
+        high: false,
+      }}
+    />
+    <Composition
+      id="Town"
+      component={TownView}
+      width={1080}
+      height={1920}
+      fps={FPS}
+      durationInFrames={5 * FPS}
+      defaultProps={{
+        time: "morning" as TownTime,
+        spot: "station" as TownSpot,
+        rule: "ഇവിടെ ഒരു നിയമമുണ്ട്",
         high: false,
       }}
     />

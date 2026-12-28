@@ -30,8 +30,14 @@ export type Look = {
     | "topHat"
     | "helmet"
     | "wideHat"
-    | "wet";
+    | "wet"
+    | "sidePart";
   neck: "scarf" | "hood";
+  /** Everyday clothes with half sleeves instead of the winter coat. `scarfDark` is the line of the checks, `scarf` the stripe of the T-shirt. */
+  outfit?: "shirt" | "tshirt";
+  /** Slippers instead of shoes: `boots` is the strap */
+  chappal?: boolean;
+  watch?: boolean;
   glasses?: boolean;
   lashes?: boolean;
   mustache?: boolean;
@@ -247,6 +253,74 @@ export const LOOKS = makeLooks({
     hat: "#1f3b47",
     hatBand: "#4c8794",
     size: 1.42,
+  },
+  unni: {
+    colors: {
+      skin: "#bd8052",
+      cheek: "#c9644c",
+      hair: "#1d1718",
+      hairLight: "#2c2325",
+      coat: "#8fc4ee",
+      coatDark: "#5f9fd6",
+      scarf: "#8fc4ee",
+      scarfDark: "#2f62a8",
+      shirt: "#f7fbff",
+      trousers: "#33405c",
+      trouserCuff: "#28334b",
+      boots: "#f2f2ee",
+      sole: "#d8483c",
+    },
+    hair: "sidePart",
+    neck: "hood",
+    outfit: "shirt",
+    watch: true,
+    size: 1,
+  },
+  /** Thin, old and very tall, in the shirt of another time. He waited fifty years. */
+  oldMan: {
+    colors: {
+      skin: "#b98a68",
+      cheek: "#b3705a",
+      hair: "#e4e6ea",
+      hairLight: "#f7f8fa",
+      coat: "#efe6d2",
+      coatDark: "#cdbf9f",
+      scarf: "#efe6d2",
+      scarfDark: "#c9b88f",
+      shirt: "#fffaf0",
+      trousers: "#5a4636",
+      trouserCuff: "#46362a",
+      boots: "#4a2f20",
+      sole: "#2e211a",
+    },
+    hair: "sidePart",
+    neck: "hood",
+    outfit: "shirt",
+    mustache: true,
+    chappal: true,
+    size: 1.26,
+  },
+  appu: {
+    colors: {
+      skin: "#a4683f",
+      cheek: "#b9543f",
+      hair: "#191415",
+      hairLight: "#2a2122",
+      coat: "#ffc21f",
+      coatDark: "#e29a08",
+      scarf: "#e2492f",
+      scarfDark: "#b53220",
+      shirt: "#fff6e2",
+      trousers: "#4f7fb8",
+      trouserCuff: "#7fa6d2",
+      boots: "#2f7fd6",
+      sole: "#f4f4f0",
+    },
+    hair: "curls",
+    neck: "hood",
+    outfit: "tshirt",
+    chappal: true,
+    size: 0.93,
   },
 });
 export type LookName = keyof typeof LOOKS;

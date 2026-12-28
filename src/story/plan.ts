@@ -5,6 +5,7 @@ import { SOUNDS } from "../components/sounds";
 import type { Voice } from "../components/Voice";
 import { type HeldName, HELD } from "../components/BlockCharacter";
 import type { RoomSpot } from "../sets/Room";
+import type { TownSpot } from "../sets/Town";
 import type { VillageHouse, VillageSpot, VillageTime } from "../sets/Village";
 import { type ActionName, ACTIONS, SPEED } from "./acting";
 import { type CameraName, CAMERAS } from "./cameras";
@@ -18,6 +19,8 @@ export type Actor = {
   turn?: number;
   /** Something in the right hand */
   holding?: HeldName;
+  /** Turned to ice, in the middle of the action */
+  frozen?: boolean;
 };
 export type Shot = {
   /** Seconds from the start of the voice. The shot lasts until the next one starts. */
@@ -30,9 +33,13 @@ export type Shot = {
   /** Films from the other side */
   flip?: boolean;
   /** Where it happens. "hallway" when left out. */
-  place?: "hallway" | "village" | "room";
-  /** Which part of the village ("street" when left out) or which room ("bedroom" when left out) */
-  spot?: VillageSpot | RoomSpot;
+  place?: "hallway" | "village" | "room" | "town";
+  /** Which part of the village ("street" when left out), room ("bedroom") or town ("station") */
+  spot?: VillageSpot | RoomSpot | TownSpot;
+  /** Town at night: time has stopped. People and traffic are ice, the lamps are dim. */
+  frozen?: boolean;
+  /** Town: without people and traffic when false */
+  people?: boolean;
   /** Which door the village spot "door" shows, by its color. "purple" when left out. */
   house?: VillageHouse;
   /** Somebody pounds on the doors: they rattle */
@@ -60,6 +67,8 @@ export type Plan = {
   /** Already posted: "Enter" in MAKE VIDEO leaves it out */
   finished?: boolean;
   voice: string;
+  /** What the rule board in the town says, in one or two lines */
+  rule?: string;
   format: "tall" | "wide";
   shots: Shot[];
 };
@@ -148,7 +157,7 @@ const findProblems = ({ format, shots }: Plan, { seconds, mixed, sentences = [] 
     const before = shots[i - 1];
     known(where, "camera", shot.camera, CAMERAS);
     const place = shot.place ?? "hallway";
-    known(where, "place", place, { hallway: 1, village: 1, room: 1 });
+    known(where, "place", place, { hallway: 1, village: 1, room: 1, town: 1 });
     known(where, "time", shot.time, {
       morning: 1,
       night: 1,
@@ -157,15 +166,19 @@ const findProblems = ({ format, shots }: Plan, { seconds, mixed, sentences = [] 
     const spots =
       place === "room"
         ? { bedroom: 1, bed: 1, mayor: 1, kitchen: 1 }
-        : { street: 1, door: 1, river: 1, castle: 1 };
+        : place === "town"
+          ? { station: 1, terminal: 1, board: 1 }
+          : { street: 1, door: 1, river: 1, castle: 1 };
+    if (shot.frozen && (place !== "town" || shot.time !== "night"))
+      problems.push(`${where}: "frozen" works only in the town at night`);
     if (shot.spot) known(where, "spot", shot.spot, spots);
     if (shot.house) known(where, "house", shot.house, { purple: 1, blue: 1, green: 1, pink: 1 });
     for (const { prop } of shot.props ?? []) known(where, "prop", prop, PROPS);
     const room =
       place === "hallway" || (place === "village" && (shot.spot ?? "street") === "street");
-    const empty = !shot.cast.length && shot.camera === "wide";
+    const empty = !shot.cast.length && ["wide", "sign"].includes(shot.camera);
     if ((!shot.cast.length && !empty) || shot.cast.length > 4)
-      problems.push(`${where}: needs 1 to 4 people. Only a wide shot may be empty.`);
+      problems.push(`${where}: needs 1 to 4 people. Only a wide or sign shot may be empty.`);
     if (new Set(shot.cast.map((a) => a.look)).size < shot.cast.length)
       problems.push(`${where}: the same person is in the cast twice`);
     if (!empty && !shot.cast.some((a) => a.look === shot.focus))

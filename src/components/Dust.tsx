@@ -7,13 +7,19 @@ export const Dust = ({
   size,
   count = 70,
   color = "#fff3d8",
+  still = false,
+  scale = 1,
 }: {
   center: Vec3;
   size: Vec3;
   count?: number;
   color?: string;
+  /** Hangs in the air without moving */
+  still?: boolean;
+  scale?: number;
 }) => {
-  const t = useCurrentFrame() / useVideoConfig().fps;
+  const now = useCurrentFrame() / useVideoConfig().fps;
+  const t = still ? 0 : now;
   return (
     <>
       {new Array(count).fill(0).map((_, i) => {
@@ -28,7 +34,7 @@ export const Dust = ({
               center[1] + (r("y") - 0.5) * size[1] + drift("y"),
               center[2] + (r("z") - 0.5) * size[2] + drift("z"),
             ]}
-            scale={0.01 + r("size") * 0.016}
+            scale={(0.01 + r("size") * 0.016) * scale}
           >
             <sphereGeometry args={[1, 8, 8]} />
             <meshBasicMaterial color={color} transparent opacity={0.3 + r("o") * 0.5} />

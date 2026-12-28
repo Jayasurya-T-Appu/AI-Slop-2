@@ -27,6 +27,8 @@ export const CAMERAS = {
   high: { box: { y: 2.7, h: 5.4, w: 3.4 }, side: 0.25, up: 0.45, fov: 40 },
   /** The whole hallway: a new place, or feeling small */
   wide: { box: { y: 3.9, h: 9, w: 8 }, fov: 46 },
+  /** The rule board of the town, for the spot "board" */
+  sign: { box: { y: 8.7, h: 6.4, w: 8 }, fov: 40 },
   /** From behind the characters, toward the doors */
   back: { box: { y: 2.7, h: 6 }, side: 0.12, up: 0.08, fov: 48, behind: true },
 } satisfies Record<string, Framing>;

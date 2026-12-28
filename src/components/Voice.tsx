@@ -159,7 +159,11 @@ const Captions = ({ words }: { words: Word[] }) => {
   if (t > Math.min(line[line.length - 1].end + 0.5, nextStart)) return null;
 
   // A long word gets smaller letters, with room for the outline and the pop (1.12), so it is never cut off
-  const size = Math.min(width * 0.12, height * 0.115, (width * 0.94) / (1.12 * (widestWord(line) + 0.16)));
+  const size = Math.min(
+    width * 0.12,
+    height * 0.115,
+    (width * 0.94) / (1.12 * (widestWord(line) + 0.16)),
+  );
   const appear = interpolate(t - line[0].start, [0, 0.1], [0.85, 1], { extrapolateRight: "clamp" });
   return (
     <div
