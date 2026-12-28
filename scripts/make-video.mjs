@@ -1,10 +1,13 @@
-// Makes the finished videos: voices and sound first, then the pictures. Started by "2 - MAKE VIDEO.bat", so it speaks plain English to whoever clicked it.
-//   node scripts/make-video.mjs            asks which video
+// Makes the finished videos: voices and sound, then the cover, then the pictures. Started by "MAKE VIDEO.bat" in a story, so it speaks plain English to whoever clicked it.
+//   node scripts/make-video.mjs            asks which story
 //   node scripts/make-video.mjs <name>     makes this one
-//   node scripts/make-video.mjs --new      makes every video that is new or changed
+//   node scripts/make-video.mjs --new      makes every story that is new or changed
+//   node scripts/make-video.mjs <name> --cover [--seed 8] [--keep]    only the cover, for the writer
+// Everything it makes goes into the folder of the story: <name>.mp4 and cover.jpg, and its notes into sound/.
 import { spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
+  copyFileSync,
   existsSync,
   mkdirSync,
   readdirSync,
@@ -17,10 +20,12 @@ import {
 import { join } from "node:path";
 import { createInterface } from "node:readline/promises";
 import { fileURLToPath } from "node:url";
+import { syncStories } from "./sync-stories.mjs";
 
 process.chdir(fileURLToPath(new URL("..", import.meta.url)));
 const REMOTION = "node_modules/@remotion/cli/remotion-cli.js";
-const DONE = "videos/.done.json";
+/** The Python that setup makes ignores settings from outside. This makes every Python behave like that one. */
+const STRICT = ["-I", "-u", "-X", "utf8"];
 const stop = (text) => {
   console.log(`\n${text}`);
   process.exit(1);
@@ -28,52 +33,50 @@ const stop = (text) => {
 const json = (path) => JSON.parse(readFileSync(path, "utf8"));
 
 if (!existsSync(REMOTION)) stop('Double-click "1 - SETUP (once)" first.');
-mkdirSync("videos", { recursive: true });
-const done = existsSync(DONE) ? json(DONE) : {};
+syncStories();
 
-const stories = readdirSync("public/stories")
-  .filter((file) => file.endsWith(".json"))
-  .map((file) => {
-    const name = file.slice(0, -5);
-    const plan = json(`public/stories/${file}`);
-    const changed = statSync(`public/stories/${file}`).mtimeMs;
-    // "made/..." means that this PC makes the voices from sound/stories. Otherwise the recording is already here.
-    const source = plan.voice.startsWith("made/") ? `sound/stories/${name}` : null;
+const markOf = (paths) => {
+  const hash = createHash("sha256");
+  for (const path of paths) hash.update(readFileSync(path));
+  return hash.digest("hex");
+};
+
+const stories = readdirSync("stories")
+  .filter((name) => existsSync(`stories/${name}/shots.json`))
+  .map((name) => {
+    const folder = `stories/${name}`;
+    const plan = json(`${folder}/shots.json`);
+    const changed = statSync(`${folder}/shots.json`).mtimeMs;
+    // "made/..." means that this PC makes the voices from story.json. Otherwise the recording is already here.
+    const source = plan.voice.startsWith("made/") ? folder : null;
     const info = `public/voice/${plan.voice}.json`;
-    const parts = [`public/stories/${file}`];
+    const parts = [`${folder}/shots.json`];
     if (source) {
-      parts.push(`${source}/story.json`);
-      for (const folder of ["sounds", "voice"])
-        if (existsSync(`${source}/${folder}`))
+      parts.push(`${folder}/story.json`);
+      for (const inside of ["sounds", "voice"])
+        if (existsSync(`${folder}/${inside}`))
           parts.push(
-            ...readdirSync(`${source}/${folder}`)
+            ...readdirSync(`${folder}/${inside}`)
               .sort()
-              .map((f) => `${source}/${folder}/${f}`),
+              .map((f) => `${folder}/${inside}/${f}`),
           );
     } else parts.push(info, ...(existsSync(info) ? [`public/voice/${json(info).file}`] : []));
+    const cover = existsSync(`${folder}/cover.json`) ? `${folder}/cover.json` : null;
+    const finished = plan.finished === true;
     const missing = parts.find((path) => !existsSync(path));
-    if (missing) return { name, missing, changed, finished: plan.finished === true };
-    const hash = createHash("sha256");
-    for (const path of parts) hash.update(readFileSync(path));
-    const mark = hash.digest("hex");
-    const video = `videos/${name}.mp4`;
-    return {
-      name,
-      source,
-      info,
-      mark,
-      video,
-      changed,
-      finished: plan.finished === true,
-      ready: existsSync(video) && done[name] === mark,
-    };
+    if (missing) return { name, missing, changed, finished };
+    const mark = markOf([...parts, ...(cover ? [cover] : [])]);
+    const video = `${folder}/${name}.mp4`;
+    const done = `${folder}/sound/done.txt`;
+    const ready = existsSync(video) && existsSync(done) && readFileSync(done, "utf8") === mark;
+    return { name, folder, source, info, cover, mark, done, video, changed, finished, ready };
   })
   .sort((a, b) => (b.changed ?? 0) - (a.changed ?? 0) || a.name.localeCompare(b.name));
 if (!stories.length)
   stop('There is no story yet. In GitHub Desktop press "Fetch origin", then "Pull".');
 
 const choose = async () => {
-  console.log("Which video?\n");
+  console.log("Which story?\n");
   stories.forEach(({ name, missing, ready, finished }, i) => {
     const state = finished
       ? "finished earlier"
@@ -94,6 +97,12 @@ const choose = async () => {
   if (!story) stop("That number is not in the list.");
   return [story];
 };
+
+const short = (error) =>
+  String(error.message ?? error)
+    .split("\n")
+    .slice(0, 12)
+    .join("\n");
 
 const freeMemory = () => {
   const args = ["--query-gpu=memory.free", "--format=csv,noheader,nounits"];
@@ -140,9 +149,7 @@ const makeSound = async ({ name, source }) => {
   let made = 0;
   bar(0, "loading the voice, about a minute");
   const code = await new Promise((resolve) => {
-    const program = spawn(python, ["-u", "scripts/story.py", "sound", name], {
-      env: { ...process.env, PYTHONUTF8: "1", PYTHONUNBUFFERED: "1" },
-    });
+    const program = spawn(python, [...STRICT, "scripts/story.py", "sound", name]);
     const read = (text) => {
       log += text;
       const count = new Set(log.match(/^ {2}line \d+:/gm)).size;
@@ -162,8 +169,8 @@ const makeSound = async ({ name, source }) => {
     });
     program.on("close", resolve);
   });
-  mkdirSync("videos", { recursive: true });
-  writeFileSync(`videos/${name}-sound.txt`, log);
+  mkdirSync(`${source}/sound`, { recursive: true });
+  writeFileSync(`${source}/sound/log.txt`, log);
   if (code)
     stop(
       `${log.trim().split("\n").slice(-6).join("\n")}\n\nNO SOUND: ${name}. Send a picture of this window.`,
@@ -176,10 +183,10 @@ const makeSound = async ({ name, source }) => {
 };
 
 let site;
-/** Draws one video. The look must match remotion.config.ts, which only the command line reads. */
-const render = async (name, output) => {
+/** What every drawing needs. The look must match remotion.config.ts, which only the command line reads. */
+const drawing = async (inputProps) => {
   const { bundle } = await import("@remotion/bundler");
-  const { ensureBrowser, renderMedia, selectComposition } = await import("@remotion/renderer");
+  const { ensureBrowser } = await import("@remotion/renderer");
   await ensureBrowser({ logLevel: "error" });
   if (!site) {
     console.log("Getting the drawing program ready");
@@ -190,13 +197,80 @@ const render = async (name, output) => {
     bar(1, "");
     console.log();
   }
-  const shared = {
+  return {
     serveUrl: site,
-    inputProps: { name },
+    inputProps,
     chromiumOptions: { gl: "angle" },
     timeoutInMilliseconds: 180000,
     logLevel: "error",
   };
+};
+
+const drawCover = async (output, inputProps, imageFormat) => {
+  const { renderStill, selectComposition } = await import("@remotion/renderer");
+  const shared = await drawing(inputProps);
+  const composition = await selectComposition({ ...shared, id: "Cover" });
+  const quality = imageFormat === "jpeg" ? { jpegQuality: 93 } : {};
+  await renderStill({ ...shared, composition, output, imageFormat, ...quality, overwrite: true });
+};
+
+/** Our own 3D scene, painted by the image model, with the title on top. A cover-art.png in the story is used as it is. */
+const makeCover = async ({ name, folder }, { seed, keep } = {}) => {
+  const plan = json(`${folder}/cover.json`);
+  const scene = `out/cover/${name}-scene.png`;
+  const painted = `out/cover/${name}-painted.png`;
+  const kept = `${folder}/cover-art.png`;
+  mkdirSync("out/cover", { recursive: true });
+  let art = kept;
+  if (seed !== undefined || !existsSync(kept)) {
+    await drawCover(scene, { name }, "png");
+    const from = Date.now();
+    bar(0.1, "loading the image model, about a minute");
+    // Nobody can say how long one picture takes, so the bar slows down before the end
+    const timer = setInterval(
+      () => bar(0.1 + 0.85 * (1 - Math.exp((from - Date.now()) / 45000)), "painting the cover"),
+      1000,
+    );
+    rmSync(painted, { force: true });
+    const { python } = json("sound/local.json");
+    const { code, log } = await new Promise((resolve) => {
+      let log = "";
+      const args = [
+        ...STRICT,
+        "scripts/cover_art.py",
+        scene,
+        painted,
+        String(seed ?? plan.seed ?? 7),
+      ];
+      const program = spawn(python, args);
+      for (const stream of [program.stdout, program.stderr])
+        stream.setEncoding("utf8").on("data", (text) => (log += text));
+      program.on("error", (error) => resolve({ code: 1, log: error.message }));
+      program.on("close", (code) => resolve({ code, log }));
+      program.stdin.on("error", () => {});
+      program.stdin.end(plan.paint ?? "");
+    });
+    clearInterval(timer);
+    writeFileSync(`out/cover/${name}-log.txt`, log);
+    art = painted;
+    if (code || !existsSync(painted)) {
+      console.log(
+        `\n  The image model did not work, so the cover shows the 3D scene instead. Send a picture of this:\n${log.trim().split("\n").slice(-4).join("\n")}`,
+      );
+      art = scene;
+    } else if (keep) copyFileSync(painted, kept);
+  }
+  const data = `data:image/png;base64,${readFileSync(art).toString("base64")}`;
+  await drawCover(`${folder}/cover.jpg`, { name, art: data }, "jpeg");
+  bar(1, "done");
+  console.log();
+  return art !== scene;
+};
+
+/** Draws one video. */
+const render = async (name, output) => {
+  const { renderMedia, selectComposition } = await import("@remotion/renderer");
+  const shared = await drawing({ name });
   const composition = await selectComposition({ ...shared, id: "Story" });
   const total = composition.durationInFrames;
   console.log("Drawing the video and adding the sound");
@@ -244,6 +318,18 @@ const lengthOf = (video) => {
 };
 
 const wanted = process.argv[2];
+if (process.argv.includes("--cover")) {
+  const story = stories.find((s) => s.name === wanted);
+  const seed = process.argv.indexOf("--seed");
+  if (!story?.cover) stop(`stories/${wanted} has no cover.json, or its story is not complete.`);
+  const painted = await makeCover(story, {
+    seed: seed > 0 ? Number(process.argv[seed + 1]) : undefined,
+    keep: process.argv.includes("--keep"),
+  });
+  console.log(`${story.folder}/cover.jpg`);
+  process.exit(painted ? 0 : 1);
+}
+
 const list = !wanted
   ? await choose()
   : wanted === "--new"
@@ -252,7 +338,7 @@ const list = !wanted
 if (!list.length)
   stop(
     wanted && wanted !== "--new"
-      ? `There is no story called ${wanted}.`
+      ? `The folder stories\\${wanted} has no finished story in it. In GitHub Desktop press "Pull".`
       : "Nothing is new. All videos are already made.",
   );
 
@@ -261,29 +347,39 @@ for (const { name, missing } of list)
     stop(`${name} cannot be made: ${missing} is missing. In GitHub Desktop press "Pull".`);
 
 console.log("\nLeave this window open. You can use the PC, but no games.");
-// All voices first: the voice and the drawing do not fit in the graphics card together
+// All voices first, then all covers: voices, covers and drawing do not fit in the graphics card together
 const spoken = list.filter((story) => story.source);
-if (spoken.length) console.log("\n=== STEP 1 of 2: voices, music and effects ===");
+const covered = list.filter((story) => story.cover);
+const steps = [spoken.length, covered.length, 1].filter(Boolean).length;
+let step = 0;
+const heading = (text) => console.log(`\n=== STEP ${++step} of ${steps}: ${text} ===`);
+
+if (spoken.length) heading("voices, music and effects");
 for (const story of spoken) {
   console.log(`\n${story.name}`);
   await makeSound(story);
 }
-console.log(spoken.length ? "\n=== STEP 2 of 2: the pictures ===" : "");
+if (covered.length) heading("the cover");
+for (const story of covered) {
+  console.log(`\n${story.name}`);
+  try {
+    await makeCover(story);
+  } catch (error) {
+    stop(`${short(error)}\n\nNO COVER: ${story.name}. Send a picture of this window.`);
+  }
+}
+heading("the video");
 
-for (const { name, info, mark, video } of list) {
+for (const { name, folder, info, cover, mark, done, video } of list) {
   const voice = json(info);
   console.log(`\n${name}, ${Math.round(voice.seconds)} seconds long`);
-  const part = `videos/.${name}-part.mp4`;
+  mkdirSync(`${folder}/sound`, { recursive: true });
+  const part = `${folder}/sound/unfinished.mp4`;
   const from = Date.now();
   try {
     await render(name, part);
   } catch (error) {
-    stop(
-      `${String(error.message ?? error)
-        .split("\n")
-        .slice(0, 12)
-        .join("\n")}\n\nNOT MADE: ${name}. Send a picture of this window.`,
-    );
+    stop(`${short(error)}\n\nNOT MADE: ${name}. Send a picture of this window.`);
   }
   const length = lengthOf(part);
   if (!(Math.abs(length - voice.seconds) < 1.5))
@@ -295,17 +391,16 @@ for (const { name, info, mark, video } of list) {
   } catch {
     stop(`The old ${video} is open in another program. Close it and try again.`);
   }
-  done[name] = mark;
-  writeFileSync(DONE, JSON.stringify(done, null, 1));
-  if (voice.credit) {
-    writeFileSync(join("videos", `${name}-post.txt`), `${voice.credit}\r\n`);
-    console.log(
-      `\nPut this line in every post (also saved in videos\\${name}-post.txt):\n${voice.credit}`,
-    );
-  }
+  writeFileSync(done, mark);
   console.log(
-    `\nREADY: ${video}, made in ${Math.max(1, Math.round((Date.now() - from) / 60000))} min`,
+    `\nREADY in ${Math.max(1, Math.round((Date.now() - from) / 60000))} min. In the folder stories\\${name}:\n  ${name}.mp4   the video`,
   );
+  if (cover) console.log("  cover.jpg   the cover");
+  const post = `${folder}/post.txt`;
+  const text = existsSync(post) ? readFileSync(post, "utf8") : "";
+  if (text) console.log("  post.txt    title and description for Instagram and YouTube");
+  if (voice.credit && !text.includes(voice.credit))
+    console.log(`\nPut this line in every post:\n${voice.credit}`);
 }
 if (process.platform === "win32" && !process.env.NO_OPEN)
-  spawnSync("explorer.exe", [list.length === 1 ? `videos\\${list[0].name}.mp4` : "videos"]);
+  spawnSync("explorer.exe", [list.length === 1 ? `stories\\${list[0].name}` : "stories"]);

@@ -1,19 +1,24 @@
 # Downloaded by setup
 node_modules/
 /tools/
+/models/audio/
+/models/image/
 .venv-captions/
 
 # Made on each PC
 /out/
 /videos/
+/stories/*/sound/
+/stories/*/*.mp4
+/stories/*/*.srt
+/stories/*/cover.jpg
+/public/stories/
 /dist/
 .remotion/
 sound/work/
 sound/narrator/
 sound/videos/
-sound/stories/*/sound/
 public/voice/made/
-sound/stories/*/*.srt
 __pycache__/
 *.pyc
 
@@ -25,7 +30,7 @@ sound/local.json
 # Tests
 public/voice/test.*
 public/voice/third-knock-opening.*
-public/stories/third-knock-opening.json
+/stories/zz-*/
 
 # Recordings that stay on the PC of the writer
 /public/voice/third-knock.*

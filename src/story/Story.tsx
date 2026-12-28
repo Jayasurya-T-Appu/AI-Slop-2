@@ -75,7 +75,7 @@ export const Story = ({ plan, voice }: StoryProps) => {
 
 type TimedShot = Shot & { index: number; length: number };
 
-const Picture = ({ shots, voice }: { shots: TimedShot[]; voice: StoryVoice }) => {
+export const Picture = ({ shots, voice }: { shots: TimedShot[]; voice: StoryVoice }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const now = frame / fps;

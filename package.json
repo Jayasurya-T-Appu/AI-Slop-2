@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "remotion studio",
+    "dev": "node scripts/sync-stories.mjs && remotion studio",
     "render": "remotion render",
     "still": "remotion still",
     "typecheck": "tsc --noEmit",

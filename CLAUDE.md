@@ -75,16 +75,17 @@ Remotion renders React to video; Three.js (via `@remotion/three` and React Three
 - Wrap a video's sounds in `<WithVoice voice={voice}>` and use `<Sfx sound="..." at={seconds} volume={...} />`, both in `src/components/Voice.tsx`. It plays the voice, shows the captions, and lowers every `<Sfx>` while someone speaks. Use `<Sfx>`, not plain `<Audio>`, so that sounds are lowered.
 - The `Talk` composition is the template: props `voiceName` and `time`. Its length follows the recording.
 
-## Two skills, one folder
+## From script to post
 
-1. `voice-and-sound`: script to finished sound. Its engine, tunes and effects are in `sound/`, its stories in `sound/stories/`. `sound/app` is a copy from `F:\AI-Instagram\Roblox-Video-Setup`; only its sound part is used here.
-2. `story-video`: finished sound to video.
-3. A friend renders: `1 - SETUP (once).bat`, then `2 - MAKE VIDEO.bat` (`scripts/make-video.mjs`) makes the voices, the sound and `videos/<name>.mp4`. Setup gets Python and the 9 GB voice model, or uses those of the old maker. In git: `sound/stories/<name>/` and `public/stories/<name>.json`. Not in git: `public/voice/made/`, which each PC makes itself.
-4. A plan for such a story uses `line` and `at` for its shots, never `start`: voice lengths differ a little between PCs.
+1. `voice-and-sound`: script to finished sound. Its engine, tunes and effects are in `sound/`. `sound/app` is a copy from `F:\AI-Instagram\Roblox-Video-Setup`; only its sound part is used here.
+2. `story-video`: finished sound to shots, cover and post texts.
+3. Each story is one folder, `stories/<name>/`. A friend pulls it and double-clicks its `MAKE VIDEO.bat` (`scripts/make-video.mjs`), which makes the voices, the cover (`scripts/cover_art.py`) and the video in that folder. `public/stories/` is a copy made by `scripts/sync-stories.mjs`: never edit it.
+4. Shots of such a story use `line` and `at`, never `start`: voice lengths differ a little between PCs.
+5. Models are in `models/audio` (Higgs TTS 3) and `models/image` (FLUX.2 klein), put there by `1 - SETUP (once).bat` and not in git. `sound/local.json` says what this PC uses. Every download in `setup/` has a fixed version and a checksum: keep it so.
 
-The graphics card fits voices or a render, not both at once.
+The graphics card fits the voices, the cover or a render, never two at once.
 
 ## Story videos
 
-- A script plus a voice becomes a video with the `story-video` skill (`.claude/skills/story-video/`). Plans are in `public/stories/`, the engine is in `src/story/`, and the commands are in `scripts/story.py`. The composition is `Story`, with the prop `name`.
+- A script plus a voice becomes a video with the `story-video` skill (`.claude/skills/story-video/`). Plans are in `stories/<name>/shots.json`, the engine is in `src/story/`, and the commands are in `scripts/story.py`. The composition is `Story`, with the prop `name`.
 - `loadStory` in `src/story/plan.ts` checks each plan and lists all mistakes. Add new actions to `acting.ts` and new angles to `cameras.ts`.

@@ -1,8 +1,9 @@
 """Turns a script and a voice recording into a video. Run from the project folder with
 .venv-captions/Scripts/python scripts/story.py <command>:
 
+  new <name>      Starts stories/<name>/ with MAKE VIDEO.bat, cover.json and post.txt
   sound <name> [--plan] [--redo 3,7] [--lock]
-      Makes voices, music and effects from sound/stories/<name>/story.json and writes a first plan.
+      Makes voices, music and effects from stories/<name>/story.json and writes a first plan, shots.json.
       "sound --sounds" lists every effect and tune.
   align <name> --voice FILE [--script FILE] [--language en] [--format tall|wide]
       Times every word, using the script for the spelling, and writes a first plan.
@@ -10,6 +11,9 @@
       One picture per shot, or only of the chosen ones, on one page: out/<name>-shots.png
   render <name>   The finished video: out/<name>.mp4, then checks it
   verify <name>   Only the checks on the finished video
+  cover <name> [--seed 8] [--keep]
+      Paints the cover from stories/<name>/cover.json: stories/<name>/cover.jpg. --keep sends this exact picture along.
+  check <name>    Is everything there that the other PC needs, and do the post texts fit?
 """
 
 import argparse
@@ -27,7 +31,7 @@ from pathlib import Path
 
 FPS = 30
 BUNDLE = Path("out/.bundle")
-VOICES, STORIES = Path("public/voice"), Path("public/stories")
+VOICES, STORIES = Path("public/voice"), Path("stories")
 SENTENCE_END = re.compile(r"[.!?…।]+[\"'”’)]*$")
 
 
@@ -124,11 +128,12 @@ def align(args):
         print("   " + "  ".join(f"{w['text']}@{w['start']:.2f}" for w in inside))
 
     draft(args.name, args.format, sentences)
+    new(args)
 
 
 def draft(name, format, sentences, voice=None):
     """A plain plan to start from. A plan that is already there is never replaced."""
-    plan = STORIES / f"{name}.json"
+    plan = STORIES / name / "shots.json"
     people = list(dict.fromkeys(s.get("by", "") for s in sentences))
     looks = ["hero", "spikyBoy", "girl", "curlyBoy", "grandma", "bram", "mayor", "guard", "tallMan"]
     if plan.exists():
@@ -158,6 +163,89 @@ def draft(name, format, sentences, voice=None):
     print(f"\nWrote a plain draft to {plan}. Now direct it.")
 
 
+MAKE_VIDEO = """@echo off
+chcp 65001 >nul
+for %%I in ("%~dp0.") do set "STORY=%%~nxI"
+title Make video: %STORY%
+cd /d "%~dp0..\\.."
+if exist "tools\\node\\node.exe" set "PATH=%CD%\\tools\\node;%PATH%"
+where node >nul 2>nul
+if errorlevel 1 (echo Double-click "1 - SETUP (once)" in the main folder first. & pause & exit /b 1)
+node scripts\\make-video.mjs "%STORY%"
+pause
+"""
+COVER = {"title": ["", ""], "part": "", "shot": {"camera": "close", "focus": "hero", "place": "hallway", "time": "night", "cast": [{"look": "hero", "action": "idle", "face": "scared"}]}, "paint": "", "seed": 7}
+CREDIT = "This audio was created with Boson AI's Higgs Audio - https://www.boson.ai/higgs-audio"
+POST = f"""=== INSTAGRAM: CAPTION ===
+...
+
+{CREDIT}
+
+...
+
+=== YOUTUBE SHORTS: TITLE ===
+...
+
+=== YOUTUBE SHORTS: DESCRIPTION ===
+...
+
+{CREDIT}
+
+...
+
+=== YOUTUBE: TAGS ===
+...
+"""
+
+
+def new(args):
+    """Everything a story folder needs beside its story. Nothing that is there already is changed."""
+    folder = STORIES / args.name
+    folder.mkdir(parents=True, exist_ok=True)
+    for name, text, newline in (("MAKE VIDEO.bat", MAKE_VIDEO, "\r\n"), ("cover.json", json.dumps(COVER, indent=2) + "\n", "\n"), ("post.txt", POST, "\r\n")):
+        if not (folder / name).exists():
+            (folder / name).write_text(text, encoding="utf-8", newline=newline)
+            print(f"New: {folder / name}")
+
+
+def check(args):
+    """What the other PC would miss. It stops here, not there."""
+    folder, wrong = STORIES / args.name, []
+    for name in ("story.json", "shots.json", "cover.json", "post.txt", "MAKE VIDEO.bat"):
+        if not (folder / name).exists():
+            wrong.append(f"{name} is missing")
+    if (folder / "cover.json").exists():
+        cover = read(folder / "cover.json")
+        if not any(cover["title"]):
+            wrong.append("cover.json has no title")
+        if not cover.get("paint"):
+            wrong.append('cover.json does not say what to "paint"')
+    if (folder / "post.txt").exists():
+        text = (folder / "post.txt").read_text(encoding="utf-8")
+        parts = dict(re.findall(r"^=== (.+?) ===\s*\n(.*?)(?=^=== |\Z)", text, re.M | re.S))
+        for part, most in (("INSTAGRAM: CAPTION", 2200), ("YOUTUBE SHORTS: TITLE", 100), ("YOUTUBE SHORTS: DESCRIPTION", 5000), ("YOUTUBE: TAGS", 500)):
+            body = parts.get(part, "").strip()
+            if not body or re.search(r"^\.\.\.$", body, re.M):
+                wrong.append(f"post.txt: {part} is not written yet")
+            elif len(body) > most:
+                wrong.append(f"post.txt: {part} has {len(body)} characters, {most} is the most")
+            if "TAGS" not in part and "TITLE" not in part:
+                if CREDIT not in body:
+                    wrong.append(f"post.txt: {part} needs the voice credit")
+                if len(re.findall(r"#\w", body)) > 5:
+                    wrong.append(f"post.txt: {part} has more than 5 hashtags")
+    if wrong:
+        sys.exit("Not ready:\n- " + "\n- ".join(wrong))
+    starts_of(args.name)
+    print(f"{args.name} is ready to send: git add stories/{args.name}")
+
+
+def cover(args):
+    """The same steps as in MAKE VIDEO, so what is seen here is what comes out there."""
+    more = [*(["--seed", str(args.seed)] if args.seed is not None else []), *(["--keep"] if args.keep else [])]
+    sys.exit(subprocess.run([shutil.which("node"), "scripts/make-video.mjs", args.name, "--cover", *more]).returncode)
+
+
 def npx(*args):
     npx_path = shutil.which("npx") or sys.exit("npx was not found.")
     return subprocess.run([npx_path, *map(str, args)], capture_output=True, text=True, encoding="utf-8", errors="replace")
@@ -172,7 +260,8 @@ def remotion(*args):
 
 def bundle():
     """Bundles only when code or assets changed. Plans and voices are just copied in."""
-    fresh = [VOICES, STORIES]
+    subprocess.run([shutil.which("node"), "scripts/sync-stories.mjs"], check=True)
+    fresh = [VOICES, Path("public/stories")]
     files = [p for d in ("src", "public") for p in Path(d).rglob("*") if p.is_file() and not any(f in p.parents for f in fresh)]
     index = BUNDLE / "index.html"
     if not index.exists() or max(p.stat().st_mtime for p in files) > index.stat().st_mtime:
@@ -189,7 +278,7 @@ def props_file(name, folder, strict=False):
 
 def starts_of(name):
     """When each shot starts, and the length of the sound. The same rule as `withStarts` in src/story/plan.ts."""
-    story = read(STORIES / f"{name}.json")
+    story = read(STORIES / name / "shots.json")
     voice = read(VOICES / f"{story['voice']}.json")
     starts = []
     for i, shot in enumerate(story["shots"]):
@@ -264,13 +353,13 @@ def sound(args):
     settings = Path("sound/local.json")
     if not settings.exists():
         sys.exit("sound/local.json is missing. It says where Python and the voice model are on this PC.")
-    maker = [json.loads(settings.read_text(encoding="utf-8"))["python"], ".claude/skills/voice-and-sound/scripts/make_audio.py"]
+    maker = [json.loads(settings.read_text(encoding="utf-8"))["python"], "-I", "-u", "-X", "utf8", ".claude/skills/voice-and-sound/scripts/make_audio.py"]
     if subprocess.run([*maker, *([args.name] if args.name else []), *args.more]).returncode:
         sys.exit(1)
     if not args.name or "--sounds" in args.more:
         return
     # "made" is not in git: each PC makes these from the story
-    folder, voice = Path("sound/stories") / args.name / "sound", f"made/{args.name}"
+    folder, voice = STORIES / args.name / "sound", f"made/{args.name}"
     info, guess = VOICES / f"{voice}.json", "--plan" in args.more
     info.parent.mkdir(parents=True, exist_ok=True)
     timing = read(folder / ("plan.json" if guess else "timing.json"))
@@ -299,6 +388,7 @@ def sound(args):
         effects = ", ".join(f"{e['sfx']}@{e['start']:.2f}" for e in line["sounds"])
         print(f"{i:2} {s['start']:6.2f}-{s['end']:.2f}  {s['by']}: {s['text']}  ({s['en']})  {effects}")
     draft(args.name, args.format, sentences, voice)
+    new(args)
 
 
 def tabs():
@@ -357,12 +447,15 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
-    for command in (sound, align, sheet, render, verify):
+    for command in (new, sound, align, sheet, render, verify, cover, check):
         sub = commands.add_parser(command.__name__)
         sub.set_defaults(run=command)
         sub.add_argument("name", nargs="?" if command is sound else None)
         if command is sound:
             sub.add_argument("--format", choices=["tall", "wide"], default="tall")
+        if command is cover:
+            sub.add_argument("--seed", type=int)
+            sub.add_argument("--keep", action="store_true")
         if command is sheet:
             sub.add_argument("--shots", type=int, nargs="+")
         if command is align:
@@ -376,7 +469,7 @@ if __name__ == "__main__":
     elif more:
         parser.error(f"unknown: {' '.join(more)}")
     if arguments.command == "sound" and not arguments.name and "--sounds" not in more:
-        sys.exit("Which story? Give the folder name inside sound/stories.")
+        sys.exit("Which story? Give the folder name inside stories.")
     if arguments.name and not re.fullmatch(r"[a-z0-9-]+", arguments.name):
         sys.exit("Use a name with only small letters, numbers and dashes.")
     arguments.run(arguments)

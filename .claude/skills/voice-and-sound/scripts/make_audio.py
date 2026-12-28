@@ -10,7 +10,7 @@ ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDe
 ap.add_argument("story", nargs="?"); ap.add_argument("--plan", action="store_true"); ap.add_argument("--redo", default=""); ap.add_argument("--lock", action="store_true"); ap.add_argument("--sounds", action="store_true"); ap.add_argument("--maker", default=str(Path(__file__).resolve().parents[4] / "sound"))
 a = ap.parse_args(); home = Path(a.maker).resolve()
 if not (home / "app/make_video.py").is_file(): raise SystemExit(f"The sound folder is not complete: {home}")
-sys.stdout.reconfigure(encoding="utf-8", errors="replace"); sys.dont_write_bytecode = True; sys.path.insert(0, str(home / "app"))
+sys.stdout.reconfigure(encoding="utf-8", errors="replace"); sys.dont_write_bytecode = True; sys.path[:0] = [str(home / "app"), str(Path(__file__).resolve().parent)]
 import numpy as np, make_video as m, voice_tags
 if (home / "local.json").is_file():  # where the voice model is on this PC
     place = Path(json.loads((home / "local.json").read_text(encoding="utf-8")).get("model", ""))
@@ -27,7 +27,7 @@ if a.sounds:
     print("Tunes:", ", ".join(sorted(p.stem for p in (home / "assets/audio/tunes").glob("*.*"))), "+ the usual bgm.mp3 (no \"tune\")"); raise SystemExit
 if not a.story: raise SystemExit("Which story? Give the folder name inside stories.")
 
-folder = m.ROOT / "stories" / a.story; file = folder / "story.json"
+folder = m.STORIES / a.story; file = folder / "story.json"
 if not file.is_file(): raise SystemExit(f"Not found: {file}")
 if a.story in m.live_stories(): raise SystemExit("This video is LIVE (VIDEO LIST.xlsx), so it is left as it is.")
 locked = folder / "voice" / "locked.json"; mine = json.loads(locked.read_text(encoding="utf-8")) if locked.is_file() else {}

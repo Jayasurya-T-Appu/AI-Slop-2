@@ -5,7 +5,7 @@ description: Turns a script into finished audio on the user's PC - Malayalam (or
 
 # Voice and sound
 
-Script in, `sound/stories/<nn-name>/sound/<nn-name>-full.wav` out. The voice is Higgs TTS 3 through `sound/app/make_video.py`. The finished sound is also copied to `public/voice/made/`, where the skill `story-video` draws the picture to it.
+Script in, `stories/<nn-name>/sound/<nn-name>-full.wav` out. The voice is Higgs TTS 3 through `sound/app/make_video.py`. The finished sound is also copied to `public/voice/made/`, where the skill `story-video` draws the picture to it.
 
 The owner approved this sound on 28 December 2026: natural pauses, even loudness, clearer tone, the current manly narrator. Do not change the narrator, the pause lengths or the tone without asking.
 
@@ -25,7 +25,7 @@ The owner approved this sound on 28 December 2026: natural pauses, even loudness
 
 Read `references/directing.md`. Then decide the curve of the story, the feeling of each line, the tune, the sounds and the silences.
 
-## 3. Write `sound/stories/<nn-name>/story.json`
+## 3. Write `stories/<nn-name>/story.json`
 
 Next free number. Look at the existing folders, never write into one that belongs to another story.
 

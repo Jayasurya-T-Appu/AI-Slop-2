@@ -12,7 +12,7 @@ R = m.RATE; rng = np.random.default_rng(3); folder = None
 
 
 def story(name):
-    global folder; folder = m.ROOT / "stories" / name / "sounds"
+    global folder; folder = m.STORIES / name / "sounds"
     if not folder.parent.is_dir(): raise SystemExit(f"No story called {name}")
 
 

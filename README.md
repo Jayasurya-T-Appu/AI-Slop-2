@@ -1,23 +1,26 @@
 # AI-Slop-2: from a script to a finished video
 
-A script becomes voices with feeling, music and effects, and then a 3D block-character video with big captions. Two PCs share the work through this repository.
+A script becomes voices with feeling, music and effects, then a 3D block-character video with big captions, a cover image and the texts for Instagram and YouTube. Two PCs share the work through this repository.
 
 | Who | Does | With |
 |---|---|---|
-| Writer's PC | story, feelings, sounds, camera shots | Claude Code and the two skills |
-| Render PC | voices, sound mix, pictures, finished video | `1 - SETUP (once).bat`, `2 - MAKE VIDEO.bat` |
+| Writer's PC | story, feelings, sounds, camera shots, cover idea, post texts | Claude Code and the two skills |
+| Render PC | voices, sound mix, cover, video | `1 - SETUP (once).bat`, then `MAKE VIDEO.bat` in a story |
 
 On the render PC, start with `READ ME FIRST.txt`.
 
-## The way of one video
+## One story, one folder
 
 ```
-script -> sound/stories/<name>/story.json    words, feelings, music, effects     in git
-       -> public/stories/<name>.json         camera shots, tied to the lines     in git
-   git push, git pull
-       -> sound/work/<name>/                 each spoken line, kept for reuse    render PC
-       -> public/voice/made/<name>.mp3       finished sound, and .json with the times
-       -> videos/<name>.mp4                  the finished video
+stories/<name>/
+  story.json        words, feelings, music, effects          from the writer, in git
+  shots.json        camera shots, tied to the spoken lines   from the writer, in git
+  cover.json        title and idea of the cover              from the writer, in git
+  post.txt          titles and descriptions for posting      from the writer, in git
+  MAKE VIDEO.bat    double-click                             in git
+  <name>.mp4        the finished video                       made on the render PC
+  cover.jpg         the finished cover                       made on the render PC
+  sound/            the sound mix, and log.txt               made on the render PC
 ```
 
 Shots are tied to spoken lines ("line 3", "end of line 3") and not to seconds, so the picture fits the voices of whichever PC makes them.
@@ -38,22 +41,27 @@ Shots are tied to spoken lines ("line 3", "end of line 3") and not to seconds, s
 | Acting, cameras, checks of a plan | `src/story/` |
 | Setup, with fixed versions and checksums | `setup/`, `package-lock.json` |
 | The program behind MAKE VIDEO | `scripts/make-video.mjs`, `scripts/story.py` |
+| Painting the cover | `scripts/cover_art.py`, its title in `src/story/Cover.tsx` |
 
 ## Map: what setup downloads on the render PC (not in git)
 
 | Part | Size | Where | From |
 |---|---|---|---|
-| Voice model Higgs TTS 3 | 9.3 GB | `tools/models/` | huggingface.co |
-| Python and its packages | 3.6 GB | `tools/python/` | python.org, pypi.org, pytorch.org |
+| Audio model Higgs TTS 3, for the voices | 9.3 GB | `models/audio/higgs-tts-3-4b/` | huggingface.co |
+| Image model FLUX.2 klein 4B, for the cover | 8.3 GB | `models/image/flux-2-klein-4b/` | huggingface.co |
+| No video model: our own 3D code draws the videos | 0 | `models/video/` | |
+| Python and its packages, the same versions as on the writer's PC | 3.2 GB | `tools/python/` | python.org, pypi.org, pytorch.org |
+| ComfyUI, runs the image model | 14 MB | `tools/comfyui/` | github.com |
 | Node.js, if the PC has none | 35 MB | `tools/node/` | nodejs.org |
 | Video program and its browser | about 1.1 GB | `node_modules/` | npmjs.com, remotion.dev |
-| Where the voice is on this PC | tiny | `sound/local.json` | written by setup |
+| What this PC uses | tiny | `sound/local.json` | written by setup |
 
-If the old video maker `Roblox-Video-Setup` is on that PC, setup can use its voice model and Python instead of downloading them. Then that folder must stay.
+If the old video maker `Roblox-Video-Setup` is on that PC, setup uses its models and Python and downloads only the rest.
 
 ## Good to know
 
 - To send exactly the voices that were approved on the writer's PC, run `story.py sound <name> --lock` there and push. The render PC then uses those recordings and makes none.
 - This repository is public: no private recordings, names, passwords or keys.
-- Every post needs the credit in `videos/<name>-post.txt`, because the licence of the voice asks for it.
+- Every post needs the voice credit in `post.txt`, because the licence of the voice asks for it.
+- The image model is Apache 2.0, free also for videos that earn money.
 - Sources of the sounds: `public/sfx/CREDITS.md`, `sound/assets/audio/sfx/credits.json`.

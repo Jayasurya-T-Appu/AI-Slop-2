@@ -64,6 +64,17 @@ export type Plan = {
   shots: Shot[];
 };
 
+/** stories/<name>/cover.json. `shot` is drawn in 3D, and the image model paints it as `paint` says. */
+export type CoverPlan = {
+  /** One or two short lines, the last one in yellow */
+  title: string[];
+  /** Such as "Part 2", small and green near the bottom */
+  part?: string;
+  shot: Omit<Shot, "start" | "sounds">;
+  paint: string;
+  seed?: number;
+};
+
 type Sentence = { text: string; start: number; end: number; by?: string; en?: string };
 export type StoryVoice = Voice & {
   sentences?: Sentence[];
@@ -72,11 +83,11 @@ export type StoryVoice = Voice & {
 
 const getJson = async (path: string) => {
   const response = await fetch(staticFile(path));
-  if (!response.ok) throw new Error(`public/${path} does not exist. Run "story.py align" first.`);
+  if (!response.ok) throw new Error(`public/${path} does not exist.`);
   return response.json();
 };
 
-/** Loads a plan from public/stories with its voice, and stops with a list of every mistake in it. */
+/** Loads the shots of stories/<name>/ with its voice, and stops with a list of every mistake in it. */
 export const loadStory = async (name: string, strict = false) => {
   const planned: Omit<Plan, "shots"> & { shots: PlannedShot[] } = await getJson(
     `stories/${name}.json`,
@@ -86,8 +97,22 @@ export const loadStory = async (name: string, strict = false) => {
   const { problems, timing } = findProblems(plan, voice);
   // Voices made on another PC can be a little longer or shorter. That must not stop a finished plan.
   if (strict || !planned.shots.some((shot) => shot.line)) problems.push(...timing);
-  if (problems.length) throw new Error(`Problems in ${name}.json:\n- ${problems.join("\n- ")}\n`);
+  if (problems.length)
+    throw new Error(`Problems in stories/${name}/shots.json:\n- ${problems.join("\n- ")}\n`);
   return { plan, voice };
+};
+
+/** Loads a cover, and stops with a list of every mistake in its shot. */
+export const loadCover = async (name: string) => {
+  const cover: CoverPlan = await getJson(`stories/${name}.cover.json`);
+  const shot = { ...cover.shot, start: 0 };
+  const { problems } = findProblems(
+    { voice: "", format: "tall", shots: [shot] },
+    { file: "", seconds: 3, words: [] },
+  );
+  if (problems.length)
+    throw new Error(`Problems in the cover of ${name}:\n- ${problems.join("\n- ")}\n`);
+  return cover;
 };
 
 /** Works out when each shot starts. scripts/story.py has the same rule in `starts_of`. */
@@ -161,7 +186,7 @@ const findProblems = ({ format, shots }: Plan, { seconds, mixed, sentences = [] 
     }
     if (mixed && shot.sounds?.length)
       problems.push(
-        `${where}: this recording already has its music and effects. Add sounds in sound/stories instead.`,
+        `${where}: this recording already has its music and effects. Add sounds in story.json instead.`,
       );
     for (const { sound, at } of shot.sounds ?? []) {
       known(where, "sound", sound, SOUNDS);

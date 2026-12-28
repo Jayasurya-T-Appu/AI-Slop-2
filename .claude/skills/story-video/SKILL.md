@@ -1,6 +1,6 @@
 ---
 name: story-video
-description: Turns a script, with or without a voice recording, into a finished 3D block-character video (school hallway or village, acting, sound effects, big word-by-word captions, a new shot on almost every sentence). Use this whenever the user gives a script, story or narration together with a voice or audio file, says "make a video from this", "here is the script and the voice", "new episode", or asks to change shots, acting, sounds or captions in a story video made earlier, even if they do not name the skill.
+description: Turns a script, with or without a voice recording, into a finished 3D block-character video (school hallway or village, acting, sound effects, big word-by-word captions, a new shot on almost every sentence), with a painted cover image and the titles and descriptions for Instagram and YouTube. Use this whenever the user gives a script, story or narration together with a voice or audio file, says "make a video from this", "here is the script and the voice", "new episode", wants a cover, thumbnail, caption, title or hashtags for a story, or asks to change shots, acting, sounds or captions in a story video made earlier, even if they do not name the skill.
 ---
 
 # Story video
@@ -14,7 +14,7 @@ Run everything from the project folder. `PY` below means `.venv-captions/Scripts
 - **Only a script:** use the skill `voice-and-sound` first. It makes voices, music, effects and silences in one file, and writes the plan draft. Then start here at step 3.
 - **A finished recording:** start at step 1.
 
-A sound from `voice-and-sound` is marked `"mixed": true` in `public/voice/made/<name>.json`. The video then adds no footsteps, rain or other effects, because they would play twice, and `sounds` in the plan is refused. To add a sound, change `sound/stories/<name>/story.json` and run `PY sound <name>` again: finished voices are kept. Its output lists the time of each effect, so put the picture on it (a door opens when `creak` sounds). In a `storm` shot, each `thunder` flashes lightning by itself.
+A sound from `voice-and-sound` is marked `"mixed": true` in `public/voice/made/<name>.json`. The video then adds no footsteps, rain or other effects, because they would play twice, and `sounds` in the plan is refused. To add a sound, change `stories/<name>/story.json` and run `PY sound <name>` again: finished voices are kept. Its output lists the time of each effect, so put the picture on it (a door opens when `creak` sounds). In a `storm` shot, each `thunder` flashes lightning by itself.
 
 **Shots follow lines, not seconds.** For these stories write `"line": 3` instead of `"start"`, with an optional `"at"`: `0` is the first word (default), `0.5` the middle, `"end"` the moment the words stop, for a reaction or an effect in the pause. The friend's PC makes the voices again and they can be a little longer or shorter there, so fixed seconds would drift. Leave some room: shots between about 1 and 5 seconds, and no long runs.
 
@@ -22,13 +22,50 @@ A sound from `voice-and-sound` is marked `"mixed": true` in `public/voice/made/<
 
 ## Steps
 
-1. **Collect the inputs.** Save pasted script text to `public/stories/<name>.txt`, unchanged. Choose a short name such as `late-for-class`. Without a recording, use `voice-and-sound`.
-2. **Time the words.** `PY align <name> --voice "<file>" --script public/stories/<name>.txt [--language ta] [--format wide]`. It prints each sentence and the time of each word, and writes a plain draft to `public/stories/<name>.json`. Tall (1080x1920) is the default. If it warns that the voice does not match the script, stop and tell the user. Without a script, leave out `--script`: the heard words are used, so read them for mistakes.
+1. **Collect the inputs.** Save pasted script text to `stories/<name>/script.txt`, unchanged. Choose a short name such as `late-for-class`. Without a recording, use `voice-and-sound`.
+2. **Time the words.** `PY align <name> --voice "<file>" --script stories/<name>/script.txt [--language ta] [--format wide]`. It prints each sentence and the time of each word, and writes a plain draft to `stories/<name>/shots.json`. Tall (1080x1920) is the default. If it warns that the voice does not match the script, stop and tell the user. Without a script, leave out `--script`: the heard words are used, so read them for mistakes.
 3. **Direct it.** Rewrite the draft plan, as described below. The draft shows the same smiling boy in every shot on purpose.
 4. **Look at every shot.** `PY sheet <name>`, then open the picture it names (long stories get several: `out/<name>-shots-1.png`, `-2.png`...). It rejects a plan with mistakes and lists them all. Fix what looks wrong and redo only those shots with `--shots 4 13`.
 5. **Render.** `PY render <name>` in the background, since a minute of video takes roughly two to three minutes. It then checks the length, black areas and cuts.
-6. **Or let the friend render it.** The friend double-clicks `2 - MAKE VIDEO.bat`, which makes voices, sound and pictures for every plan in `public/stories/` that is new or changed. So finish steps 1 to 4 first, and commit `sound/stories/<name>/` and `public/stories/<name>.json`. To send the exact voices the user has approved, run `PY sound <name> --lock` first: the friend's PC then uses those and makes none. Ask before you push. When a video is posted, add `"finished": true` at the top of its plan, so that it is not made again.
-7. **Deliver** `out/<name>.mp4` with one or two lines about it. You cannot hear audio, so say that you only measured it and ask the user to listen once.
+6. **Cover and post texts**, as described below. Every story gets both.
+7. **Send it to the friend, who makes the video.** `PY check <name>` lists what is still missing. Then commit `stories/<name>/`, and ask before you push. The friend pulls, opens `stories/<name>/` and double-clicks `MAKE VIDEO`: voices, cover and video come out in that folder. To send the exact voices the user has approved, run `PY sound <name> --lock` first: the friend's PC then uses those and makes none. When a video is posted, add `"finished": true` at the top of `shots.json`.
+8. **Or deliver it here:** `out/<name>.mp4` with one or two lines about it. You cannot hear audio, so say that you only measured it and ask the user to listen once.
+
+## One folder for each story
+
+`PY new <name>` starts `stories/<name>/`; `PY sound` and `PY align` do it too. In git: `story.json` (voices and sound, from `voice-and-sound`), `shots.json` (the plan), `cover.json`, `post.txt`, `MAKE VIDEO.bat`, and `script.txt`, `sounds/`, `voice/` when there are any. Made on each PC and not in git: `<name>.mp4`, `cover.jpg`, subtitles and `sound/`. `public/stories/` is only a copy that `scripts/sync-stories.mjs` makes: never edit it.
+
+## The cover
+
+`cover.json`: our 3D scene is drawn with the real characters, FLUX.2 klein paints it, and the title goes on top as real text.
+
+```json
+{
+  "title": ["പവറുള്ളവരെ", "കാണാനില്ല!"],
+  "part": "ഭാഗം 4",
+  "shot": { "camera": "group", "focus": "hero", "place": "village", "time": "storm",
+            "cast": [{ "look": "hero", "action": "idle", "face": "scared" }] },
+  "paint": "A giant lightning bolt splits the sky behind the boy. Wet shining stones, warm window light.",
+  "seed": 7
+}
+```
+
+- Two big faces at most, one strange thing, the threat behind them. Use `close` or `medium` for one person and `group` for two, because the other cameras cut off the second one.
+- `title`: 2 to 4 words on one or two short lines, white then yellow. `part` may be empty.
+- `paint`, in English: only what is added or changed (light, weather, the strange thing). With two people, describe each one ("the scared boy with the green hat, and the laughing blond boy with the red hoodie"), or the painter may draw the same one twice. The program itself already says to keep the characters, to leave the top calm for the title, and to write no letters.
+- `PY cover <name>` paints it here in about two minutes; then look at `stories/<name>/cover.jpg`, also as small as a thumbnail. Not good: `--seed 8`, then write the best number into `cover.json`. Another PC can paint it slightly differently, so once the user likes one, run it with `--keep`: that sends this exact picture along.
+- The voices, the cover and a render each need the graphics card: one at a time.
+
+## The post texts
+
+`post.txt` has four parts, in the language of the video. `PY check` measures them.
+
+- **INSTAGRAM: CAPTION**: the joke in one line, a question for the comments, "tag a friend", the voice credit, hashtags.
+- **YOUTUBE SHORTS: TITLE**: the surprise first, at most 100 characters.
+- **YOUTUBE SHORTS: DESCRIPTION**: two lines, a line in English, the voice credit, hashtags.
+- **YOUTUBE: TAGS**: separated by commas, at most 500 characters.
+- At most 5 hashtags: two that trend now, one for the language, one for the kind of video, one for the channel. Trends pass, so ask the user when the list is more than a few weeks old. The credit stays exactly as the template has it, because the licence of the voice asks for it.
+- Does another part follow? Say so in the caption.
 
 ## The plan
 
@@ -53,7 +90,7 @@ A sound from `voice-and-sound` is marked `"mixed": true` in `public/voice/made/<
 }
 ```
 
-`public/stories/late-for-class.json` (hallway) and `public/stories/third-knock.json` (village, rooms, storm, 80 shots) are complete examples. All times are seconds from the start of the voice. A shot lasts until the next one starts. `cast` goes from left to right, 1 to 4 people. A `wide` shot may have an empty cast and no focus, to show only the place.
+`stories/late-for-class/shots.json` (hallway) and `stories/third-knock/shots.json` (village, rooms, storm, 80 shots) are complete examples. All times are seconds from the start of the voice. A shot lasts until the next one starts. `cast` goes from left to right, 1 to 4 people. A `wide` shot may have an empty cast and no focus, to show only the place.
 
 - **camera**: `close` strong feelings · `medium` talking, waving · `full` walking, running, sitting, jumping · `group` everyone · `side` lockers behind · `low` brave or threatening · `high` small or in trouble · `wide` a new place, or alone · `back` from behind. `"flip": true` films from the other side.
 - **look**: `hero` (green beanie, yellow coat) · `girl` (red pigtails, purple coat) · `curlyBoy` (glasses, blue coat) · `spikyBoy` (blond, red hoodie, smallest) · `grandma` · `bram` (big boy, green hoodie) · `mayor` (top hat) · `guard` (helmet) · `tallMan` (pale, long dripping coat, wide hat) · `tallManNoHat`

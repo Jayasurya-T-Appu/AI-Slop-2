@@ -1,6 +1,7 @@
 import { VillageView } from "./videos/VillageView";
 import type { VillageSpot, VillageTime } from "./sets/Village";
-import { loadStory } from "./story/plan";
+import { Cover, type CoverProps } from "./story/Cover";
+import { loadCover, loadStory } from "./story/plan";
 import { Story, type StoryProps } from "./story/Story";
 import { Composition, Still } from "remotion";
 import { CharacterPicture } from "./videos/CharacterPicture";
@@ -164,6 +165,18 @@ export const Root = () => (
           durationInFrames: Math.ceil((story.voice.seconds + 0.6) * FPS),
         };
       }}
+    />
+    <Composition
+      id="Cover"
+      component={Cover}
+      width={1080}
+      height={1920}
+      fps={FPS}
+      durationInFrames={1}
+      defaultProps={{ name: "late-for-class" } as CoverProps}
+      calculateMetadata={async ({ props }) => ({
+        props: { ...props, cover: await loadCover(props.name) },
+      })}
     />
     <Composition
       id="Village"

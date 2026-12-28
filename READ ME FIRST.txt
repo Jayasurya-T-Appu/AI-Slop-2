@@ -1,28 +1,29 @@
 MAKE THE VIDEOS
 ===============
 Needs: Windows 10 or 11 (64-bit), an NVIDIA card with 12 GB memory and a recent
-driver, 25 GB free space (SSD is best).
+driver, 35 GB free space (SSD is best).
 
 ONLY ONCE
 1. In GitHub Desktop, clone this repository to a short path, such as D:\Videos
 2. Double-click "1 - SETUP (once)". It asks for the old video maker folder: if you
-   have it, drag it into the window, and the voice is not downloaded again.
-   Otherwise it downloads about 13 GB. If the internet drops, run it again: it goes
-   on where it stopped. Wait for READY.
+   have it, drag it into the window, and less has to be downloaded. Otherwise it
+   downloads about 22 GB: the voice model, the image model and Python. If the
+   internet drops, run it again: it goes on where it stopped. Wait for READY.
 
 EVERY VIDEO
 1. In GitHub Desktop press "Fetch origin", then "Pull".
 2. Close games, browsers and other heavy programs.
-3. Double-click "2 - MAKE VIDEO".
-   Press Enter to make everything that is new, or type a number for one video.
-4. First it speaks the voices and mixes the sound, then it draws the pictures.
-   A bar shows how much is done and how long it still takes.
-5. The finished video is in the folder "videos" and starts playing.
+3. Open the folder "stories", then the folder of the story, and double-click
+   "MAKE VIDEO". A bar shows how much is done and how long it still takes.
+   It speaks the voices, paints the cover, then draws the video.
+4. When it says READY, everything to post is in that same folder:
+     the video (.mp4), cover.jpg, and post.txt with title and description.
+   ("2 - MAKE VIDEO" in the main folder shows a list and can make all new ones.)
 
 BEFORE POSTING
-Listen to the whole video once.
-Copy the line from videos\<name>-post.txt into the post, if that file is there.
-The licence of the voice asks for it. Turn on the label for AI content.
+Listen to the whole video once, and look at the cover.
+Copy the texts from post.txt. Keep the line about Boson AI: the licence of the
+voice asks for it. Turn on the label for AI content.
 
-IF IT SAYS "NOT MADE" OR "NO SOUND"
-Send a picture of the window.
+IF IT SAYS "NOT MADE", "NO SOUND" OR "THE IMAGE MODEL DID NOT WORK"
+Send a picture of the window. Where the models are: models\README.txt

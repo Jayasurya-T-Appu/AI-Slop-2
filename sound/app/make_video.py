@@ -12,7 +12,7 @@ import numpy as np
 
 warnings.filterwarnings("ignore", category=DeprecationWarning)
 APP = Path(__file__).resolve().parent
-ROOT = APP.parent
+ROOT = APP.parent; STORIES = ROOT.parent / "stories"
 WORK = ROOT / "work"
 MODEL = ROOT / "models" / "higgs-tts-3-4b"
 NARRATOR = ROOT / "narrator"
@@ -1029,7 +1029,7 @@ def check(story, folder):
 
 
 def pick(name):
-    packs = sorted(p.parent for p in (ROOT / "stories").glob("*/story.json"))
+    packs = sorted(p.parent for p in (STORIES).glob("*/story.json"))
     if not packs: raise SystemExit("No stories found. Put a story folder inside 'stories'.")
     if name:
         for p in packs:
@@ -1048,7 +1048,7 @@ def load(folder):
     if not story.get("join"): return story
     parts, lines, people, looks = [], [], {}, {}
     for name in story["join"]:
-        d = ROOT / "stories" / name
+        d = STORIES / name
         if not (d / "story.json").is_file(): raise SystemExit(f"Part not found: stories\\{name}")
         q = json.loads((d / "story.json").read_text(encoding="utf-8-sig")); parts.append(d)
         for k, c in q["characters"].items(): people.setdefault(k, {**c, "show": False}); looks[k] = c
@@ -1103,7 +1103,7 @@ def live_stories():
 def make_all(a):
     """Every story folder without an up-to-date finished video gets one."""
     todo, stories, done, failed, live = [], [], [], [], live_stories()
-    for d in sorted(p for p in (ROOT / "stories").iterdir() if p.is_dir()):
+    for d in sorted(p for p in (STORIES).iterdir() if p.is_dir()):
         if not (d / "story.json").is_file(): print(f"  {d.name}: no story.json yet, skipped"); continue
         if d.name in live: print(f"  {d.name}: LIVE, left as it is"); continue
         mark = WORK / d.name / "done.txt"
@@ -1169,7 +1169,7 @@ def save_subtitles(story, timing, folder):
 
 def subtitles_only(a):
     """Subtitles for videos that are already made, from their saved voices. Nothing is recorded or drawn."""
-    for d in [pick(a.story)] if a.story else sorted(p for p in (ROOT / "stories").iterdir() if (p / f"{p.name}.mp4").is_file()):
+    for d in [pick(a.story)] if a.story else sorted(p for p in (STORIES).iterdir() if (p / f"{p.name}.mp4").is_file()):
         try:
             story = load(d); parts = story.pop("parts", None); check(story, d); use_huss(story); clips = []
             for q, f in [(load(f), f) for f in parts] if parts else [(story, d)]:
@@ -1181,7 +1181,7 @@ def subtitles_only(a):
 
 def voices(story, folder):
     """"voices": "27-kochi-power-3" in a story = use the recordings of that story, for a second version with the same lines."""
-    return ROOT / "stories" / story["voices"] if story.get("voices") else folder
+    return STORIES / story["voices"] if story.get("voices") else folder
 
 
 def make(folder, a):
