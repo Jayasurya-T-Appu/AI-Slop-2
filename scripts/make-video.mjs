@@ -52,7 +52,7 @@ const stories = readdirSync("public/stories")
           );
     } else parts.push(info, ...(existsSync(info) ? [`public/voice/${json(info).file}`] : []));
     const missing = parts.find((path) => !existsSync(path));
-    if (missing) return { name, missing, changed };
+    if (missing) return { name, missing, changed, finished: plan.finished === true };
     const hash = createHash("sha256");
     for (const path of parts) hash.update(readFileSync(path));
     const mark = hash.digest("hex");
