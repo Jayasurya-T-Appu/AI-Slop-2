@@ -134,6 +134,18 @@ const toLines = (words: Word[]) => {
   return lines;
 };
 
+// Nirmala UI has the Malayalam and Tamil letters
+const CAPTION_FONT = "'Segoe UI', 'Nirmala UI', Arial, sans-serif";
+
+let ruler: CanvasRenderingContext2D | null = null;
+/** Width of the widest word at a font size of 1 pixel */
+const widestWord = (words: Word[]) => {
+  ruler ??= document.createElement("canvas").getContext("2d");
+  if (!ruler) return 0;
+  ruler.font = `900 100px ${CAPTION_FONT}`;
+  return Math.max(...words.map(({ text }) => ruler!.measureText(text.toUpperCase()).width / 100));
+};
+
 /** Big captions near the top, clear of faces and app buttons. The spoken word lights up. */
 const Captions = ({ words }: { words: Word[] }) => {
   const frame = useCurrentFrame();
@@ -146,7 +158,8 @@ const Captions = ({ words }: { words: Word[] }) => {
   const nextStart = lines[index + 1]?.[0].start ?? Infinity;
   if (t > Math.min(line[line.length - 1].end + 0.5, nextStart)) return null;
 
-  const size = Math.min(width * 0.12, height * 0.115);
+  // A long word gets smaller letters, with room for the outline and the pop (1.12), so it is never cut off
+  const size = Math.min(width * 0.12, height * 0.115, (width * 0.94) / (1.12 * (widestWord(line) + 0.16)));
   const appear = interpolate(t - line[0].start, [0, 0.1], [0.85, 1], { extrapolateRight: "clamp" });
   return (
     <div
@@ -159,8 +172,7 @@ const Captions = ({ words }: { words: Word[] }) => {
         flexWrap: "wrap",
         justifyContent: "center",
         columnGap: size * 0.3,
-        // Nirmala UI has the Malayalam and Tamil letters
-        fontFamily: "'Segoe UI', 'Nirmala UI', Arial, sans-serif",
+        fontFamily: CAPTION_FONT,
         fontWeight: 900,
         fontSize: size,
         lineHeight: 1.12,

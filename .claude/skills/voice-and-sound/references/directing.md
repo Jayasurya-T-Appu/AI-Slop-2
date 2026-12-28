@@ -35,7 +35,7 @@ Good narration changes over the whole story, not only inside a line: calm, loud,
 
 Go through the script three times:
 
-1. **Place:** where are we? `"around"` on lines: night, crowd, party, rain. Long recorded sounds (`rain`, `flames`) with `len` and `vol` 0.3 to 0.5 under words.
+1. **Place:** where are we? The mixer gives each place its own air and echo, chosen by where people stand (`PLACES` in `sound/app/make_video.py`). For the school hallway put everybody near `[70, 60]` and write `"shots": [{"at": 0, "on": [70, 60]}]` in line 1; without that it sounds like a street. `stories/01-chirikkaruth/make_sounds.py` builds a dark hallway (hum, wind, lamp), footsteps and growing dread. `"around"` on lines: night (crickets, so only outdoors), crowd, party, rain. Long recorded sounds (`rain`, `flames`) with `len` and `vol` 0.3 to 0.5 under words.
 2. **Action:** everything that moves, hits, opens or falls. A hit has three layers: the hit, something low (`boom`, `rumble`), a reaction (`gasp`, `crowd`).
 3. **Feeling:** `heart`, `riser` (ends on the reveal: `{"at": 0, "sfx": "riser", "ends": 1}`), and silence.
 

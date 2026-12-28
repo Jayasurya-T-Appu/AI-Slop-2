@@ -1,0 +1,381 @@
+{
+ "voice": "made/01-chirikkaruth",
+ "format": "tall",
+ "shots": [
+  {
+   "line": 1,
+   "text": "Whatever happens... don't laugh!",
+   "camera": "close",
+   "focus": "hero",
+   "time": "night",
+   "cast": [
+    {
+     "look": "hero",
+     "action": "talk",
+     "face": "scared"
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "at": "end",
+   "text": "lights out in the empty hallway",
+   "camera": "wide",
+   "time": "night",
+   "cast": []
+  },
+  {
+   "line": 2,
+   "text": "What if we do?",
+   "camera": "medium",
+   "focus": "spikyBoy",
+   "time": "night",
+   "cast": [
+    {
+     "look": "spikyBoy",
+     "action": "think",
+     "face": "confused"
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "text": "Those who laughed here after the bell...",
+   "camera": "group",
+   "focus": "hero",
+   "time": "night",
+   "cast": [
+    {
+     "look": "hero",
+     "action": "talk",
+     "face": "scared"
+    },
+    {
+     "look": "spikyBoy",
+     "action": "idle",
+     "face": "surprised"
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "at": 0.6,
+   "text": "...were never seen again",
+   "camera": "wide",
+   "time": "night",
+   "cast": []
+  },
+  {
+   "line": 4,
+   "text": "Then I won't even breathe!",
+   "camera": "close",
+   "focus": "spikyBoy",
+   "time": "night",
+   "cast": [
+    {
+     "look": "spikyBoy",
+     "action": "shiver",
+     "face": "scared"
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "at": "end",
+   "text": "silence, then the stomach",
+   "camera": "group",
+   "focus": "spikyBoy",
+   "time": "night",
+   "cast": [
+    {
+     "look": "hero",
+     "action": "idle",
+     "face": "surprised"
+    },
+    {
+     "look": "spikyBoy",
+     "action": "idle",
+     "face": "surprised"
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "text": "What was that sound?",
+   "camera": "close",
+   "focus": "hero",
+   "time": "night",
+   "cast": [
+    {
+     "look": "hero",
+     "action": "talk",
+     "face": "surprised"
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "text": "That's my stomach.",
+   "camera": "medium",
+   "focus": "spikyBoy",
+   "time": "night",
+   "cast": [
+    {
+     "look": "spikyBoy",
+     "action": "talk",
+     "face": "sad"
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "at": 0.45,
+   "text": "Three porottas for lunch",
+   "camera": "low",
+   "focus": "spikyBoy",
+   "time": "night",
+   "cast": [
+    {
+     "look": "spikyBoy",
+     "action": "point",
+     "face": "happy"
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "text": "Be quiet! I'm going to laugh!",
+   "camera": "group",
+   "focus": "hero",
+   "time": "night",
+   "cast": [
+    {
+     "look": "hero",
+     "action": "brace",
+     "face": "angry"
+    },
+    {
+     "look": "spikyBoy",
+     "action": "idle",
+     "face": "confused"
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "text": "I can't hold it!",
+   "camera": "close",
+   "focus": "spikyBoy",
+   "time": "night",
+   "cast": [
+    {
+     "look": "spikyBoy",
+     "action": "laugh",
+     "face": "laughing"
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "at": "end",
+   "text": "lockers slam, closer and closer",
+   "camera": "side",
+   "focus": "hero",
+   "time": "night",
+   "cast": [
+    {
+     "look": "hero",
+     "action": "brace",
+     "face": "surprised"
+    }
+   ]
+  },
+  {
+   "line": 9,
+   "text": "Don't look behind you.",
+   "camera": "close",
+   "focus": "hero",
+   "time": "night",
+   "cast": [
+    {
+     "look": "hero",
+     "action": "shiver",
+     "face": "scared"
+    }
+   ]
+  },
+  {
+   "line": 9,
+   "at": "end",
+   "text": "he looks",
+   "camera": "medium",
+   "focus": "spikyBoy",
+   "time": "night",
+   "cast": [
+    {
+     "look": "spikyBoy",
+     "action": "lookBehind",
+     "face": "scared"
+    }
+   ]
+  },
+  {
+   "line": 10,
+   "text": "Who... laughed here?",
+   "camera": "low",
+   "focus": "tallMan",
+   "time": "night",
+   "cast": [
+    {
+     "look": "tallMan",
+     "action": "idle",
+     "face": "angry"
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "text": "Not me, sir... my stomach!",
+   "camera": "group",
+   "focus": "spikyBoy",
+   "time": "night",
+   "cast": [
+    {
+     "look": "hero",
+     "action": "shiver",
+     "face": "scared"
+    },
+    {
+     "look": "spikyBoy",
+     "action": "shiver",
+     "face": "scared"
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "at": "end",
+   "text": "another rumble",
+   "camera": "close",
+   "focus": "spikyBoy",
+   "time": "night",
+   "cast": [
+    {
+     "look": "spikyBoy",
+     "action": "idle",
+     "face": "scared"
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "text": "Your stomach?",
+   "camera": "close",
+   "focus": "tallMan",
+   "time": "night",
+   "cast": [
+    {
+     "look": "tallMan",
+     "action": "laugh",
+     "face": "laughing"
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "at": "end",
+   "text": "lights out, nobody there",
+   "camera": "wide",
+   "time": "night",
+   "cast": []
+  },
+  {
+   "line": 13,
+   "text": "He laughed too! He's gone!",
+   "camera": "medium",
+   "focus": "hero",
+   "time": "night",
+   "cast": [
+    {
+     "look": "hero",
+     "action": "point",
+     "face": "surprised"
+    }
+   ]
+  },
+  {
+   "line": 14,
+   "text": "We're safe!",
+   "camera": "group",
+   "focus": "spikyBoy",
+   "time": "night",
+   "cast": [
+    {
+     "look": "hero",
+     "action": "cheer",
+     "face": "happy"
+    },
+    {
+     "look": "spikyBoy",
+     "action": "cheer",
+     "face": "laughing"
+    }
+   ]
+  },
+  {
+   "line": 15,
+   "text": "a small laugh in the dark",
+   "camera": "wide",
+   "time": "night",
+   "cast": []
+  },
+  {
+   "line": 16,
+   "text": "Was that you laughing just now?",
+   "camera": "close",
+   "focus": "hero",
+   "time": "night",
+   "cast": [
+    {
+     "look": "hero",
+     "action": "idle",
+     "face": "scared"
+    }
+   ]
+  },
+  {
+   "line": 17,
+   "text": "No... wasn't it you?",
+   "camera": "close",
+   "focus": "spikyBoy",
+   "time": "night",
+   "cast": [
+    {
+     "look": "spikyBoy",
+     "action": "shiver",
+     "face": "scared"
+    }
+   ]
+  },
+  {
+   "line": 17,
+   "at": "end",
+   "text": "both look into the dark",
+   "camera": "back",
+   "focus": "hero",
+   "time": "night",
+   "cast": [
+    {
+     "look": "hero",
+     "action": "idle",
+     "face": "scared"
+    },
+    {
+     "look": "spikyBoy",
+     "action": "idle",
+     "face": "scared"
+    }
+   ]
+  }
+ ]
+}

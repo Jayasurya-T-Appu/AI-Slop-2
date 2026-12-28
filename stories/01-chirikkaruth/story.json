@@ -1,0 +1,304 @@
+{
+ "title": "ചിരിക്കരുത്!",
+ "language": "ml",
+ "tune": "tiptoe",
+ "look": "studio",
+ "sets": true,
+ "sound": "wide",
+ "captions": "word",
+ "captionY": 0.73,
+ "music": {
+  "volume": 0
+ },
+ "voice": {
+  "style": "talk",
+  "seed": 7,
+  "tempo": 1.0,
+  "flow": "natural",
+  "narrator": "blox-machan"
+ },
+ "characters": {
+  "unni": {
+   "pos": [
+    68,
+    60
+   ]
+  },
+  "appu": {
+   "pos": [
+    72,
+    60
+   ],
+   "voice": -2.5
+  },
+  "tallman": {
+   "pos": [
+    70,
+    57
+   ],
+   "voice": -4
+  },
+  "shadow": {
+   "pos": [
+    74.5,
+    57
+   ],
+   "voice": 4
+  }
+ },
+ "lines": [
+  {
+   "by": "unni",
+   "text": "[scared] [whispers] എന്ത് വന്നാലും... ചിരിക്കരുത്!",
+   "en": "Whatever happens... don't laugh!",
+   "do": [
+    {
+     "at": 0,
+     "sfx": "schoolbell",
+     "vol": 0.22,
+     "len": 2.5
+    },
+    {
+     "at": "end",
+     "sfx": "lightsout",
+     "vol": 0.8
+    },
+    {
+     "at": 0,
+     "sfx": "hallway",
+     "vol": 0.3
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      70,
+      60
+     ]
+    }
+   ],
+   "pause": 1.3
+  },
+  {
+   "by": "appu",
+   "text": "[confused] ചിരിച്ചാൽ എന്താ?",
+   "en": "What if we do?"
+  },
+  {
+   "by": "unni",
+   "text": "[serious] [whispers] ബെല്ലടിച്ച ശേഷം ഇവിടെ ചിരിച്ചവരെ... പിന്നെ ആരും കണ്ടിട്ടില്ല.",
+   "en": "Those who laughed here after the bell... were never seen again.",
+   "do": [
+    {
+     "at": "end",
+     "sfx": "heart",
+     "vol": 0.6,
+     "len": 1.2
+    }
+   ]
+  },
+  {
+   "by": "appu",
+   "text": "[scared] അയ്യോ! എന്നാ ഞാൻ ശ്വാസം പോലും വിടില്ല!",
+   "en": "Oh no! Then I won't even breathe!",
+   "do": [
+    {
+     "at": 1,
+     "sfx": "belly",
+     "vol": 1,
+     "ends": 1
+    }
+   ],
+   "pause": 2.6,
+   "hush": [
+    "end",
+    1
+   ]
+  },
+  {
+   "by": "unni",
+   "text": "[scared] [whispers] എടാ... എന്തായിരുന്നു ആ ശബ്ദം?",
+   "en": "Hey... what was that sound?",
+   "bgm": 0.4
+  },
+  {
+   "by": "appu",
+   "text": "[funny] അത്... എന്റെ വയറാ. ഉച്ചയ്ക്ക് മൂന്ന് പൊറോട്ട കഴിച്ചു.",
+   "en": "That's... my stomach. I had three porottas for lunch.",
+   "do": [
+    {
+     "at": "end",
+     "sfx": "ding",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "by": "unni",
+   "text": "[funny] മിണ്ടാതിരിക്ക്! എനിക്ക് ചിരി വരുന്നു!",
+   "en": "Be quiet! I'm going to laugh!"
+  },
+  {
+   "by": "appu",
+   "text": "[laughs] അയ്യോ... എനിക്ക് പറ്റുന്നില്ല!",
+   "en": "Oh no... I can't hold it!",
+   "do": [
+    {
+     "at": 1,
+     "sfx": "lockers",
+     "vol": 1,
+     "ends": 1
+    }
+   ],
+   "pause": 2.8,
+   "hush": [
+    "end",
+    1
+   ]
+  },
+  {
+   "by": "unni",
+   "text": "[scared] [whispers] അപ്പൂ... പുറകിലേക്ക് നോക്കല്ലേ.",
+   "en": "Appu... don't look behind you.",
+   "do": [
+    {
+     "at": "end",
+     "sfx": "heart",
+     "vol": 0.7,
+     "len": 1.3
+    },
+    {
+     "at": 0.02,
+     "sfx": "steps",
+     "vol": 0.55
+    },
+    {
+     "at": 1,
+     "sfx": "dread",
+     "vol": 0.55,
+     "ends": 1
+    }
+   ],
+   "bgm": 0,
+   "pause": 1.3
+  },
+  {
+   "by": "tallman",
+   "text": "[angry] [deep] [slow] ആരാ... ഇവിടെ ചിരിച്ചത്?",
+   "en": "Who... laughed here?",
+   "do": [
+    {
+     "at": "end",
+     "sfx": "boom",
+     "vol": 0.9
+    }
+   ],
+   "bgm": 0
+  },
+  {
+   "by": "appu",
+   "text": "[scared] ഞാനല്ല സാറേ... എന്റെ വയറാ!",
+   "en": "Not me, sir... it was my stomach!",
+   "do": [
+    {
+     "at": 1,
+     "sfx": "bellyshort",
+     "vol": 1,
+     "ends": 1
+    }
+   ],
+   "bgm": 0,
+   "pause": 1.8
+  },
+  {
+   "by": "tallman",
+   "text": "[funny] [deep] [laughs] വയറോ?",
+   "en": "Your stomach?",
+   "do": [
+    {
+     "at": "end",
+     "sfx": "lightsout",
+     "vol": 1
+    },
+    {
+     "at": "end",
+     "sfx": "whoosh",
+     "vol": 0.6
+    }
+   ],
+   "bgm": 0,
+   "pause": 1.4
+  },
+  {
+   "by": "unni",
+   "text": "[surprised] എടാ... അയാളും ചിരിച്ചു! അയാളെ കാണാനില്ല!",
+   "en": "Hey... he laughed too! He's gone!",
+   "do": [
+    {
+     "at": 0,
+     "sfx": "switch",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "by": "appu",
+   "text": "[happy] നമ്മൾ രക്ഷപ്പെട്ടു!",
+   "en": "We're safe!",
+   "pause": 0.9,
+   "hush": [
+    "end",
+    1
+   ],
+   "do": [
+    {
+     "at": "end",
+     "sfx": "powerup",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "by": "shadow",
+   "text": "[funny] [whispers] ഹി ഹി ഹി...",
+   "en": "Hee hee hee...",
+   "bgm": 0,
+   "pause": 0.8,
+   "do": [
+    {
+     "at": "end",
+     "sfx": "gasp",
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "by": "unni",
+   "text": "[scared] [whispers] അപ്പൂ... ഇപ്പൊ ചിരിച്ചത് നീയാണോ?",
+   "en": "Appu... was that you laughing just now?",
+   "bgm": 0,
+   "pause": 0.9
+  },
+  {
+   "by": "appu",
+   "text": "[scared] [whispers] അല്ല... നീയല്ലേ?",
+   "en": "No... wasn't it you?",
+   "do": [
+    {
+     "at": "end",
+     "sfx": "heart",
+     "vol": 0.9,
+     "len": 1.3
+    },
+    {
+     "at": 0.93,
+     "sfx": "boom",
+     "vol": 0.8
+    }
+   ],
+   "bgm": 0,
+   "pause": 2.0
+  }
+ ]
+}

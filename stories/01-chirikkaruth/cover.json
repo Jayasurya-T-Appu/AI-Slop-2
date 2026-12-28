@@ -1,0 +1,26 @@
+{
+  "title": [
+    "ചിരിക്കരുത്!"
+  ],
+  "part": "",
+  "shot": {
+    "camera": "group",
+    "focus": "spikyBoy",
+    "place": "hallway",
+    "time": "night",
+    "cast": [
+      {
+        "look": "hero",
+        "action": "brace",
+        "face": "scared"
+      },
+      {
+        "look": "spikyBoy",
+        "action": "idle",
+        "face": "surprised"
+      }
+    ]
+  },
+  "paint": "Two different boys stand in a dark school hallway with blue lockers: the scared boy with the green hat and yellow coat, and the shocked blond boy with the red hoodie who tries not to laugh. Behind them, in the dark, looms the huge black shadow of a very tall man with a wide hat and two small glowing white eyes. Cold blue moonlight, warm light on the faces of the boys, thin fog on the floor.",
+  "seed": 7
+}

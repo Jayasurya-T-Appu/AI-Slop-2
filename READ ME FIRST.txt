@@ -9,8 +9,7 @@ ONLY ONCE
    have it, drag it into the window, and less has to be downloaded. Otherwise it
    downloads about 22 GB: the voice model, the image model and Python. If the
    internet drops, run it again: it goes on where it stopped. Wait for READY.
-3. Test it: open stories\00-test and double-click "MAKE VIDEO". After some minutes a
-   7-second video and cover.jpg must be in that folder.
+3. When it says READY, this PC can make every video.
 
 EVERY VIDEO
 1. In GitHub Desktop press "Fetch origin", then "Pull".
