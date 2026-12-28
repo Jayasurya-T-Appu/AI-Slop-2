@@ -49,6 +49,10 @@ const markOf = (paths) => {
 /** Stories that were made on another PC and are not in git. The window shows them as done. */
 const ELSEWHERE = "stories/made-elsewhere.json";
 
+/** The English version of stories/<name> is the folder stories/<name>-en, with its own video, cover and post texts. */
+const languageOf = (name) => (name.endsWith("-en") ? "en" : "ml");
+const storyOf = (name) => name.replace(/-en$/, "");
+
 /** What someone said about a story by hand: "done", "not done" or nothing. Not in git, so a pull never changes it. */
 const markedBy = (folder) => {
   const file = `${folder}/sound/marked.txt`;
@@ -126,6 +130,8 @@ if (LIST) {
       added: Math.round(added.get(name) ?? changed / 1000),
       marked: marked === "done",
       edited: edited === true,
+      story: storyOf(name),
+      language: languageOf(name),
       state: finished ? "finished" : ready ? "ready" : missing ? "missing" : "new",
     }),
   );
@@ -134,6 +140,8 @@ if (LIST) {
       rows.push({
         name,
         title,
+        story: storyOf(name),
+        language: languageOf(name),
         missing: "the story",
         made: "",
         added: when,

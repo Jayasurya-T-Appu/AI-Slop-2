@@ -23,6 +23,8 @@ stories/<name>/
   sound/            the sound mix, and log.txt               made on the render PC
 ```
 
+There are two channels: Power Naadu in Malayalam and BloxTales in English. A folder that ends in `-en` is an English video, so `15-robot` and `15-robot-en` are the same story in both languages. In `3 - MAKE MANY VIDEOS.bat`, tick Malayalam, English or both.
+
 Shots are tied to spoken lines ("line 3", "end of line 3") and not to seconds, so the picture fits the voices of whichever PC makes them.
 
 ## Map: what comes from this repository
@@ -34,6 +36,7 @@ Shots are tied to spoken lines ("line 3", "end of line 3") and not to seconds, s
 | Natural pauses, even loudness, clearer tone, mixing | `sound/app/make_video.py` |
 | The voice program for the graphics card | `sound/app/higgs_voice.py` |
 | The narrator's voice, the same on every PC | `sound/assets/narrator/` |
+| The voices of the English channel, the same on every PC | `sound/assets/voices/bloxtales/` |
 | Tunes and recorded effects | `sound/assets/audio/` |
 | How to direct shots (skill) | `.claude/skills/story-video/` |
 | Characters, faces, clothes, light, captions | `src/components/` |

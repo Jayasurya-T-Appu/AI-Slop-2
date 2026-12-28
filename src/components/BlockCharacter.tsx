@@ -653,6 +653,45 @@ const EverydayTop = () => {
 };
 
 /** Stands on y = 0, faces +z, and is about 5 units tall. The lowest foot always touches the ground. */
+/** Swim ring in red and white, with a duck in front */
+const SwimRing = () => (
+  <group position={[0, 1.02, 0.05]} rotation={[0.08, 0, 0]}>
+    {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+      <mesh key={i} rotation={[Math.PI / 2, 0, (i / 8) * Math.PI * 2]} castShadow receiveShadow>
+        <torusGeometry args={[1.12, 0.36, 20, 12, Math.PI / 4]} />
+        <meshStandardMaterial color={i % 2 ? "#ffffff" : "#ff3b3b"} roughness={0.35} />
+      </mesh>
+    ))}
+    <group position={[0, 0.42, 1.28]}>
+      <Block size={[0.52, 0.5, 0.5]} color="#ffd21f" position={[0, 0.12, 0]} radius={0.2} />
+      <Block size={[0.3, 0.13, 0.26]} color="#ff7a1f" position={[0, 0.06, 0.32]} radius={0.05} />
+      {[-0.14, 0.14].map((x) => (
+        <Block key={x} size={[0.09, 0.12, 0.05]} color="#17131f" position={[x, 0.2, 0.25]} />
+      ))}
+    </group>
+  </group>
+);
+
+const Goggles = () => (
+  <group position={[0, 1.66, 0]} rotation={[-0.06, 0, 0]}>
+    <Block size={[2.24, 0.2, 2.04]} color="#17305f" position={[0, 0, 0]} radius={0.08} />
+    {[-1, 1].map((s) => (
+      <group key={s} position={[s * 0.46, 0, 1.08]}>
+        <Block size={[0.82, 0.58, 0.24]} color="#1f6fe0" radius={0.12} />
+        <mesh position={[0, 0, 0.125]}>
+          <planeGeometry args={[0.6, 0.36]} />
+          <meshStandardMaterial
+            color="#8fe8ff"
+            emissive="#3fb8e8"
+            emissiveIntensity={0.35}
+            roughness={0.1}
+          />
+        </mesh>
+      </group>
+    ))}
+  </group>
+);
+
 export const BlockCharacter = ({
   look = "hero",
   expression = "happy",
@@ -829,6 +868,7 @@ export const BlockCharacter = ({
                 </>
               )}
 
+              {person.swim ? <SwimRing /> : null}
               <Arm side={1} rotation={leftArm} elbow={leftElbow} />
               <Arm side={-1} rotation={rightArm} elbow={rightElbow} holding={holding} />
 
@@ -914,6 +954,7 @@ export const BlockCharacter = ({
                 <Face expression={expression} talk={talk} blink={blink} />
                 <Hair />
                 {person.glasses ? <Glasses /> : null}
+                {person.swim ? <Goggles /> : null}
               </group>
             </group>
           </group>

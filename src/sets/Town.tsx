@@ -529,7 +529,7 @@ const buildAuto = (kit: Kit) => {
   kit.glass((c) => ball(0.38, c, [3.05, 2.4, 0]), "#fff3cf", true, "#fff0b8");
 };
 
-const carBuilder = (color: string) => (kit: Kit) => {
+export const carBuilder = (color: string) => (kit: Kit) => {
   kit.add(
     box([8, 1.7, 3.5], color, [0, 1.7, 0], undefined, 0.45),
     box([4.6, 1.5, 3.1], "#2c3542", [-0.3, 3.1, 0], undefined, 0.35),

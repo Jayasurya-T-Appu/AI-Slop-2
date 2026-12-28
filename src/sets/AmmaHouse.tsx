@@ -1,11 +1,21 @@
 import { useMemo } from "react";
 import { random, useCurrentFrame, useVideoConfig } from "remotion";
-import { BackSide, Color, Euler, Quaternion, Vector3 } from "three";
+import { BackSide, type BufferGeometry, Color, Euler, Quaternion, Vector3 } from "three";
 import { Beam } from "../components/Atmosphere";
 import type { Vec3 } from "../components/Block";
 import { ball, bow, box, merge, type Parts, Solid, tube } from "../components/solid";
 import type { Wear } from "../components/wear";
-import { Built, buildPalm, type Kit } from "./Town";
+import {
+  CARTON,
+  CartonLabel,
+  cosyFloor,
+  cosyGarden,
+  cosyRug,
+  cosyThings,
+  cosyWalls,
+  cosyWood,
+} from "./CosyHouse";
+import { Built, buildPalm, type Kit, TREES } from "./Town";
 
 /**
  * Living room of an old Kerala house at night, back wall at z = -5, people around z = 0 to 1.
@@ -564,12 +574,40 @@ const buildGarden = (kit: Kit) => {
   );
 };
 
-const LAMP = merge([
-  tube([0.12, 0.72, 0.42], "#7c3226", [0, 0, 0], undefined, 36),
-  tube([0.1, 0.12, 0.2], BRASS, [0, 0.28, 0]),
-]);
+const lampOf = (color: string) =>
+  merge([
+    tube([0.12, 0.72, 0.42], color, [0, 0, 0], undefined, 36),
+    tube([0.1, 0.12, 0.2], BRASS, [0, 0.28, 0]),
+  ]);
+const COSY_WEAR: Wear = { stains: 0.12, ground: 0.1 };
+
+/** Everything that differs between the two houses. Window, door and table are in the same places. */
+const STYLES = {
+  kerala: {
+    walls: buildWalls,
+    floor: buildFloor,
+    wood: buildWood,
+    things: buildThings,
+    mat: buildMat,
+    garden: buildGarden,
+    lamp: lampOf("#7c3226"),
+    wear: { walls: WALL_WEAR, floor: FLOOR_WEAR, wood: WOOD_WEAR },
+  },
+  cosy: {
+    walls: cosyWalls,
+    floor: cosyFloor,
+    wood: cosyWood,
+    things: cosyThings,
+    mat: cosyRug,
+    garden: cosyGarden,
+    lamp: lampOf("#2a6f86"),
+    wear: { walls: COSY_WEAR, floor: COSY_WEAR, wood: COSY_WEAR },
+  },
+};
 
 export type HomePlan = {
+  /** "cosy" is the house of the BloxTales family, for English stories. "kerala" when left out. */
+  style?: keyof typeof STYLES;
   /** 0 is moonlight, 1 is warm lamps. Two numbers change it during the shot. */
   mood?: number | [number, number];
   /** How far the lid of the tin is open. Two numbers move it during the shot. It opens toward the camera and hides what is inside. */
@@ -582,14 +620,37 @@ export type HomePlan = {
   contents?: boolean;
   /** The little mended shirt, in front of whoever holds it */
   shirt?: [number, number, number];
-  /** The rice pot is open and full of biscuits */
+  /** The rice pot, or the broccoli box of the cosy house, is open and full of biscuits */
   biscuits?: boolean;
 };
 
 /** Where the rice pot stands */
 const POT: Vec3 = [5.75, 0, -2.9];
 
+const Pot = ({ found, cookies }: { found: boolean; cookies: BufferGeometry }) => (
+  <>
+    <Built build={buildPot} dark={false} roughness={0.3} position={POT} />
+    {found ? (
+      <>
+        <group position={POT}>
+          <Solid geometry={cookies} roughness={0.7} />
+        </group>
+        <Built
+          build={buildPotLid}
+          dark={false}
+          roughness={0.3}
+          position={[POT[0] + 0.75, 0.78, POT[2] + 0.75]}
+          rotation={[1.15, 0.5, 0]}
+        />
+      </>
+    ) : (
+      <Built build={buildPotLid} dark={false} roughness={0.3} position={[POT[0], 1.44, POT[2]]} />
+    )}
+  </>
+);
+
 export const AmmaHouse = ({
+  style = "kerala",
   mood,
   lid,
   tin = [0, TABLE + 0.03, 0.05],
@@ -599,6 +660,8 @@ export const AmmaHouse = ({
   biscuits: found = false,
 }: Omit<HomePlan, "mood" | "lid"> & { mood: number; lid: number }) => {
   const t = useCurrentFrame() / useVideoConfig().fps;
+  const cosy = style === "cosy";
+  const look = STYLES[style];
   // The lamp flickers once when it comes on
   const lamps = mood * (mood > 0.2 && mood < 0.36 ? 0.4 : 1);
   const breeze = (speed: number, shift = 0) => Math.sin(t * speed + shift);
@@ -643,7 +706,7 @@ export const AmmaHouse = ({
           <meshBasicMaterial color="#dfe8ff" fog={false} />
         </mesh>
       ))}
-      <Built build={buildGarden} dark={false} />
+      <Built build={look.garden} dark={false} />
       {(
         [
           [-12.5, -19, 0.4],
@@ -651,19 +714,24 @@ export const AmmaHouse = ({
         ] as const
       ).map(([x, z, turn]) => (
         <group key={x} rotation={[0, 0, breeze(1.1, x) * 0.01]}>
-          <Built build={buildPalm} dark={false} position={[x, -4.5, z]} rotation={[0, turn, 0]} />
+          <Built
+            build={cosy ? TREES[0] : buildPalm}
+            dark={false}
+            position={[x, -4.5, z]}
+            rotation={[0, turn, 0]}
+          />
         </group>
       ))}
 
-      <Built build={buildWalls} dark={false} wear={WALL_WEAR} />
-      <Built build={buildFloor} dark={false} roughness={0.42} wear={FLOOR_WEAR} />
-      <Built build={buildWood} dark={false} roughness={0.55} wear={WOOD_WEAR} />
-      <Built build={buildThings} dark={false} roughness={0.4} />
-      <Built build={buildMat} dark={false} roughness={0.95} />
+      <Built build={look.walls} dark={false} wear={look.wear.walls} />
+      <Built build={look.floor} dark={false} roughness={0.42} wear={look.wear.floor} />
+      <Built build={look.wood} dark={false} roughness={0.55} wear={look.wear.wood} />
+      <Built build={look.things} dark={false} roughness={cosy ? 0.7 : 0.4} />
+      <Built build={look.mat} dark={false} roughness={0.95} />
       <Built build={buildCloth} dark={false} roughness={0.95} />
 
       {/* Curtain in the kitchen door, moved by the wind */}
-      {range(7).map((i) => (
+      {range(cosy ? 0 : 7).map((i) => (
         <mesh
           key={i}
           castShadow
@@ -715,22 +783,17 @@ export const AmmaHouse = ({
         </group>
       ) : null}
 
-      <Built build={buildPot} dark={false} roughness={0.3} position={POT} />
-      {found ? (
-        <>
-          <group position={POT}>
+      {cosy ? (
+        found && (
+          <group position={POT} rotation={[0, -0.22, 0]}>
+            <Built build={CARTON.base} dark={false} roughness={0.8} />
+            <Built build={CARTON.open} dark={false} roughness={0.8} />
+            <CartonLabel />
             <Solid geometry={cookies} roughness={0.7} />
           </group>
-          <Built
-            build={buildPotLid}
-            dark={false}
-            roughness={0.3}
-            position={[POT[0] + 0.75, 0.78, POT[2] + 0.75]}
-            rotation={[1.15, 0.5, 0]}
-          />
-        </>
+        )
       ) : (
-        <Built build={buildPotLid} dark={false} roughness={0.3} position={[POT[0], 1.44, POT[2]]} />
+        <Pot found={found} cookies={cookies} />
       )}
 
       {/* Moonlight in the air, from the window to the tin */}
@@ -751,7 +814,7 @@ export const AmmaHouse = ({
           <meshStandardMaterial color="#1d1a1c" />
         </mesh>
         <group position={[0, -1.1, 0]}>
-          <Solid geometry={LAMP} roughness={0.4} shadow={false} />
+          <Solid geometry={look.lamp} roughness={0.4} shadow={false} />
           <mesh position={[0, -0.22, 0]}>
             <sphereGeometry args={[0.19, 20, 14]} />
             <meshBasicMaterial color={blend("#6f7590", "#ffe6b0", lamps)} />

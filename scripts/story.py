@@ -1,7 +1,8 @@
 """Turns a script and a voice recording into a video. Run from the project folder with
 .venv-captions/Scripts/python scripts/story.py <command>:
 
-  new <name>      Starts stories/<name>/ with MAKE VIDEO.bat, cover.json and post.txt
+  new <name>      Starts stories/<name>/ with MAKE VIDEO.bat, cover.json and post.txt.
+                  <name>-en is the English version of <name>, or an English story of its own
   sound <name> [--plan] [--redo 3,7] [--lock]
       Makes voices, music and effects from stories/<name>/story.json and writes a first plan, shots.json.
       "sound --sounds" lists every effect and tune.
@@ -220,6 +221,15 @@ def check(args):
             wrong.append("cover.json has no title")
         if not cover.get("paint"):
             wrong.append('cover.json does not say what to "paint"')
+    # The window tells the languages apart by the name of the folder
+    english = args.name.endswith("-en")
+    letters = re.compile(r"[\u0d00-\u0d7f]")
+    if (folder / "story.json").exists() and (read(folder / "story.json").get("language", "ml") == "en") != english:
+        wrong.append('an English story needs "language": "en" in story.json and a folder name that ends in -en')
+    if english:
+        for name in ("story.json", "shots.json", "cover.json", "post.txt"):
+            if (folder / name).exists() and letters.search((folder / name).read_text(encoding="utf-8")):
+                wrong.append(f"{name} has Malayalam letters in it")
     if (folder / "post.txt").exists():
         text = (folder / "post.txt").read_text(encoding="utf-8")
         parts = dict(re.findall(r"^=== (.+?) ===\s*\n(.*?)(?=^=== |\Z)", text, re.M | re.S))

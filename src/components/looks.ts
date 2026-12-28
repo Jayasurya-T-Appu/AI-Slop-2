@@ -32,7 +32,8 @@ export type Look = {
     | "wideHat"
     | "wet"
     | "sidePart"
-    | "policeCap";
+    | "policeCap"
+    | "puffs";
   neck: "scarf" | "hood";
   /** Everyday clothes with half sleeves instead of the winter coat. `scarfDark` is the line of the checks, `scarf` the stripe of the T-shirt. */
   outfit?: "shirt" | "tshirt" | "sari";
@@ -54,6 +55,8 @@ export type Look = {
   mask?: boolean;
   /** Pocket sewn on again by hand, with red thread */
   mended?: boolean;
+  /** Swim ring around the belly, and goggles on the forehead */
+  swim?: boolean;
   /** Water drips off the clothes */
   dripping?: boolean;
   hat?: string;
@@ -407,6 +410,30 @@ export const LOOKS = makeLooks({
     chappal: true,
     size: 0.93,
   },
+  /** Appu believes the sea has come: with swim ring and goggles */
+  appuSwim: {
+    colors: {
+      skin: "#a4683f",
+      cheek: "#b9543f",
+      hair: "#191415",
+      hairLight: "#2a2122",
+      coat: "#ffc21f",
+      coatDark: "#e29a08",
+      scarf: "#e2492f",
+      scarfDark: "#b53220",
+      shirt: "#fff6e2",
+      trousers: "#4f7fb8",
+      trouserCuff: "#7fa6d2",
+      boots: "#2f7fd6",
+      sole: "#f4f4f0",
+    },
+    hair: "curls",
+    neck: "hood",
+    outfit: "tshirt",
+    chappal: true,
+    swim: true,
+    size: 0.93,
+  },
   /** Guest and know-all, in a cream shirt and a white mundu. `trouserCuff` is the border of the mundu. */
   uncle: {
     colors: {
@@ -578,6 +605,150 @@ export const LOOKS = makeLooks({
     mustache: true,
     watch: true,
     size: 1,
+  },
+  // People of BloxTales, the channel for the whole world
+  /** Best friend with two hair puffs, in a pink T-shirt */
+  zoe: {
+    colors: {
+      skin: "#8a5232",
+      cheek: "#b8584a",
+      hair: "#241716",
+      hairLight: "#38241f",
+      coat: "#ff5fa2",
+      coatDark: "#d93f82",
+      scarf: "#ffffff",
+      scarfDark: "#e8e8f0",
+      shirt: "#ffffff",
+      trousers: "#3f63b8",
+      trouserCuff: "#6f8fd8",
+      boots: "#ffffff",
+      sole: "#ffc21f",
+    },
+    neck: "hood",
+    hair: "puffs",
+    outfit: "tshirt",
+    lashes: true,
+    size: 0.95,
+  },
+  /** The clever friend, with glasses and a teal T-shirt */
+  leo: {
+    colors: {
+      skin: "#d9a276",
+      cheek: "#dd7660",
+      hair: "#5a3018",
+      hairLight: "#74421f",
+      coat: "#17b3a6",
+      coatDark: "#0e8a80",
+      scarf: "#ffd83a",
+      scarfDark: "#e0b81c",
+      shirt: "#ffffff",
+      trousers: "#8a6a44",
+      trouserCuff: "#a5845a",
+      boots: "#e2492f",
+      sole: "#ffffff",
+    },
+    neck: "hood",
+    hair: "curls",
+    outfit: "tshirt",
+    glasses: true,
+    size: 0.98,
+  },
+  /** Mother, in a violet checked shirt and jeans */
+  mom: {
+    colors: {
+      skin: "#f0b793",
+      cheek: "#ee8478",
+      hair: "#7a3d1c",
+      hairLight: "#95501f",
+      coat: "#b48cf0",
+      coatDark: "#8f63d6",
+      scarf: "#ffd83a",
+      scarfDark: "#7d4fc4",
+      shirt: "#fff8ff",
+      trousers: "#3f5f9a",
+      trouserCuff: "#5f80bd",
+      boots: "#ffffff",
+      sole: "#ff8fb8",
+    },
+    neck: "hood",
+    hair: "bun",
+    outfit: "shirt",
+    lashes: true,
+    size: 1.06,
+  },
+  /** City policeman in dark blue */
+  cop: {
+    colors: {
+      skin: "#f0b48e",
+      cheek: "#ea7a68",
+      hair: "#8a4a20",
+      hairLight: "#a55c2a",
+      coat: "#2f55a8",
+      coatDark: "#223f82",
+      scarf: "#2f55a8",
+      scarfDark: "#2f55a8",
+      shirt: "#3f68c0",
+      trousers: "#24345c",
+      trouserCuff: "#1b2746",
+      boots: "#1f2230",
+      sole: "#11131c",
+    },
+    neck: "hood",
+    hair: "policeCap",
+    outfit: "shirt",
+    mustache: true,
+    hat: "#1f3a78",
+    hatBand: "#ffd23c",
+    size: 1.12,
+  },
+  /** The city policeman whose mother mended his uniform */
+  copMended: {
+    colors: {
+      skin: "#f0b48e",
+      cheek: "#ea7a68",
+      hair: "#8a4a20",
+      hairLight: "#a55c2a",
+      coat: "#2f55a8",
+      coatDark: "#223f82",
+      scarf: "#2f55a8",
+      scarfDark: "#2f55a8",
+      shirt: "#3f68c0",
+      trousers: "#24345c",
+      trouserCuff: "#1b2746",
+      boots: "#1f2230",
+      sole: "#11131c",
+    },
+    neck: "hood",
+    hair: "policeCap",
+    outfit: "shirt",
+    mustache: true,
+    mended: true,
+    hat: "#1f3a78",
+    hatBand: "#ffd23c",
+    size: 1.12,
+  },
+  /** Thief with a mask and a striped shirt */
+  robber: {
+    colors: {
+      skin: "#e0a878",
+      cheek: "#dd7660",
+      hair: "#2a2126",
+      hairLight: "#3a3036",
+      coat: "#f4f4f0",
+      coatDark: "#d5d5d0",
+      scarf: "#23242c",
+      scarfDark: "#23242c",
+      shirt: "#23242c",
+      trousers: "#2f3240",
+      trouserCuff: "#23252f",
+      boots: "#23242c",
+      sole: "#f4f4f0",
+    },
+    neck: "hood",
+    hair: "crop",
+    outfit: "tshirt",
+    mask: true,
+    size: 0.98,
   },
 });
 export type LookName = keyof typeof LOOKS;

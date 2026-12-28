@@ -5,6 +5,8 @@ import { SOUNDS } from "../components/sounds";
 import { bare, type Voice } from "../components/Voice";
 import { type HeldName, HELD } from "../components/BlockCharacter";
 import type { HomePlan } from "../sets/AmmaHouse";
+import { FLIGHT_SECONDS } from "../sets/festivalFlight";
+import type { FestivalSpot } from "../sets/Kanakakkunnu";
 import type { OutdoorSpot } from "../sets/Outdoors";
 import type { RoomSpot } from "../sets/Room";
 import type { TownSpot } from "../sets/Town";
@@ -42,9 +44,20 @@ export type Shot = {
   /** Films from the other side */
   flip?: boolean;
   /** Where it happens. "hallway" when left out. */
-  place?: "hallway" | "village" | "room" | "town" | "outdoors" | "moon" | "teaShop" | "ammaHouse";
+  place?:
+    | "hallway"
+    | "village"
+    | "room"
+    | "town"
+    | "outdoors"
+    | "moon"
+    | "teaShop"
+    | "ammaHouse"
+    | "kanakakkunnu";
   /** Which part of the village ("street" when left out), room ("bedroom"), town ("station") or outdoors ("lane") */
-  spot?: VillageSpot | RoomSpot | TownSpot | OutdoorSpot;
+  spot?: VillageSpot | RoomSpot | TownSpot | OutdoorSpot | FestivalSpot;
+  /** Kanakakkunnu, with an empty cast: flies over everything, from second to second of the drone flight */
+  drone?: [number, number];
   /** Town at night: time has stopped. People and traffic are ice, the lamps are dim. */
   frozen?: boolean;
   /** Town and outdoors: without people and traffic when false */
@@ -224,6 +237,7 @@ const findProblems = (
       moon: 1,
       teaShop: 1,
       ammaHouse: 1,
+      kanakakkunnu: 1,
     });
     known(where, "time", shot.time, {
       morning: 1,
@@ -237,17 +251,25 @@ const findProblems = (
           ? { station: 1, terminal: 1, board: 1 }
           : place === "outdoors"
             ? { lane: 1, beach: 1 }
-            : { street: 1, door: 1, river: 1, castle: 1 };
+            : place === "kanakakkunnu"
+              ? { gate: 1, ticket: 1, crab: 1, sea: 1, food: 1, palace: 1, santa: 1 }
+              : { street: 1, door: 1, river: 1, castle: 1 };
     if (shot.frozen && (place !== "town" || shot.time !== "night"))
       problems.push(`${where}: "frozen" works only in the town at night`);
     if (shot.spot) known(where, "spot", shot.spot, spots);
+    if (shot.drone && (place !== "kanakakkunnu" || shot.cast.length))
+      problems.push(`${where}: "drone" needs the place kanakakkunnu and an empty cast`);
+    if (shot.drone?.some((t) => t < 0 || t > FLIGHT_SECONDS))
+      problems.push(`${where}: the drone flies from 0 to ${FLIGHT_SECONDS} seconds`);
     if (shot.house) known(where, "house", shot.house, { purple: 1, blue: 1, green: 1, pink: 1 });
     for (const { prop, text } of shot.props ?? []) {
       known(where, "prop", prop, PROPS);
       if (prop === "comment" && !text) problems.push(`${where}: a comment needs "text"`);
     }
     const room =
-      place === "hallway" || (place === "village" && (shot.spot ?? "street") === "street");
+      place === "hallway" ||
+      place === "kanakakkunnu" ||
+      (place === "village" && (shot.spot ?? "street") === "street");
     const empty = !shot.cast.length && ["wide", "sign"].includes(shot.camera);
     if ((!shot.cast.length && !empty) || shot.cast.length > (shot.cast.every((a) => a.at) ? 7 : 4))
       problems.push(`${where}: needs 1 to 4 people. Only a wide or sign shot may be empty.`);
@@ -262,7 +284,7 @@ const findProblems = (
       if (face) known(where, "face", face, FACES);
       if (!room && SPEED[action])
         problems.push(
-          `${where}: there is only room to ${action} in the hallway or the village street`,
+          `${where}: there is only room to ${action} in the hallway, the village street or Kanakakkunnu`,
         );
       if (length * (SPEED[action] ?? 0) > 23)
         timing.push(

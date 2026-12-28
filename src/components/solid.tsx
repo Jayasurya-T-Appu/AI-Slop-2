@@ -111,6 +111,25 @@ export const arch = (
   );
 };
 
+/** A thick piece with any outline and round edges. The outline is at z = 0 to both sides. */
+export const slab = (outline: Shape, depth: number, round: number, color: string) => {
+  const inner = Math.max(0.01, depth - round * 2);
+  const g = new ExtrudeGeometry(outline, {
+    depth: inner,
+    bevelThickness: round,
+    bevelSize: round,
+    bevelOffset: -round,
+    bevelSegments: 7,
+    curveSegments: 14,
+  });
+  g.translate(0, 0, -inner / 2);
+  g.deleteAttribute("uv");
+  g.deleteAttribute("normal");
+  const smooth = mergeVertices(g, 0.001);
+  smooth.computeVertexNormals();
+  return part(smooth, color, [0, 0, 0]);
+};
+
 /**
  * A lock of hair: wide at the root, pointed at the tip. It hangs down from `position`;
  * `bend` moves the tip sideways and forward.

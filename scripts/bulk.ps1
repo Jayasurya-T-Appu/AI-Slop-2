@@ -30,6 +30,10 @@ public class Story : INotifyPropertyChanged {
     void Tell(string name) { if (PropertyChanged != null) PropertyChanged(this, new PropertyChangedEventArgs(name)); }
     public string Name { get; set; }
     public string Title { get; set; }
+    // Both languages of one story stand together under its name
+    public string Base { get; set; }
+    public string Language { get; set; }
+    public string Channel { get { return Language == "English" ? "English, for BloxTales" : "Malayalam, for Power Naadu"; } }
     public string Folder { get; set; }
     string state = "", color = "#8A93A6", detail = ""; int order; bool free = true, still = true, done;
     public string State { get { return state; } set { state = value; Tell("State"); } }
@@ -63,7 +67,7 @@ public static class Pc {
 [xml]$xaml = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Make many videos" Width="820" Height="720" MinWidth="560" MinHeight="460"
+        Title="Make many videos" Width="940" Height="720" MinWidth="560" MinHeight="460"
         WindowStartupLocation="CenterScreen" Background="#14171F" Foreground="#F2F4F8"
         FontFamily="Segoe UI, Nirmala UI" FontSize="14">
   <Window.TaskbarItemInfo><TaskbarItemInfo/></Window.TaskbarItemInfo>
@@ -106,6 +110,34 @@ public static class Pc {
         </Setter.Value>
       </Setter>
     </Style>
+    <Style x:Key="Language" TargetType="CheckBox">
+      <Setter Property="Foreground" Value="#F2F4F8"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Margin" Value="12,0,0,0"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <StackPanel Orientation="Horizontal" Background="Transparent">
+              <Border x:Name="b" Width="22" Height="22" CornerRadius="5" Background="#2A3040" BorderThickness="2" BorderBrush="#5A6478">
+                <TextBlock x:Name="t" Text="&#x2713;" Foreground="#14171F" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
+              </Border>
+              <ContentPresenter Margin="8,0,0,0" VerticalAlignment="Center"/>
+            </StackPanel>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="b" Property="Background" Value="#F5B83D"/>
+                <Setter TargetName="b" Property="BorderBrush" Value="#F5B83D"/>
+                <Setter TargetName="t" Property="Visibility" Value="Visible"/>
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#F2F4F8"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.4"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
   </Window.Resources>
   <DockPanel Margin="22">
     <DockPanel DockPanel.Dock="Top" Margin="0,0,0,14">
@@ -126,6 +158,9 @@ public static class Pc {
         <Button x:Name="ShowAll" Content="All"/>
         <Button x:Name="ShowOpen" Content="Not done" Margin="8,0,0,0"/>
         <Button x:Name="ShowDone" Content="Done" Margin="8,0,0,0"/>
+        <TextBlock Text="Make" Foreground="#A3ACBD" VerticalAlignment="Center" Margin="22,0,0,0"/>
+        <CheckBox x:Name="Malayalam" Content="Malayalam (Power Naadu)" IsChecked="True" Style="{StaticResource Language}" ToolTip="Show and make the Malayalam videos"/>
+        <CheckBox x:Name="English" Content="English (BloxTales)" IsChecked="True" Style="{StaticResource Language}" ToolTip="Show and make the English videos"/>
       </StackPanel>
     </DockPanel>
     <Border DockPanel.Dock="Bottom" Background="#1D222D" CornerRadius="8" Padding="16" Margin="0,14,0,0">
@@ -143,6 +178,15 @@ public static class Pc {
     </Border>
     <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
       <ItemsControl x:Name="Rows" Focusable="False">
+        <ItemsControl.GroupStyle>
+          <GroupStyle>
+            <GroupStyle.HeaderTemplate>
+              <DataTemplate>
+                <TextBlock Text="{Binding Name}" Foreground="#F2F4F8" FontWeight="SemiBold" FontSize="15" Margin="2,8,0,6"/>
+              </DataTemplate>
+            </GroupStyle.HeaderTemplate>
+          </GroupStyle>
+        </ItemsControl.GroupStyle>
         <ItemsControl.ItemTemplate>
           <DataTemplate>
             <Grid Margin="0,0,0,8">
@@ -162,7 +206,7 @@ public static class Pc {
                     <TextBlock Text="{Binding Mark}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                   </Border>
                   <StackPanel Grid.Column="1" Margin="14,0" VerticalAlignment="Center">
-                    <TextBlock Text="{Binding Name}" Foreground="#F2F4F8" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock Text="{Binding Channel}" Foreground="#F2F4F8" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
                     <TextBlock Text="{Binding Title}" Foreground="#A3ACBD" TextTrimming="CharacterEllipsis"/>
                     <TextBlock Text="{Binding Detail}" Foreground="#A3ACBD" TextWrapping="Wrap" FontSize="12.5">
                       <TextBlock.Style><Style TargetType="TextBlock"><Style.Triggers>
@@ -185,7 +229,7 @@ public static class Pc {
 '@
 $window = [Windows.Markup.XamlReader]::Load((New-Object Xml.XmlNodeReader $xaml))
 $ui = @{}
-foreach ($name in 'Update', 'AllNew', 'Refresh', 'Count', 'Sort', 'ShowAll', 'ShowOpen', 'ShowDone', 'Rows', 'Now', 'Bar', 'Note', 'Start', 'Stop') { $ui[$name] = $window.FindName($name) }
+foreach ($name in 'Update', 'AllNew', 'Refresh', 'Count', 'Sort', 'ShowAll', 'ShowOpen', 'ShowDone', 'Malayalam', 'English', 'Rows', 'Now', 'Bar', 'Note', 'Start', 'Stop') { $ui[$name] = $window.FindName($name) }
 
 $rows = New-Object 'Collections.ObjectModel.ObservableCollection[Story]'
 $view = [Windows.Data.CollectionViewSource]::GetDefaultView($rows)
@@ -193,8 +237,9 @@ $ui.Rows.ItemsSource = $view
 $show = @{ What = 'ShowAll'; Latest = $true }
 $view.Filter = [Predicate[object]] {
     param($story)
-    $show.What -eq 'ShowAll' -or $story.Done -eq ($show.What -eq 'ShowDone')
+    $ui[$story.Language].IsChecked -and ($show.What -eq 'ShowAll' -or $story.Done -eq ($show.What -eq 'ShowDone'))
 }
+$view.GroupDescriptions.Add((New-Object Windows.Data.PropertyGroupDescription 'Base'))
 $colors = @{ new = '#F5B83D'; ready = '#5CCB8A'; bad = '#FF8088'; busy = '#6FB6FF'; quiet = '#A3ACBD' }
 # What runs now: program, story, log, and how each story of this round ended (name -> made or not)
 $run = @{ On = $false; Program = $null; Story = $null; Log = ''; From = $null; Results = @{}; Had = $false }
@@ -219,7 +264,8 @@ function Update-View {
     $way = if ($show.Latest) { 'Descending' } else { 'Ascending' }
     $view.SortDescriptions.Clear()
     # Stories that came together are sorted by their number
-    foreach ($by in 'Added', 'Name') { $view.SortDescriptions.Add((New-Object ComponentModel.SortDescription $by, $way)) }
+    foreach ($by in 'Added', 'Base') { $view.SortDescriptions.Add((New-Object ComponentModel.SortDescription $by, $way)) }
+    $view.SortDescriptions.Add((New-Object ComponentModel.SortDescription 'Language', 'Descending')) # Malayalam, then English
     $view.Refresh()
 }
 
@@ -242,7 +288,7 @@ function Update-Order {
     foreach ($story in @($rows | Where-Object { $_.Order -gt 0 } | Sort-Object Order)) { $place++; $story.Order = $place }
     if (-not $run.On) {
         $ui.Start.IsEnabled = $place -gt 0
-        $ui.Start.Content = if ($place -gt 1) { "Start $place stories" } else { 'Start' }
+        $ui.Start.Content = if ($place -gt 1) { "Start $place videos" } else { 'Start' }
     }
 }
 
@@ -251,6 +297,13 @@ function Switch-Story($Story) {
         $Story.Order = if ($Story.Order -gt 0) { 0 } else { 1000 }
         Update-Order
     }
+}
+
+# What is not ticked is not made, so nothing hidden stays in the queue
+function Set-Language {
+    foreach ($story in $rows) { if (-not $ui[$story.Language].IsChecked -and $story.Still) { $story.Order = 0 } }
+    Update-Order
+    $view.Refresh()
 }
 
 function Update-List {
@@ -281,7 +334,10 @@ function Update-List {
             }
             default { Set-State $story 'Not complete' 'bad' "$($item.missing) is missing. Press Update."; $story.Free = $false }
         }
-        $story.Added = $item.added
+        $story.Base = $item.story
+        $story.Language = if ($item.language -eq 'en') { 'English' } else { 'Malayalam' }
+        # A new language brings an older story back to the top
+        $story.Added = ($found | Where-Object { $_.story -eq $item.story } | Measure-Object added -Maximum).Maximum
         $rows.Add($story)
     }
     Update-View
@@ -318,7 +374,7 @@ function Update-Progress {
     $log = Read-Log $run.Log
     $waiting = @($rows | Where-Object { $_.Order -gt 0 }).Count - 1
     $after = if ($waiting -gt 0) { ", then $waiting more" } else { '' }
-    $ui.Now.Text = "$($story.Name)$after"
+    $ui.Now.Text = "$($story.Base), $($story.Language)$after"
     $step = [regex]::Matches($log, '(?m)^@step (\d+) (\d+) (.*?)\r?$') | Select-Object -Last 1
     if (-not $step) { return }
     $bar = [regex]::Matches($log.Substring($step.Index), '(?m)^@bar (\d+) (.*?)\r?$') | Select-Object -Last 1
@@ -404,7 +460,7 @@ $pullTimer = New-Object Windows.Threading.DispatcherTimer
 $pullTimer.Interval = [TimeSpan]::FromMilliseconds(300)
 
 function Set-Updating($On) {
-    foreach ($name in 'Update', 'AllNew', 'Refresh', 'Rows', 'Start') { $ui[$name].IsEnabled = -not $On }
+    foreach ($name in 'Update', 'AllNew', 'Refresh', 'Rows', 'Malayalam', 'English', 'Start') { $ui[$name].IsEnabled = -not $On }
     if ($On) { $pullTimer.Start() } else { $pullTimer.Stop(); $pull.Program = $null; Update-Order }
 }
 
@@ -492,6 +548,7 @@ $ui.Sort.Add_Click({ Invoke-Safely { $show.Latest = -not $show.Latest; Update-Vi
 foreach ($name in 'ShowAll', 'ShowOpen', 'ShowDone') {
     $ui[$name].Add_Click({ param($button) Invoke-Safely { $show.What = $button.Name; Update-View } })
 }
+foreach ($name in 'Malayalam', 'English') { $ui[$name].Add_Click({ Invoke-Safely { Set-Language } }) }
 $ui.Refresh.Add_Click({ Invoke-Safely { Update-List } })
 $ui.Start.Add_Click({ Invoke-Safely { $run.Results = @{}; Set-Running $true; Start-Next } })
 $ui.Stop.Add_Click({ Invoke-Safely {

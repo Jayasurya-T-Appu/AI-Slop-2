@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { Euler, InstancedMesh, Matrix4, MeshStandardMaterial, Quaternion, Vector3 } from "three";
 import type { Vec3 } from "../components/Block";
 import { box, merge, type Parts, Solid } from "../components/solid";
 
@@ -7,7 +8,7 @@ import { box, merge, type Parts, Solid } from "../components/solid";
  * so that a crowd stays quick to draw. Do not use them close to the camera.
  */
 type Kind = "man" | "tee" | "sari" | "churidar" | "student" | "police";
-type Person = {
+export type Person = {
   kind: Kind;
   /** Main color, second color, skin */
   colors: [string, string, string];
@@ -17,8 +18,16 @@ type Person = {
   turn?: number;
   /** Walks along x with this speed. Below 0 he goes to the left. */
   walk?: number;
+  /** Walks along z with this speed, from where he stands */
+  stroll?: number;
   /** Moves his hands while talking */
   chat?: boolean;
+  /** Holds up a phone to film */
+  film?: boolean;
+  /** Directs a crowd: one hand says stop, the other waves people on */
+  direct?: boolean;
+  /** Red Christmas cap */
+  hat?: boolean;
   size?: number;
 };
 
@@ -27,7 +36,7 @@ const INK = "#2b2024";
 const HIP = 1.15;
 const SHOULDER = 2.4;
 
-const buildPerson = ({ kind, colors: [main, second, skin] }: Person) => {
+const buildPerson = ({ kind, hat, colors: [main, second, skin] }: Person) => {
   const woman = kind === "sari" || kind === "churidar";
   const police = kind === "police";
   const body: Parts = [
@@ -49,6 +58,13 @@ const buildPerson = ({ kind, colors: [main, second, skin] }: Person) => {
     box([1.82, 1.05, 0.34], HAIR, [0, 3.85, -0.72], undefined, 0.12),
     ...[-1, 1].map((s) => box([0.16, 0.7, 0.95], HAIR, [s * 0.87, 3.95, -0.3])),
   ];
+  if (hat)
+    body.push(
+      box([2, 0.42, 1.9], "#ffffff", [0, 4.42, 0], undefined, 0.18),
+      box([1.6, 0.7, 1.5], "#e0212e", [0, 4.85, -0.05], undefined, 0.25),
+      box([1.1, 0.6, 1.1], "#e0212e", [0.25, 5.3, -0.1], [0, 0, -0.35], 0.22),
+      box([0.5, 0.5, 0.5], "#ffffff", [0.85, 5.4, -0.1], undefined, 0.2),
+    );
   if (woman)
     body.push(
       box([1.5, 0.3, 0.2], HAIR, [0, 4.15, 0.76]),
@@ -104,23 +120,30 @@ const buildPerson = ({ kind, colors: [main, second, skin] }: Person) => {
   return { body: merge(body), leg, left: arm(1), right: arm(-1) };
 };
 
+/** Arms of a policeman who directs a crowd */
+const directing = (t: number, i: number): { left: Vec3; right: Vec3 } => ({
+  left: [-0.25, 0, 1.45 + Math.sin(t * 5.5 + i) * 0.45],
+  right: [-1.75 + Math.sin(t * 1.1 + i) * 0.12, 0, -0.1],
+});
+
 const wrap = (x: number, half: number) =>
   ((((x + half) % (half * 2)) + half * 2) % (half * 2)) - half;
 
 /** One person of the crowd, also for other places */
 export const Townsperson = ({ person, index, t }: { person: Person; index: number; t: number }) => {
   const parts = useMemo(() => buildPerson(person), [person]);
-  const { walk = 0, chat, x, z, turn = 0, size = 1 } = person;
-  const step = walk ? Math.sin(t * Math.abs(walk) * 2.3 + index * 1.7) : 0;
+  const { walk = 0, stroll = 0, chat, film, direct, x, z, turn = 0, size = 1 } = person;
+  const speed = Math.abs(walk || stroll);
+  const step = speed ? Math.sin(t * speed * 2.3 + index * 1.7) : 0;
   const idle = Math.sin(t * 1.4 + index * 2.1);
   const talk = chat ? Math.max(0, Math.sin(t * 2.2 + index * Math.PI)) : 0;
   const px = walk ? wrap(x + walk * t, 62) : x;
-  const facing = walk ? (Math.sign(walk) * Math.PI) / 2 : turn;
+  const facing = walk ? (Math.sign(walk) * Math.PI) / 2 : stroll < 0 ? Math.PI : stroll ? 0 : turn;
   const swing = person.kind === "sari" ? 0.25 : 0.6;
   return (
     <group
-      position={[px, walk ? Math.abs(step) * 0.08 : 0, z]}
-      rotation={[0, facing + (walk ? 0 : idle * 0.06), walk ? step * 0.03 : 0]}
+      position={[px, speed ? Math.abs(step) * 0.08 : 0, z + stroll * t]}
+      rotation={[0, facing + (speed ? 0 : idle * 0.06), speed ? step * 0.03 : 0]}
       scale={size}
     >
       <Solid geometry={parts.body} />
@@ -131,14 +154,115 @@ export const Townsperson = ({ person, index, t }: { person: Person; index: numbe
       ))}
       <group
         position={[0.76, SHOULDER, 0]}
-        rotation={[-step * 0.5 - talk * 1.1, 0, 0.1 + talk * 0.2]}
+        rotation={
+          film
+            ? [-2.1, 0, -0.35]
+            : direct
+              ? directing(t, index).left
+              : [-step * 0.5 - talk * 1.1, 0, 0.1 + talk * 0.2]
+        }
       >
         <Solid geometry={parts.left} />
       </group>
-      <group position={[-0.76, SHOULDER, 0]} rotation={[step * 0.5 - talk * 0.4, 0, -0.1]}>
+      <group
+        position={[-0.76, SHOULDER, 0]}
+        rotation={
+          film
+            ? [-2.1, 0, 0.35]
+            : direct
+              ? directing(t, index).right
+              : [step * 0.5 - talk * 0.4, 0, -0.1]
+        }
+      >
         <Solid geometry={parts.right} />
       </group>
+      {film ? (
+        <group position={[0, 3.1, 1.35]}>
+          <mesh>
+            <boxGeometry args={[1.3, 0.75, 0.1]} />
+            <meshStandardMaterial color="#17181f" />
+          </mesh>
+          <mesh position={[0, 0, -0.06]} rotation={[0, Math.PI, 0]}>
+            <planeGeometry args={[1.18, 0.63]} />
+            <meshBasicMaterial color="#8fc8ff" />
+          </mesh>
+        </group>
+      ) : null}
     </group>
+  );
+};
+
+type CrowdPerson = Person & { y?: number };
+const crowdMaterial = new MeshStandardMaterial({ vertexColors: true, roughness: 0.8 });
+/** Hundreds of people for a view from above. People with the same clothes are drawn together. */
+export const Crowd = ({ people, t }: { people: CrowdPerson[]; t: number }) => {
+  const groups = useMemo(() => {
+    const looks = new Map<string, { person: CrowdPerson; i: number }[]>();
+    people.forEach((person, i) => {
+      const key = `${person.kind}${person.colors}${!!person.hat}`;
+      looks.set(key, [...(looks.get(key) ?? []), { person, i }]);
+    });
+    return [...looks.values()].map((list) => {
+      const { body, leg, left, right } = buildPerson(list[0].person);
+      const make = (g: typeof body, n: number) => {
+        const mesh = new InstancedMesh(g, crowdMaterial, n);
+        mesh.frustumCulled = false;
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        return mesh;
+      };
+      const n = list.length;
+      return {
+        list,
+        body: make(body, n),
+        legs: make(leg, n * 2),
+        left: make(left, n),
+        right: make(right, n),
+      };
+    });
+  }, [people]);
+  const [root, limb, turn, euler] = [new Matrix4(), new Matrix4(), new Quaternion(), new Euler()];
+  const one = new Vector3(1, 1, 1);
+  for (const { list, body, legs, left, right } of groups) {
+    list.forEach(({ person, i }, n) => {
+      const { stroll = 0, chat, film, direct, x, y = 0, z, size = 1 } = person;
+      const speed = Math.abs(stroll);
+      const step = speed ? Math.sin(t * speed * 2.3 + i * 1.7) : 0;
+      const talk = chat ? Math.max(0, Math.sin(t * 2.6 + i * 2.3)) : 0;
+      const hop = speed ? Math.abs(step) * 0.08 : Math.abs(Math.sin(t * 2.2 + i)) * 0.05;
+      const facing = stroll < 0 ? Math.PI : stroll ? 0 : (person.turn ?? 0);
+      turn.setFromEuler(euler.set(0, facing + Math.sin(t * 1.4 + i * 2.1) * 0.1, step * 0.03));
+      root.compose(new Vector3(x, y + hop, z + stroll * t), turn, new Vector3(size, size, size));
+      body.setMatrixAt(n, root);
+      const signal = direct ? directing(t, i) : undefined;
+      const put = (
+        mesh: InstancedMesh,
+        k: number,
+        at: [number, number, number],
+        rx: number,
+        rz: number,
+      ) => {
+        turn.setFromEuler(euler.set(rx, 0, rz));
+        limb.compose(new Vector3(...at), turn, one).premultiply(root);
+        mesh.setMatrixAt(k, limb);
+      };
+      put(legs, n * 2, [-0.36, HIP, 0], -step * 0.5, 0);
+      put(legs, n * 2 + 1, [0.36, HIP, 0], step * 0.5, 0);
+      const [lx, , lz] =
+        signal?.left ?? (film ? [-2.1, 0, -0.35] : [-step * 0.5 - talk * 1.4, 0, 0.1]);
+      const [rx, , rz] =
+        signal?.right ?? (film ? [-2.1, 0, 0.35] : [step * 0.5 - talk * 0.4, 0, -0.1]);
+      put(left, n, [0.76, SHOULDER, 0], lx, lz);
+      put(right, n, [-0.76, SHOULDER, 0], rx, rz);
+    });
+    for (const mesh of [body, legs, left, right]) mesh.instanceMatrix.needsUpdate = true;
+  }
+  return (
+    <>
+      {groups.flatMap(({ body, legs, left, right }, g) =>
+        [body, legs, left, right].map((mesh, k) => <primitive key={`${g}-${k}`} object={mesh} />),
+      )}
+    </>
   );
 };
 

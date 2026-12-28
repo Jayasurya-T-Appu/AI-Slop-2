@@ -220,11 +220,14 @@ def make_voice(story, folder, work, redo=False, saved=False):
     talk, refs, last, people = cfg.get("style") == "talk", {}, {}, story.get("characters", {})
     if not all(ready.values()):
         ours = ROOT / "assets" / "narrator" / "talker.wav"  # "narrator": "blox-machan" in "voice" = the same voice on every PC
-        who, words = (ours, TALK_SAMPLE) if talk and cfg.get("narrator") == "blox-machan" and ours.is_file() else storyteller(folder, engine, talk)
+        cast = ROOT / "assets" / "voices" / str(cfg.get("cast", "-"))  # "cast": "bloxtales" in "voice" = a voice of its own for everyone, the same on every PC
+        if (cast / "narrator.wav").is_file(): who, words = cast / "narrator.wav", (cast / "narrator.txt").read_text(encoding="utf-8").strip()
+        elif cfg.get("cast"): raise SystemExit(f"There are no voices called {cfg['cast']} in sound/assets/voices.")
+        else: who, words = (ours, TALK_SAMPLE) if talk and cfg.get("narrator") == "blox-machan" and ours.is_file() else storyteller(folder, engine, talk)
         tag = hashlib.sha256(who.read_bytes()).hexdigest()
     for i, line in enumerate(story["lines"], 1):
         by = line.get("by", ""); by = by if isinstance(by, str) else "+".join(by); shift = float(people.get(by, {}).get("voice", 0))  # semitones: other people sound like someone else
-        own = next((p for d in (folder / "voice", NARRATOR) if by and "+" not in by for p in d.glob(by + ".*") if p.suffix.lower() in SOUNDS), None)  # a recording just for this person
+        own = next((p for d in ((folder / "voice", ROOT / "assets" / "voices" / cfg["cast"]) if cfg.get("cast") else (folder / "voice", NARRATOR)) if by and "+" not in by for p in d.glob(by + ".*") if p.suffix.lower() in SOUNDS), None)  # a recording just for this person
         me, me_words, me_tag = (own, own.with_suffix(".txt").read_text(encoding="utf-8-sig").strip() if own.with_suffix(".txt").is_file() else None, hashlib.sha256(own.read_bytes()).hexdigest()) if own else (who, words, tag) if not ready[i] else (None, None, None)
         if own: shift = 0.0
         key = (by if own else "", shift)
@@ -1164,7 +1167,7 @@ def srt(lines, timing, key):
 
 
 def save_subtitles(story, timing, folder):
-    for key, name in (("en", "english"), ("text", "malayalam")): (folder / f"{folder.name}-{name}.srt").write_text(srt(story["lines"], timing, key), encoding="utf-8")
+    for key, name in (("text", "english"),) if story.get("language") == "en" else (("en", "english"), ("text", "malayalam")): (folder / f"{folder.name}-{name}.srt").write_text(srt(story["lines"], timing, key), encoding="utf-8")
 
 
 def subtitles_only(a):

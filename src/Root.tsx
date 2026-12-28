@@ -1,3 +1,6 @@
+import { ChannelBanner, ChannelProfile } from "./videos/ChannelArt";
+import { FLIGHT_SECONDS } from "./sets/festivalFlight";
+import { KanakakkunnuDrone, KanakakkunnuView } from "./videos/KanakakkunnuView";
 import { AmmaHouseView } from "./videos/AmmaHouseView";
 import { TeaShopPeople } from "./videos/TeaShopPeople";
 import { TeaShopView } from "./videos/TeaShopView";
@@ -206,11 +209,42 @@ export const Root = () => (
       defaultProps={{ scene: "sip" as "sip" | "together" }}
     />
     <Still
+      id="ChannelBanner"
+      component={ChannelBanner}
+      width={2560}
+      height={1440}
+      defaultProps={{ name: "", line: "" }}
+    />
+    <Still
+      id="ChannelProfile"
+      component={ChannelProfile}
+      width={1080}
+      height={1080}
+      defaultProps={{ who: "hero" }}
+    />
+    <Still
       id="AmmaHouse"
       component={AmmaHouseView}
       width={1080}
       height={1920}
       defaultProps={{ mood: 0, view: "room" }}
+    />
+    <Composition
+      id="KanakakkunnuDrone"
+      component={KanakakkunnuDrone}
+      width={1080}
+      height={1920}
+      fps={FPS}
+      durationInFrames={Math.round(FLIGHT_SECONDS * FPS)}
+    />
+    <Composition
+      id="Kanakakkunnu"
+      component={KanakakkunnuView}
+      width={1080}
+      height={1920}
+      fps={FPS}
+      durationInFrames={4 * FPS}
+      defaultProps={{ spot: "gate", cast: false }}
     />
     <Composition
       id="TeaShop"

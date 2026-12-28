@@ -60,7 +60,11 @@ Remotion renders React to video; Three.js (via `@remotion/three` and React Three
 
 - `<TeaShop mood front tea phones board />` (`src/sets/TeaShop.tsx`), with `<Stage {...teaShopStage(mood)}>` and `<CameraRig far={420}>`: Kerala tea shop, from cold and gray (`mood` 0) to rain with warm lamps (1). Preview it with the `TeaShop` and `TeaShopPeople` compositions.
 
-- `<AmmaHouse mood lid tin contents shirt biscuits />` (`src/sets/AmmaHouse.tsx`), with `<Stage {...ammaHouseStage(mood)}>` and `<CameraRig far={420}>`: living room of an old Kerala house at night, from moonlight (`mood` 0) to warm lamps (1). Preview it with the `AmmaHouse` still (`view`: `room` `tin` `inside` `pot` `person`).
+- `<AmmaHouse mood lid tin contents shirt biscuits />` (`src/sets/AmmaHouse.tsx`), with `<Stage {...ammaHouseStage(mood)}>` and `<CameraRig far={420}>`: living room of an old Kerala house, or with `style="cosy"` of the BloxTales family (`CosyHouse.tsx`, window, door and table in the same places), at night, from moonlight (`mood` 0) to warm lamps (1). Preview it with the `AmmaHouse` still (`view`: `room` `tin` `inside` `pot` `person`).
+
+- `<Kanakakkunnu spot="gate" | "ticket" | "crab" | "sea" | "food" | "palace" | "santa" people />` (`src/sets/Kanakakkunnu.tsx`), with `<Stage {...FESTIVAL_STAGE}>` and `<CameraRig far={600}>`: the festival of lights Varnolsavam 2026 in Thiruvananthapuram at night. Its lamps and glowing cloth animals are in `src/components/lights.tsx` (`Lamps`, `lampLine`, `lampSkin`, `Lantern`). Preview it with the `Kanakakkunnu` composition (`spot`, also `world`; `cast`). The look `appuSwim` has a swim ring and goggles. `everybody` is for views from above: it adds hundreds of people (`Crowd` in `Townsfolk.tsx`, drawn together), more stalls and balloons. The drone flight through it all is the composition `KanakakkunnuDrone` (`festivalFlight.ts`). In `shots.json` it is the place `kanakakkunnu`; `stories/15-varnolsavam/` is the example. Police with barriers (`POLICE`, `PATROL`) stand in every spot.
+
+- `<Suburb />` (`src/sets/Suburb.tsx`), with `<Stage {...SUBURB_STAGE}>` and `<CameraRig far={420}>`: street with colorful houses and a city behind it, for BloxTales, the English channel for the whole world. Its people are the looks `hero` (main boy), `zoe`, `leo`, `mom`, `cop`, `robber`, `grandma`: never the Kerala people or places. Banner and profile picture: `ChannelBanner` and `ChannelProfile` (`src/videos/ChannelArt.tsx`).
 
 ## Reference look (close shots)
 
@@ -98,6 +102,7 @@ Remotion renders React to video; Three.js (via `@remotion/three` and React Three
 2. `story-video`: finished sound to shots, cover and post texts.
 3. Each story is one folder, `stories/<name>/`. A friend pulls it and double-clicks its `MAKE VIDEO.bat` (`scripts/make-video.mjs`), which makes the voices, the cover (`scripts/cover_art.py`) and the video in that folder. `public/stories/` is a copy made by `scripts/sync-stories.mjs`: never edit it.
    `3 - MAKE MANY VIDEOS.bat` opens a window (`scripts/bulk.ps1`, WPF in Windows PowerShell, ASCII only) that runs `make-video.mjs <name> --app` for one story after another and reads its `@step`, `@bar` and `@warn` lines. A story is done when its .mp4 exists, or as `sound/marked.txt` says (set by hand in the window, not in git). A later edit of the story does not undo that. A story made on the writer's PC is not sent: list it in `stories/made-elsewhere.json` (the window then shows it as done) and in `.gitignore`.
+   Two channels: `stories/<name>/` is Malayalam (Power Naadu), `stories/<name>-en/` is English (BloxTales), each a complete story folder with its own video and done mark. The window has a tick box for each language.
 4. Shots of such a story use `line` and `at`, never `start`: voice lengths differ a little between PCs.
 5. Models are in `models/audio` (Higgs TTS 3) and `models/image` (FLUX.2 klein), put there by `1 - SETUP (once).bat` and not in git. `sound/local.json` says what this PC uses. Every download in `setup/` has a fixed version and a checksum: keep it so.
 

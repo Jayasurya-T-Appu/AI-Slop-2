@@ -24,12 +24,14 @@ export const AmmaHouseView = ({
   look: who,
   action = "idle",
   face = "happy",
+  style,
 }: {
   mood?: number;
   view?: string;
   look?: LookName;
   action?: ActionName;
   face?: Expression;
+  style?: "kerala" | "cosy";
 }) => {
   const { from, look, fov } = VIEWS[view];
   const distance = Math.hypot(...from.map((v, i) => v - look[i]));
@@ -57,6 +59,7 @@ export const AmmaHouseView = ({
           </group>
         ) : null}
         <AmmaHouse
+          style={style}
           mood={mood}
           lid={0}
           contents={view === "inside"}

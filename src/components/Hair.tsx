@@ -464,6 +464,45 @@ const Bun = () => {
   );
 };
 
+/** Two big round puffs of small curls, with a band around each */
+const Puffs = () => {
+  const { hair, hairLight, coat } = useLook().colors;
+  return (
+    <>
+      <Crop low />
+      <Block size={[2.18, 0.5, 2.02]} color={hair} position={[0, 1.93, 0]} radius={0.22} />
+      <Tufts
+        list={[-0.8, -0.48, -0.16, 0.16, 0.48, 0.8].map((x, i) => ({
+          at: [x, 1.78 - (i % 2) * 0.06, 0.96],
+          size: [0.38, 0.34, 0.24],
+          radius: 0.14,
+        }))}
+      />
+      {SIDES.map((s) => (
+        <group key={s} position={[s * 0.98, 2.42, -0.1]} rotation={[0, 0, s * -0.6]}>
+          <Block size={[0.7, 0.2, 0.7]} color={coat} position={[0, -0.26, 0]} radius={0.09} />
+          <Block size={[1.05, 0.9, 1.05]} color={hair} position={[0, 0.34, 0]} radius={0.4} />
+          {new Array(26).fill(0).map((_, i) => {
+            const up = 1 - (i / 25) * 1.6;
+            const a = i * 2.4;
+            const flat = Math.sqrt(Math.max(0, 1 - up * up));
+            return (
+              <Block
+                key={i}
+                size={[0.38, 0.36, 0.38]}
+                color={i % 2 ? hairLight : hair}
+                position={[Math.cos(a) * flat * 0.55, 0.36 + up * 0.48, Math.sin(a) * flat * 0.55]}
+                rotation={[a, i, 0]}
+                radius={0.14}
+              />
+            );
+          })}
+        </group>
+      ))}
+    </>
+  );
+};
+
 /** Straight wet strands stuck to the head. */
 const Wet = () => (
   <>
@@ -581,6 +620,7 @@ export const Hair = () => {
       {outfit === "sari" ? (
         <Block size={[0.15, 0.15, 0.05]} color="#c8242c" position={[0, 1.5, 0.93]} radius={0.06} />
       ) : null}
+      {hair === "puffs" ? <Puffs /> : null}
       {hair === "wet" ? <Wet /> : null}
       {hair === "helmet" ? <Helmet /> : null}
       {hair === "topHat" || hair === "wideHat" ? (

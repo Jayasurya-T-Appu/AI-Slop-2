@@ -23,6 +23,10 @@ The owner approved this sound on 28 December 2026: natural pauses, even loudness
 - No speaker names? One narrator. Unclear who speaks? Ask one question.
 - A script of the user that is over 55 seconds: say so, and offer a shorter version or two parts.
 
+### English stories, for BloxTales
+
+The folder name ends in `-en`, and `story.json` has `"language": "en"` and `"voice": {"style": "talk", "seed": 7, "tempo": 1.0, "flow": "natural", "cast": "bloxtales"}`, without `narrator`. Every person then has a voice of their own from `sound/assets/voices/bloxtales/`: a line with `"by": "max"` uses `max.wav`, a line without `by` uses `narrator.wav`. Use these names in `characters`, with `"voice": 0`. Write plain, everyday English that people everywhere know, with no Kerala words. Lines need no `en`.
+
 ## 2. Direct it
 
 Read `references/directing.md`. Then decide the curve of the story, the feeling of each line, the tune, the sounds and the silences.

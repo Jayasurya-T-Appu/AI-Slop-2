@@ -391,6 +391,40 @@ export const ACTIONS = {
       leftElbow: [-0.8, 0, 0],
     };
   },
+  /** Films himself: the right arm reaches to the camera, the left hand talks */
+  selfie: (m: Moment): Pose => ({
+    ...idle(m),
+    lean: 0.06 + m.beat * m.speech * 0.03,
+    headTilt: 0.12 + Math.sin(m.t * 2.1) * 0.04,
+    headNod: m.beat * m.speech * 0.08,
+    twist: 0.22,
+    rightArm: [-1.62 + Math.sin(m.t * 2.7) * 0.03, 0, -0.32],
+    leftArm: [-0.35 - m.beat * m.speech * 0.5, 0, 0.3],
+    leftElbow: [-1.1 - m.beat * m.speech * 0.3, 0, 0],
+  }),
+  /** Hand beside the mouth, bent forward, for a secret */
+  whisper: (m: Moment): Pose => ({
+    ...idle(m),
+    lean: 0.14,
+    headTilt: 0.1 + Math.sin(m.t * 1.6) * 0.04,
+    headNod: 0.04 + m.beat * m.speech * 0.05,
+    leftArm: [-1.75, 0, -0.12],
+    leftElbow: [-1.25, 0, -0.2],
+  }),
+  /** Legs run, but somebody holds on to him: he stays where he is */
+  runHeld: ({ t }: Moment): Pose => ({
+    ...MOVES.run(t * 1.25),
+    leftArm: [-1.5 + Math.sin(t * 17) * 0.25, 0, 0.35],
+    rightArm: [-1.5 - Math.sin(t * 17) * 0.25, 0, -0.35],
+  }),
+  /** One arm straight forward, holding on to something, the other hand on the hip */
+  grab: (m: Moment): Pose => ({
+    ...idle(m),
+    lean: -0.08 + Math.sin(m.t * 9) * 0.015,
+    rightArm: [-1.2, 0, 0.12],
+    leftArm: [-0.1, 0, 0.75],
+    leftElbow: [0, 0, -1.5],
+  }),
   /** Holds something up in the right hand */
   hold: (m: Moment): Pose => ({
     ...idle(m),
@@ -418,6 +452,7 @@ export const FACE_FROM_ACTION: Partial<Record<ActionName, string>> = {
   shiver: "scared",
   laugh: "laughing",
   run: "laughing",
+  runHeld: "scared",
   brace: "scared",
   thrown: "surprised",
   hide: "scared",
