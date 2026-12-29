@@ -1,6 +1,6 @@
 ---
 name: story-video
-description: Turns a script, with or without a voice recording, into a finished 3D block-character video (school hallway or village, acting, sound effects, big word-by-word captions, a new shot on almost every sentence), with a painted cover image and the titles and descriptions for Instagram and YouTube. Use this whenever the user gives a script, story or narration together with a voice or audio file, says "make a video from this", "here is the script and the voice", "new episode", wants a cover, thumbnail, caption, title or hashtags for a story, or asks to change shots, acting, sounds or captions in a story video made earlier, even if they do not name the skill.
+description: Turns a script, with or without a voice recording, into a finished 3D block-character video (Kerala places, school hallway, village, festivals; acting, sound effects, big word-by-word captions, a new shot on almost every sentence), with a painted cover image and the titles and descriptions for Instagram and YouTube. Use this whenever the user gives a script, story or narration together with a voice or audio file, says "make a video from this", "here is the script and the voice", "new episode", wants a cover, thumbnail, caption, title or hashtags for a story, asks for a story "like the tea shop one" or about a festival or event, or asks to change shots, acting, sounds or captions in a story video made earlier, even if they do not name the skill.
 ---
 
 # Story video
@@ -12,7 +12,8 @@ Run everything from the project folder. `PY` below means `.venv-captions/Scripts
 ## Where the sound comes from
 
 - **Only a script:** use the skill `voice-and-sound` first. It makes voices, music, effects and silences in one file, and writes the plan draft. Then start here at step 3.
-- **A finished recording:** start at step 1.
+- **A recording of a script that Claude wrote** (the usual way now, made by the user in Google AI Studio): the skill `voice-and-sound`, section "The user makes the voice", then step 3 here.
+- **Any other finished recording:** start at step 1.
 
 A sound from `voice-and-sound` is marked `"mixed": true` in `public/voice/made/<name>.json`. The video then adds no footsteps, rain or other effects, because they would play twice, and `sounds` in the plan is refused. To add a sound, change `stories/<name>/story.json` and run `PY sound <name>` again: finished voices are kept. Its output lists the time of each effect, so put the picture on it (a door opens when `creak` sounds). In a `storm` shot, each `thunder` flashes lightning by itself.
 
@@ -76,7 +77,7 @@ The end of the folder name decides the language: `15-robot` and `15-robot-en` ar
 - **YOUTUBE SHORTS: TITLE**: the surprise first, at most 100 characters.
 - **YOUTUBE SHORTS: DESCRIPTION**: two lines, a line in English, the voice credit, hashtags.
 - **YOUTUBE: TAGS**: separated by commas, at most 500 characters.
-- At most 5 hashtags: two that trend now, one for the language, one for the kind of video, one for the channel. Trends pass, so ask the user when the list is more than a few weeks old. The credit stays exactly as the template has it, because the licence of the voice asks for it.
+- At most 5 hashtags: two that trend now, one for the language, one for the kind of video, one for the channel. Trends pass, so ask the user when the list is more than a few weeks old. The credit names what really made the voice: the line of Boson AI exactly as in the template for the local voice (its licence asks for it), or `AI voices made with Google AI Studio`.
 - Does another part follow? Say so in the caption.
 
 ## The plan
@@ -114,6 +115,7 @@ The end of the folder name decides the language: `15-robot` and `15-robot-en` ar
 - **place** `town` (the series town, Thiruvananthapuram): **spot** `station` (default) `terminal` `board`; camera `sign` with an empty cast reads the rule board, whose words are `rule` at the top of the plan; `"frozen": true` (night only) stops time: everybody turns to ice. A person with `"frozen": true` is ice too. `"people": false` empties the streets. No walking or running there. Looks `unni`, `appu`, `oldMan`, `amma` (sari), `police`; holding `watch`. Giants: `"grow": 4, "far": 12` on a person plus the camera `giant` puts them on the road, with a normal person (`"turn": 2.7`, looking up) in front to show the size; `"grow": [1, 4]` grows during the shot. Without `far`, or in any other camera, the picture zooms out and the size is lost. `stories/03-kallam-parayaruth/` is the example. `group` at the spot `board` hides the writing under the caption: use `sign`. `lookBehind` hides the face in close shots.
 - **place** `outdoors`: **spot** `lane` (default: Kerala houses, red walls, palms) or `beach` (boats, sea) · **place** `room`, spots `home` (Kerala living room with a WiFi router), `hall` (wedding feast) and `bus` (inside a moving bus) · **place** `moon`. `"people": false` empties the lane and the beach. Change the place within a story and between stories: the user does not want every story on the town square. The rule board stays the link.
 - **place** `kanakakkunnu` (festival of lights at night, always `"time": "night"`): **spot** `gate` (default) `ticket` `crab` `sea` `food` `palace` `santa`. Use a `view` and `at` for everybody, as in the tea shop; without `at` people may walk and run. `"drone": [0.6, 8.6]` with an empty cast and the camera `wide` flies over everything, from second to second of a flight of 10 seconds. A stranger in front of the camera: `"people": false` (the police stay). Look `appuSwim` (swim ring, goggles; add `"speakers": { "appu": "appuSwim" }`), actions `selfie` `whisper` `runHeld` (runs, but somebody holds him) `grab`. Example: `stories/15-varnolsavam/`
+- **place** `veliGround` (Fort Kochi with the giant Christmas tree): **spot** `gate` `front` (default) `under` `switch` (board with the plugs) `food` `cricket` (long ago, use `"time": "morning"`), otherwise `"time": "night"`. `"tree": { "lit": [0, 1], "power": 0, "tint": "blue", "flicker": 2.2 }`: `lit` is 0 when left out, so the tree is dark; `power` 0 is a power cut, in which somebody holding the `phone` gets light from it; `flicker` is an electric shock for so many seconds. `"drone": [5.4, 7.6]` as in kanakakkunnu, flight of 9 seconds. Holding `pot` (flower pot, action `hold`). Example: `stories/16-kochi-maram/`
 - More looks: `uncle` (glasses, mundu), `shopMan` (lungi), `conductor` (khaki, bag), `aunty` (pink sari), `unniMustache`. More actions: `eat` `doze` (with the face `sleepy`; not in `close`) `scrub` `crow` (rooster) `dance` `float` (moon). Holding: `tea` `phone` `sock` `broom`. Looks `thief` (mask) and `appuPlaster` (broken leg), actions `sweep` (with the broom) and `hopOnOne`.
 - **time**: `morning` `night`, and everywhere but in the hallway also `storm` (rain; each `thunder` sound also flashes lightning)
 - Village only: **spot** `street` (default) `door` `river` `castle` · **flood** 0 to 1, where 1 is knee-high water in the street and 3.4 is a huge wave (empty cast only) · **house** `purple` (default) `blue` `green` `pink` picks the front door in the `door` spot · **door** 0 closed to 1 open, in the `door` spot. Write `[0, 1]` to change flood or door during the shot. Walking and running work only in the street.
@@ -130,6 +132,10 @@ The end of the folder name decides the language: `15-robot` and `15-robot-en` ar
 - **Keep the story continuous.** The same name is always the same look. Once the lights go out, stay in `night` until something in the story brings the light back.
 - **Put a sound on the word that causes it**, using the printed word times. One or two per shot are enough. Leave quiet moments quiet.
 - **Open strongly**, because viewers decide in the first two seconds, and end on the main character or the whole group.
+
+## Two styles
+
+Before planning a new story or building a new place, read `references/styles.md`. It has the two looks the user approved, with places, light, cameras, jokes and sound: the **tea shop** (one small warm place, film-like, a feeling) and the **festival vlog** (a real event, crowd, thousands of lamps, Unni and Appu).
 
 ## Holding attention
 
@@ -161,10 +167,10 @@ The user approved this style on 28 December 2026 with `13-oru-kodi-chaya` (49 s,
 
 This order worked, because each step is cheap to change and the next one is not:
 
-1. Idea and hook, then only the Malayalam lines, to read and feel. Wait for a yes.
+1. Idea and hook, then the Malayalam lines with feelings, ready to paste. Not the same ending as the last story. Wait for a yes.
 2. A new place: one picture of it first. Few or no people, then the people in it.
 3. `--plan` and a storyboard of every shot (`PY sheet`). Fix, show, wait for a yes.
-4. Voices and video here for a first try of something new; otherwise the friend makes them after the push.
+4. The user makes the voice from the script with a feeling on every line, in Google AI Studio. Build the place meanwhile. Then sound, video, cover and post texts here.
 5. Change only what the user names and keep everything else as it is, also the recordings (see `voice-and-sound`).
 
 Push only when the user says so.

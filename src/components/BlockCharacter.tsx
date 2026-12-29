@@ -190,6 +190,36 @@ export const HELD = {
       ))}
     </group>
   ),
+  /** Flower pot with a tiny plant */
+  pot: () => (
+    <group position={[0, -0.62, 0]} rotation={[1.5, 0, 0]}>
+      <group position={[0, 0.42, 0.2]}>
+        <mesh castShadow>
+          <cylinderGeometry args={[0.56, 0.38, 0.86, 28]} />
+          <meshStandardMaterial color="#c8613a" roughness={0.8} />
+        </mesh>
+        <mesh castShadow position={[0, 0.42, 0]}>
+          <cylinderGeometry args={[0.66, 0.62, 0.24, 28]} />
+          <meshStandardMaterial color="#d8744a" roughness={0.8} />
+        </mesh>
+        <mesh position={[0, 0.51, 0]}>
+          <cylinderGeometry args={[0.56, 0.56, 0.1, 28]} />
+          <meshStandardMaterial color="#4a2f20" roughness={1} />
+        </mesh>
+        <Block size={[0.09, 0.5, 0.09]} color="#4f8f3c" position={[0, 0.78, 0]} radius={0.03} />
+        {([-1, 1] as const).map((s) => (
+          <Block
+            key={s}
+            size={[0.46, 0.1, 0.28]}
+            color="#5cb84a"
+            position={[s * 0.24, 1.05, 0]}
+            rotation={[0, 0, s * 0.5]}
+            radius={0.05}
+          />
+        ))}
+      </group>
+    </group>
+  ),
   package: () => (
     <group position={[0.6, -1.15, -0.1]} scale={0.85}>
       <Block size={[1.5, 1.1, 1.1]} color="#c9945a" radius={0.06} />

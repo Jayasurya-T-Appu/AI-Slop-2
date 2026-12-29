@@ -86,7 +86,7 @@ export class Kit {
 }
 
 /** How bright lit windows and lamps are */
-const LampContext = createContext(1);
+export const LampContext = createContext(1);
 
 export const Built = ({
   build,

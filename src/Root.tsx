@@ -1,6 +1,8 @@
 import { ChannelBanner, ChannelProfile } from "./videos/ChannelArt";
 import { FLIGHT_SECONDS } from "./sets/festivalFlight";
+import { VELI_FLIGHT_SECONDS } from "./sets/veliFlight";
 import { KanakakkunnuDrone, KanakakkunnuView } from "./videos/KanakakkunnuView";
+import { VeliGroundDrone, VeliGroundView } from "./videos/VeliGroundView";
 import { AmmaHouseView } from "./videos/AmmaHouseView";
 import { TeaShopPeople } from "./videos/TeaShopPeople";
 import { TeaShopView } from "./videos/TeaShopView";
@@ -228,6 +230,24 @@ export const Root = () => (
       width={1080}
       height={1920}
       defaultProps={{ mood: 0, view: "room" }}
+    />
+    <Composition
+      id="VeliGroundDrone"
+      component={VeliGroundDrone}
+      width={1080}
+      height={1920}
+      fps={FPS}
+      durationInFrames={Math.round(VELI_FLIGHT_SECONDS * FPS)}
+      defaultProps={{ tint: "gold" as const }}
+    />
+    <Composition
+      id="VeliGround"
+      component={VeliGroundView}
+      width={1080}
+      height={1920}
+      fps={FPS}
+      durationInFrames={4 * FPS}
+      defaultProps={{ spot: "front", cast: false, lit: 1, power: 1, tint: "gold" as const }}
     />
     <Composition
       id="KanakakkunnuDrone"

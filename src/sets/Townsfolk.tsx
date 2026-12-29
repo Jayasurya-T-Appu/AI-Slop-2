@@ -192,7 +192,11 @@ export const Townsperson = ({ person, index, t }: { person: Person; index: numbe
   );
 };
 
-type CrowdPerson = Person & { y?: number };
+type CrowdPerson = Person & {
+  y?: number;
+  /** Walkers stay between these two z: at the end they start again */
+  lane?: [number, number];
+};
 const crowdMaterial = new MeshStandardMaterial({ vertexColors: true, roughness: 0.8 });
 /** Hundreds of people for a view from above. People with the same clothes are drawn together. */
 export const Crowd = ({ people, t }: { people: CrowdPerson[]; t: number }) => {
@@ -232,7 +236,12 @@ export const Crowd = ({ people, t }: { people: CrowdPerson[]; t: number }) => {
       const hop = speed ? Math.abs(step) * 0.08 : Math.abs(Math.sin(t * 2.2 + i)) * 0.05;
       const facing = stroll < 0 ? Math.PI : stroll ? 0 : (person.turn ?? 0);
       turn.setFromEuler(euler.set(0, facing + Math.sin(t * 1.4 + i * 2.1) * 0.1, step * 0.03));
-      root.compose(new Vector3(x, y + hop, z + stroll * t), turn, new Vector3(size, size, size));
+      let ahead = z + stroll * t;
+      if (person.lane) {
+        const [from, to] = person.lane;
+        ahead = from + ((((ahead - from) % (to - from)) + to - from) % (to - from));
+      }
+      root.compose(new Vector3(x, y + hop, ahead), turn, new Vector3(size, size, size));
       body.setMatrixAt(n, root);
       const signal = direct ? directing(t, i) : undefined;
       const put = (

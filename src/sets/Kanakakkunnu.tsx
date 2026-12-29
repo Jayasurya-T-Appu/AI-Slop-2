@@ -62,7 +62,12 @@ const BRICK_WEAR: Wear = { stains: 0.3, ground: 0.25 };
 const PATH_WEAR: Wear = { stains: 0.35, cracks: 0.25 };
 
 /** Moves, turns and scales pieces that were made around the origin */
-const place = (parts: Parts, at: Vec3, turn: Vec3 = [0, 0, 0], size: Vec3 = [1, 1, 1]): Parts => {
+export const place = (
+  parts: Parts,
+  at: Vec3,
+  turn: Vec3 = [0, 0, 0],
+  size: Vec3 = [1, 1, 1],
+): Parts => {
   const m = new Matrix4().compose(
     new Vector3(...at),
     new Quaternion().setFromEuler(new Euler(...turn)),
@@ -70,10 +75,17 @@ const place = (parts: Parts, at: Vec3, turn: Vec3 = [0, 0, 0], size: Vec3 = [1, 
   );
   return parts.map((g) => g.applyMatrix4(m));
 };
-const egg = (size: Vec3, color: string, at: Vec3, turn?: Vec3): Parts =>
+export const egg = (size: Vec3, color: string, at: Vec3, turn?: Vec3): Parts =>
   place([ball(1, color, [0, 0, 0])], at, turn, size);
 /** Round stick between two points */
-const stick = (a: Vec3, b: Vec3, from: number, to: number, color: string, sides = 12): Parts => {
+export const stick = (
+  a: Vec3,
+  b: Vec3,
+  from: number,
+  to: number,
+  color: string,
+  sides = 12,
+): Parts => {
   const way = new Vector3(...b).sub(new Vector3(...a));
   const turn = new Euler().setFromQuaternion(
     new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), way.clone().normalize()),
@@ -88,7 +100,7 @@ const stick = (a: Vec3, b: Vec3, from: number, to: number, color: string, sides 
     ),
   ];
 };
-const path = (points: Vec3[], from: number, to: number, color: string): Parts =>
+export const path = (points: Vec3[], from: number, to: number, color: string): Parts =>
   range(points.length - 1).flatMap((i) => {
     const w = (k: number) => from + ((to - from) * k) / (points.length - 1);
     return [
@@ -251,7 +263,7 @@ const castleLamps = (): Lamp[] => [
 ];
 
 /** Big numbers made of one glowing line */
-const Neon = ({
+export const Neon = ({
   text,
   size: [w, h],
   position,
@@ -752,7 +764,7 @@ const buildFlowers = (kit: Kit) => {
     }
 };
 
-type StallKind = "tickets" | "fish" | "biryani" | "appam" | "craft";
+export type StallKind = "tickets" | "fish" | "biryani" | "appam" | "craft";
 const STALLS: { kind: StallKind; name: string; color: string; at: Vec3; turn: number }[] = [
   { kind: "fish", name: "SEAFOOD", color: "#1f7fd6", at: [7.2, 0, -76], turn: -0.25 },
   { kind: "biryani", name: "BIRYANI", color: "#e2392f", at: [-7.2, 0, -76.5], turn: 0.25 },
@@ -774,7 +786,7 @@ const friedFish = (at: Vec3, turn: Vec3 = [0, 0, 0], size = 1): Parts =>
     turn,
     [size, size, size],
   );
-const stallBuilder = (kind: StallKind, color: string) => (kit: Kit) => {
+export const stallBuilder = (kind: StallKind, color: string) => (kit: Kit) => {
   const [w, top] = [6.2, 2.1];
   kit.add(
     box([w, top, 1.7], color, [0, top / 2, 0.8]),
@@ -1050,7 +1062,7 @@ const treeParts = (): Parts => [
     ),
   ),
 ];
-const star = (at: Vec3, size: number): Parts =>
+export const star = (at: Vec3, size: number): Parts =>
   range(5).flatMap((i) => {
     const a = (i / 5) * Math.PI * 2;
     return stick(
@@ -1062,7 +1074,7 @@ const star = (at: Vec3, size: number): Parts =>
       4,
     );
   });
-const bellParts = (): Parts => [
+export const bellParts = (): Parts => [
   tube([0.55, 1.3, 1.7], "#ffc021", [0, -1.4, 0], undefined, 30),
   ball(0.56, "#ffc021", [0, -0.56, 0]),
   tube([1.32, 1.5, 0.3], "#ffdd6a", [0, -2.3, 0], undefined, 30),
@@ -1151,7 +1163,7 @@ const CROWDS: Record<FestivalSpot, Person[]> = {
 };
 
 const KHAKI: Person["colors"] = ["#c2a26c", "#c2a26c", "#b0754a"];
-const officer = (x: number, z: number, turn = 0, y = 0): Person & { y: number } => ({
+export const officer = (x: number, z: number, turn = 0, y = 0): Person & { y: number } => ({
   kind: "police",
   colors: KHAKI,
   x,
@@ -1183,7 +1195,7 @@ const PATROL = [
   officer(-52, -44, -1),
 ];
 /** Yellow barriers that part the two streams, and hold back the queue at the tickets */
-const barrierParts = (length: number): Parts => [
+export const barrierParts = (length: number): Parts => [
   ...[0.55, 1.45].map((y) => box([length, 0.3, 0.12], "#ffc21f", [0, y, 0], undefined, 0.05)),
   ...range(Math.round(length / 1.2)).map((i) =>
     box([0.4, 0.32, 0.14], "#26222c", [-length / 2 + 0.7 + i * 1.2, 1.45, 0], undefined, 0),
@@ -1205,7 +1217,7 @@ const barriersOnPath = (): Parts =>
   );
 
 /** Clothes of the big crowd. Few looks, because each of them is drawn separately. */
-const LOOKS = range(44).map((i) => ({
+export const LOOKS = range(44).map((i) => ({
   kind: KINDS[i % KINDS.length],
   colors: [
     ...CLOTHES[(i * 5) % CLOTHES.length].slice(0, 2),

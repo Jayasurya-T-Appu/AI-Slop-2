@@ -1,8 +1,9 @@
 import type { Vec3 } from "../components/Block";
 import { FESTIVAL_STAGE } from "./Kanakakkunnu";
 
+export type Flight = { t: number; at: Vec3; to: Vec3 }[];
 /** The drone: seconds, place of the camera, and where it looks. In the world, see `Kanakakkunnu`. */
-const FLIGHT: { t: number; at: Vec3; to: Vec3 }[] = [
+const FLIGHT: Flight = [
   { t: 0, at: [34, 58, 158], to: [-12, 0, -6] },
   { t: 1.5, at: [18, 27, 138], to: [-3, 3, 50] },
   { t: 2.7, at: [2, 6, 110], to: [0.5, 6, 75] },
@@ -15,15 +16,15 @@ const FLIGHT: { t: number; at: Vec3; to: Vec3 }[] = [
   { t: 10, at: [-3, 12.5, -84], to: [-4, 8.5, -132] },
 ];
 /** Smooth curve through all points of the flight */
-const fly = (t: number, of: "at" | "to"): Vec3 => {
-  const last = FLIGHT.length - 1;
-  const time = Math.min(FLIGHT[last].t, Math.max(0, t));
-  const i = Math.min(last - 1, Math.max(0, FLIGHT.findIndex((f) => f.t > time) - 1));
+export const fly = (route: Flight, t: number, of: "at" | "to"): Vec3 => {
+  const last = route.length - 1;
+  const time = Math.min(route[last].t, Math.max(0, t));
+  const i = Math.min(last - 1, Math.max(0, route.findIndex((f) => f.t > time) - 1));
   const [a, b] = [
-    FLIGHT[time >= FLIGHT[last].t ? last - 1 : i],
-    FLIGHT[time >= FLIGHT[last].t ? last : i + 1],
+    route[time >= route[last].t ? last - 1 : i],
+    route[time >= route[last].t ? last : i + 1],
   ];
-  const [before, after] = [FLIGHT[FLIGHT.indexOf(a) - 1] ?? a, FLIGHT[FLIGHT.indexOf(b) + 1] ?? b];
+  const [before, after] = [route[route.indexOf(a) - 1] ?? a, route[route.indexOf(b) + 1] ?? b];
   const long = b.t - a.t;
   const u = (time - a.t) / long;
   return a[of].map((p, k) => {
@@ -44,7 +45,7 @@ export const FLIGHT_SECONDS = FLIGHT[FLIGHT.length - 1].t;
 export const flight = (t: number) => {
   // The set stands so that the spot "sea" is at the origin
   const here = (of: "at" | "to") => {
-    const [x, y, z] = fly(t, of);
+    const [x, y, z] = fly(FLIGHT, t, of);
     return [x, y, z - 18] as Vec3;
   };
   return { position: here("at"), lookAt: here("to") };

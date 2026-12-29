@@ -7,6 +7,8 @@ import { type HeldName, HELD } from "../components/BlockCharacter";
 import type { HomePlan } from "../sets/AmmaHouse";
 import { FLIGHT_SECONDS } from "../sets/festivalFlight";
 import type { FestivalSpot } from "../sets/Kanakakkunnu";
+import { VELI_FLIGHT_SECONDS } from "../sets/veliFlight";
+import type { TreeTint, VeliSpot } from "../sets/VeliGround";
 import type { OutdoorSpot } from "../sets/Outdoors";
 import type { RoomSpot } from "../sets/Room";
 import type { TownSpot } from "../sets/Town";
@@ -53,10 +55,21 @@ export type Shot = {
     | "moon"
     | "teaShop"
     | "ammaHouse"
-    | "kanakakkunnu";
+    | "kanakakkunnu"
+    | "veliGround";
   /** Which part of the village ("street" when left out), room ("bedroom"), town ("station") or outdoors ("lane") */
-  spot?: VillageSpot | RoomSpot | TownSpot | OutdoorSpot | FestivalSpot;
-  /** Kanakakkunnu, with an empty cast: flies over everything, from second to second of the drone flight */
+  spot?: VillageSpot | RoomSpot | TownSpot | OutdoorSpot | FestivalSpot | VeliSpot;
+  /** Only for the place "veliGround", whose spot is "front" when left out */
+  tree?: {
+    /** Light of the big tree, 0 (the default) to 1. Two numbers let it spread or go out during the shot. */
+    lit?: number | [number, number];
+    /** Light of stalls and strings. 1 when left out, 0 is a power cut. */
+    power?: number | [number, number];
+    tint?: TreeTint;
+    /** The light jumps on and off like an electric shock, for so many seconds */
+    flicker?: number;
+  };
+  /** Kanakakkunnu or Veli Ground, with an empty cast: flies over everything, from second to second of the drone flight */
   drone?: [number, number];
   /** Town at night: time has stopped. People and traffic are ice, the lamps are dim. */
   frozen?: boolean;
@@ -238,6 +251,7 @@ const findProblems = (
       teaShop: 1,
       ammaHouse: 1,
       kanakakkunnu: 1,
+      veliGround: 1,
     });
     known(where, "time", shot.time, {
       morning: 1,
@@ -253,14 +267,20 @@ const findProblems = (
             ? { lane: 1, beach: 1 }
             : place === "kanakakkunnu"
               ? { gate: 1, ticket: 1, crab: 1, sea: 1, food: 1, palace: 1, santa: 1 }
-              : { street: 1, door: 1, river: 1, castle: 1 };
+              : place === "veliGround"
+                ? { gate: 1, front: 1, under: 1, switch: 1, food: 1, cricket: 1 }
+                : { street: 1, door: 1, river: 1, castle: 1 };
     if (shot.frozen && (place !== "town" || shot.time !== "night"))
       problems.push(`${where}: "frozen" works only in the town at night`);
     if (shot.spot) known(where, "spot", shot.spot, spots);
-    if (shot.drone && (place !== "kanakakkunnu" || shot.cast.length))
-      problems.push(`${where}: "drone" needs the place kanakakkunnu and an empty cast`);
-    if (shot.drone?.some((t) => t < 0 || t > FLIGHT_SECONDS))
-      problems.push(`${where}: the drone flies from 0 to ${FLIGHT_SECONDS} seconds`);
+    const festival = place === "kanakakkunnu" || place === "veliGround";
+    if (shot.drone && (!festival || shot.cast.length))
+      problems.push(`${where}: "drone" needs kanakakkunnu or veliGround, and an empty cast`);
+    const flight = place === "veliGround" ? VELI_FLIGHT_SECONDS : FLIGHT_SECONDS;
+    if (shot.drone?.some((t) => t < 0 || t > flight))
+      problems.push(`${where}: the drone flies from 0 to ${flight} seconds`);
+    if (shot.tree && place !== "veliGround")
+      problems.push(`${where}: "tree" needs the place veliGround`);
     if (shot.house) known(where, "house", shot.house, { purple: 1, blue: 1, green: 1, pink: 1 });
     for (const { prop, text } of shot.props ?? []) {
       known(where, "prop", prop, PROPS);
@@ -268,7 +288,7 @@ const findProblems = (
     }
     const room =
       place === "hallway" ||
-      place === "kanakakkunnu" ||
+      festival ||
       (place === "village" && (shot.spot ?? "street") === "street");
     const empty = !shot.cast.length && ["wide", "sign"].includes(shot.camera);
     if ((!shot.cast.length && !empty) || shot.cast.length > (shot.cast.every((a) => a.at) ? 7 : 4))
@@ -284,7 +304,7 @@ const findProblems = (
       if (face) known(where, "face", face, FACES);
       if (!room && SPEED[action])
         problems.push(
-          `${where}: there is only room to ${action} in the hallway, the village street or Kanakakkunnu`,
+          `${where}: there is only room to ${action} in the hallway, the village street, Kanakakkunnu or Veli Ground`,
         );
       if (length * (SPEED[action] ?? 0) > 23)
         timing.push(

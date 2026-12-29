@@ -1,9 +1,11 @@
 ---
 name: voice-and-sound
-description: Turns a script into finished audio on the user's PC - Malayalam (or other language) character voices with feeling, natural pauses and even loudness, plus music, sound effects and silences, mixed into one file. Use it whenever the user sends or pastes a script, dialogue or story and wants it spoken, voiced, narrated or dubbed, or asks for voices, voice-over, sound design, sound effects, background music, another take of a line, or "make the audio", even if they do not say "skill" and even when no video is wanted. For drawing the video afterwards use story-video.
+description: Turns a script into finished audio on the user's PC - Malayalam (or other language) character voices with feeling, natural pauses and even loudness, plus music, sound effects and silences, mixed into one file. Use it whenever the user sends or pastes a script, dialogue or story and wants it spoken, voiced, narrated or dubbed, sends a voice file made in Google AI Studio or ElevenLabs for one of our scripts, or asks for voices, voice-over, sound design, sound effects, background music, another take of a line, or "make the audio", even if they do not say "skill" and even when no video is wanted. For drawing the video afterwards use story-video.
 ---
 
 # Voice and sound
+
+**First decide who makes the voice.** For Power Naadu stories the user does it in Google AI Studio (section "The user makes the voice"), because the voices of the local model sounded childish to them. The local model is for everything else, or when the user asks for it.
 
 Script in, `stories/<nn-name>/sound/<nn-name>-full.wav` out. The voice is Higgs TTS 3 through `sound/app/make_video.py`. The finished sound is also copied to `public/voice/made/`, where the skill `story-video` draws the picture to it.
 
@@ -27,6 +29,21 @@ The owner approved this sound on 28 December 2026: natural pauses, even loudness
 
 The folder name ends in `-en`, and `story.json` has `"language": "en"` and `"voice": {"style": "talk", "seed": 7, "tempo": 1.0, "flow": "natural", "cast": "bloxtales"}`, without `narrator`. Every person then has a voice of their own from `sound/assets/voices/bloxtales/`: a line with `"by": "max"` uses `max.wav`, a line without `by` uses `narrator.wav`. Use these names in `characters`, with `"voice": 0`. Write plain, everyday English that people everywhere know, with no Kerala words. Lines need no `en`.
 
+## The user makes the voice
+
+1. **Give the script** in one block to paste, ready for two speakers. The user likes it acted, not read, so it has four parts: one sentence that says to act it and not to speak the words in [brackets]; CHARACTERS (age, voice, how they feel about each other; Unni is a grown man, warm, cheeky, never childish or like a news reader); PACE; SCRIPT. In the script every line has a feeling in English, more exact than one word (`[completely flat, tired of him, slow]`), changes of feeling inside the line, and `[pause]`. Name the two or three lines that matter most.
+2. **Look at the recording.** Copy it to `out/<name>/voice.wav`, then
+
+   ```
+   .venv-captions/Scripts/python .claude/skills/voice-and-sound/scripts/cut_voice.py look out/<name>/voice.wav
+   ```
+
+   It prints every stretch of speech with its loudness, and the words that were heard. Malayalam is heard badly: use it only for the order and the times. Say which lines are missing, wrong or very quiet, and give these lines again with a feeling. Two lines without a gap between them: look closer with `look <file> 4 10`.
+3. **Cut it:** `cut_voice.py cut out/<name>/voice.wav <story> 0.02-3.36 4.00-9.34 ...`, one piece for each line, in order. It writes `stories/<story>/voice/line01.wav` and so on. The mixer uses these as they are, on every PC, and needs no model.
+4. **Write `story.json`** as below, without tags in `text`. `"loud"` 1.15 for shouts and 0.65 for a whisper, `"bgm": 0.55` at the top because the user wants the music subtle, `"pause"` about 0.9 after a joke. Then `PY sound <story>`.
+
+These recordings go to the public repository with the story: remind the user of that before the first push.
+
 ## 2. Direct it
 
 Read `references/directing.md`. Then decide the curve of the story, the feeling of each line, the tune, the sounds and the silences.
@@ -49,8 +66,9 @@ Next free number. Look at the existing folders, never write into one that belong
 ```
 
 - `"flow": "natural"` and **no `gap`**: a `gap` switches the old, rushed sound on.
-- `at`: 0 = start of the line, 1 = its end with the pause, `"end"` = the moment the words stop.
-- For a Power Naadu story leave `narrator` out: that series is spoken on the friend's PC.
+- `at`: 0 = start of the line, 1 = its end with the pause, `"end"` = the moment the words stop. When a `pause` changes, sounds at fractions move too: for a riser use `"end"` with `"ends": 1`. In `shots.json` a fraction is a part of the words only.
+- Below 0 is before the line: `{"at": -0.8, "sfx": "powerdown"}` falls into the pause before it. Read the printed time and put the picture there with `after`.
+- For a Power Naadu story leave `narrator` out.
 - Every other key: `sound/HOW TO WRITE A STORY.txt`. It also explains `shots`, `pos`, `pose` and `face`: those belong to the old drawing part and do nothing here.
 
 ## 4. Make it
@@ -84,6 +102,6 @@ Claude cannot hear. Never call the result "good": say what was measured and ask 
 
 ## Rules
 
-- Posts need the credit: `This audio was created with Boson AI's Higgs Audio - https://www.boson.ai/higgs-audio`. Label realistic AI content.
+- Posts with the local voice need the credit: `This audio was created with Boson AI's Higgs Audio - https://www.boson.ai/higgs-audio`. With only recordings from Google AI Studio: `AI voices made with Google AI Studio`. Label realistic AI content.
 - Copy a real person's voice only with their clear permission. Never put such a recording in the repository: it is public.
 - No post, push or large download without a yes.

@@ -230,6 +230,9 @@ def check(args):
         for name in ("story.json", "shots.json", "cover.json", "post.txt"):
             if (folder / name).exists() and letters.search((folder / name).read_text(encoding="utf-8")):
                 wrong.append(f"{name} has Malayalam letters in it")
+    # Boson AI is named only when its model makes at least one voice. Lines with a recording in voice/ were made elsewhere
+    lines = json.loads((folder / "story.json").read_text(encoding="utf-8")).get("lines", []) if (folder / "story.json").exists() else []
+    recorded = bool(lines) and all(list((folder / "voice").glob(f"line{i:02d}.*")) for i in range(1, len(lines) + 1))
     if (folder / "post.txt").exists():
         text = (folder / "post.txt").read_text(encoding="utf-8")
         parts = dict(re.findall(r"^=== (.+?) ===\s*\n(.*?)(?=^=== |\Z)", text, re.M | re.S))
@@ -240,7 +243,7 @@ def check(args):
             elif len(body) > most:
                 wrong.append(f"post.txt: {part} has {len(body)} characters, {most} is the most")
             if "TAGS" not in part and "TITLE" not in part:
-                if CREDIT not in body:
+                if CREDIT not in body and not (recorded and re.search(r"\bvoices?\b", body, re.I)):
                     wrong.append(f"post.txt: {part} needs the voice credit")
                 if len(re.findall(r"#\w", body)) > 5:
                     wrong.append(f"post.txt: {part} has more than 5 hashtags")

@@ -10,6 +10,7 @@
  "music": {
   "volume": 0
  },
+ "bgm": 0.55,
  "voice": {
   "style": "talk",
   "seed": 7,
@@ -42,10 +43,11 @@
  "lines": [
   {
    "by": "unni",
-   "text": "[excited] ഗയ്‌സ്! കനകക്കുന്നിൽ കടൽ കയറി!",
+   "text": "ഗയ്‌സ്!! കനകക്കുന്നിൽ കടൽ കയറി!!",
    "en": "Guys! The sea has come up Kanakakkunnu!",
    "around": "crowd",
-   "pause": 0.3,
+   "pause": 0.6,
+   "loud": 1.2,
    "do": [
     {
      "at": 0,
@@ -60,12 +62,17 @@
    ]
   },
   {
-   "by": "appu",
-   "text": "[scared] എനിക്കാണെങ്കിൽ നീന്താനും അറിയില്ല!",
-   "en": "And I do not even know how to swim!",
+   "by": "unni",
+   "text": "ഇത് കേട്ടതും അപ്പു നീന്താനുള്ള ട്യൂബും ഇട്ട് ഓടി വന്നു. അവനാണെങ്കിൽ നീന്താനും അറിയില്ല!",
+   "en": "When he heard it, Appu came running in a swim ring. And he cannot even swim!",
    "around": "crowd",
-   "pause": 0.35,
+   "pause": 0.45,
    "do": [
+    {
+     "at": 0.26,
+     "sfx": "bounce",
+     "vol": 0.3
+    },
     {
      "at": "end",
      "sfx": "splash",
@@ -75,15 +82,22 @@
   },
   {
    "by": "unni",
-   "text": "[funny] പേടിക്കണ്ടടാ, ഇത് ലൈറ്റിന്റെ കടലാ! വർണോത്സവം!",
-   "en": "Do not be scared, it is a sea of lights! Varnolsavam!",
+   "text": "ഹ ഹ ഹ!",
+   "en": "Ha ha ha!",
    "around": "crowd",
-   "pause": 1.4,
+   "pause": 0.3
+  },
+  {
+   "by": "unni",
+   "text": "എടാ ഇത് വെള്ളമല്ല, ലൈറ്റിന്റെ കടലാ! വർണോത്സവം!",
+   "en": "Hey, this is not water, it is a sea of lights! Varnolsavam!",
+   "around": "crowd",
+   "pause": 1.0,
    "do": [
     {
-     "at": 0.4,
+     "at": 0.38,
      "sfx": "magic",
-     "vol": 0.5
+     "vol": 0.4
     },
     {
      "at": "end",
@@ -91,7 +105,7 @@
      "vol": 0.45
     },
     {
-     "at": 0.82,
+     "at": 0.93,
      "sfx": "whistle",
      "vol": 0.22
     }
@@ -99,11 +113,16 @@
   },
   {
    "by": "unni",
-   "text": "[happy] കടലിൽ ഇറങ്ങാൻ അമ്പത് രൂപ, കുട്ടികൾക്ക് മുപ്പത്!",
-   "en": "Fifty rupees to get into the sea, thirty for children!",
+   "text": "കടലിൽ ഇറങ്ങാൻ മുതിർന്നവർക്ക് അമ്പത് രൂപ, കുട്ടികൾക്ക് മുപ്പത് രൂപ!",
+   "en": "To get into the sea: adults fifty rupees, children thirty rupees!",
    "around": "crowd",
-   "pause": 0.35,
+   "pause": 0.4,
    "do": [
+    {
+     "at": 0.38,
+     "sfx": "ding",
+     "vol": 0.25
+    },
     {
      "at": "end",
      "sfx": "cash",
@@ -112,25 +131,25 @@
    ]
   },
   {
-   "by": "appu",
-   "text": "[scared] [shouts] അയ്യോ! ഞണ്ട് എന്നെ വിഴുങ്ങി!",
-   "en": "Oh no! The crab swallowed me!",
+   "by": "unni",
+   "text": "അകത്ത് കയറിയതും അപ്പു ഒറ്റ നിലവിളി, അയ്യോ ഞണ്ട് എന്നെ വിഴുങ്ങി!",
+   "en": "As soon as we were in, Appu screamed: oh no, the crab swallowed me!",
    "around": "crowd",
    "pause": 0.45,
    "do": [
     {
-     "at": 0,
+     "at": 0.43,
      "sfx": "sting",
-     "vol": 0.5
+     "vol": 0.45
     }
    ]
   },
   {
    "by": "unni",
-   "text": "[funny] എടാ, അത് ഗേറ്റാ!",
-   "en": "Hey, that is the gate!",
+   "text": "എടാ, അത് ഗേറ്റ് ആണ്.",
+   "en": "Hey, that is the gate.",
    "around": "crowd",
-   "pause": 0.4,
+   "pause": 0.9,
    "do": [
     {
      "at": "end",
@@ -141,18 +160,23 @@
   },
   {
    "by": "unni",
-   "text": "[excited] സ്രാവുണ്ട്, തിമിംഗലമുണ്ട്, സാന്റയുടെ ഭീമൻ ഷൂ വരെയുണ്ട്!",
-   "en": "There is a shark, a whale, even Santa's giant shoe!",
+   "text": "ഇവിടെ സ്രാവുണ്ട്, പിന്നെ തിമിംഗലമുണ്ട്, പിന്നെ സാന്റയുടെ ജയന്റ് ഷൂവുമുണ്ട്!",
+   "en": "There is a shark here, then a whale, and then Santa's giant shoe too!",
    "around": "crowd",
-   "pause": 0.4,
+   "pause": 0.45,
    "do": [
     {
-     "at": 0.33,
+     "at": 0.05,
      "sfx": "whoosh",
      "vol": 0.35
     },
     {
-     "at": 0.62,
+     "at": 0.28,
+     "sfx": "rumble",
+     "vol": 0.3
+    },
+    {
+     "at": 0.53,
      "sfx": "whoosh",
      "vol": 0.35
     },
@@ -164,11 +188,11 @@
    ]
   },
   {
-   "by": "appu",
-   "text": "[confused] ഇത്രയും മീനുണ്ടായിട്ട്, പൊരിച്ചത് എവിടെ?",
-   "en": "So many fish, and where is the fried one?",
+   "by": "unni",
+   "text": "ഇത്രയും മീൻ കണ്ടിട്ട് അവൻ ചോദിക്കുവാ, പൊരിച്ചത് എവിടെയെന്ന്!",
+   "en": "He sees so many fish and asks where the fried one is!",
    "around": "crowd",
-   "pause": 0.45,
+   "pause": 0.5,
    "do": [
     {
      "at": "end",
@@ -179,10 +203,10 @@
   },
   {
    "by": "unni",
-   "text": "[happy] അതിന് ഫുഡ് സ്റ്റാളുണ്ട്! പൂക്കളും പാട്ടുമുണ്ട്. ജനുവരി മൂന്ന് വരെ!",
-   "en": "There are food stalls for that! Flowers and music too. Until the third of January!",
+   "text": "അതിന് ഫുഡ് സ്റ്റാളുണ്ട്! ജനുവരി മൂന്ന് വരെ!",
+   "en": "There are food stalls for that! Until the third of January!",
    "around": "crowd",
-   "pause": 0.5,
+   "pause": 0.55,
    "do": [
     {
      "at": "end",
@@ -193,15 +217,16 @@
   },
   {
    "by": "unni",
-   "text": "[whispers] പിന്നെ... അമ്മയോട് പറയല്ലേ. ലൈബ്രറിയിലാണെന്നാ പറഞ്ഞത്.",
+   "text": "പിന്നെ... അമ്മയോട് പറയല്ലേ. ലൈബ്രറിയിലാണെന്നാ പറഞ്ഞത്.",
    "en": "And do not tell Amma. I said I am at the library.",
    "around": "crowd",
-   "pause": 0.75,
+   "pause": 0.9,
    "bgm": 0.4,
    "hush": [
     "end",
     1
    ],
+   "loud": 0.65,
    "do": [
     {
      "at": "end",
@@ -213,8 +238,8 @@
   },
   {
    "by": "amma",
-   "text": "[sarcastic] [slow] ലൈബ്രറിയിൽ നല്ല തിരക്കാണല്ലോ മോനേ!",
-   "en": "The library is very crowded, son!",
+   "text": "[playful] ലൈബ്രറിയിൽ നല്ല തിരക്കുണ്ടല്ലേ മോനേ?",
+   "en": "The library is quite crowded, isn't it, son?",
    "around": "crowd",
    "pause": 1.1,
    "bgm": 0,
@@ -222,7 +247,7 @@
     {
      "at": 0,
      "sfx": "boom",
-     "vol": 0.6
+     "vol": 0.5
     },
     {
      "at": "end",
@@ -232,11 +257,12 @@
    ]
   },
   {
-   "by": "appu",
-   "text": "[scared] [shouts] ഉണ്ണീ... നീന്തിക്കോ!",
-   "en": "Unni... swim!",
+   "by": "unni",
+   "text": "അപ്പൂ... നീന്തിക്കോ!",
+   "en": "Appu... swim!",
    "around": "crowd",
    "pause": 2.0,
+   "loud": 1.2,
    "do": [
     {
      "at": "end",

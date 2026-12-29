@@ -10,9 +10,9 @@
     "people": false,
     "view": { "from": [0.4, 2.6, 0.5], "look": [0, 8.9, -20], "fov": 60 },
     "cast": [
-      { "look": "appuSwim", "action": "cheer", "face": "scared", "at": [0, 0, -14.5], "turn": 0 }
+      { "look": "appuSwim", "action": "cheer", "face": "laughing", "at": [0, 0, -14.5], "turn": 0 }
     ]
   },
-  "paint": "A scared boy with curly black hair, blue swim goggles on his forehead and a yellow shirt stands inside a red and white swim ring with a small yellow duck on it. Right above him towers a giant smiling red orange crab, a glowing balloon figure with two big round white eyes with black pupils on stalks and two raised claws. Two policemen in khaki stand behind him. Glowing jellyfish lanterns in pink, turquoise and orange hang behind him, warm strings of light. The upper part is only empty dark blue night sky with small stars. Festival of lights at Christmas, funny, bright and magical mood.",
+  "paint": "A very excited, overjoyed boy with a huge open laughing smile, curly black hair, blue swim goggles on his forehead and a yellow shirt stands with both arms thrown up in joy inside a red and white swim ring with a small yellow duck on it. Right above him towers a giant smiling red orange crab, a glowing balloon figure with two big round white eyes with black pupils on stalks and two raised claws. Two policemen in khaki stand behind him. Glowing jellyfish lanterns in pink, turquoise and orange hang behind him, warm strings of light. The upper part is only empty dark blue night sky with small stars. Festival of lights at Christmas, funny, bright and magical mood.",
   "seed": 7
 }

@@ -18,6 +18,8 @@ import { OUTDOOR_STAGES, type OutdoorSpot, Outdoors } from "../sets/Outdoors";
 import { AmmaHouse, ammaHouseStage } from "../sets/AmmaHouse";
 import { FESTIVAL_DRONE_STAGE, flight } from "../sets/festivalFlight";
 import { FESTIVAL_STAGE, type FestivalSpot, Kanakakkunnu } from "../sets/Kanakakkunnu";
+import { veliFlight } from "../sets/veliFlight";
+import { VeliGround, type VeliSpot, veliStage } from "../sets/VeliGround";
 import { TeaShop, teaShopStage } from "../sets/TeaShop";
 import { Room, type RoomSpot, roomStage } from "../sets/Room";
 import { act, FACE_FROM_ACTION, SPEED } from "./acting";
@@ -134,6 +136,17 @@ export const Picture = ({
   const teaShop = shot.place === "teaShop";
   const ammaHouse = shot.place === "ammaHouse";
   const festival = shot.place === "kanakakkunnu";
+  const veli = shot.place === "veliGround";
+  const tint = shot.tree?.tint ?? "gold";
+  const shock = shot.tree?.flicker ?? 0;
+  // An electric shock: on and off several times a second, never quite the same
+  const lit =
+    t < shock
+      ? Math.sin(t * 41) + Math.sin(t * 67 + 1) > 0.1
+        ? 1
+        : 0.12
+      : during(shot.tree?.lit, t);
+  const power = during(shot.tree?.power ?? 1, t);
   const mood = during((ammaHouse ? shot.home : shot.shop)?.mood, t);
   const spot = (shot.spot ?? "street") as VillageSpot;
   const roomSpot = (shot.spot ?? "bedroom") as RoomSpot;
@@ -197,33 +210,43 @@ export const Picture = ({
 
   const { drone } = shot;
   const { distance, ...camera } = drone
-    ? { ...flight(drone[0] + (drone[1] - drone[0]) * progress), fov: 62, distance: 60 }
+    ? {
+        ...(veli ? veliFlight : flight)(drone[0] + (drone[1] - drone[0]) * progress),
+        fov: 62,
+        distance: 60,
+      }
     : shot.view
       ? freeView(shot.view, progress)
       : framed;
 
   const night = shot.time !== "morning";
-  const stage = festival
+  const veliDay = shot.spot === "cricket";
+  const veliLook = veliStage(lit, power, veliDay, tint);
+  const stage = veli
     ? drone
-      ? FESTIVAL_DRONE_STAGE
-      : FESTIVAL_STAGE
-    : teaShop
-      ? teaShopStage(mood)
-      : ammaHouse
-        ? ammaHouseStage(mood)
-        : moon
-          ? { ...MOON_STAGE }
-          : outdoors
-            ? OUTDOOR_STAGES[shot.time]
-            : town
-              ? TOWN_STAGES[shot.frozen ? "frozen" : shot.time]
-              : village
-                ? VILLAGE_STAGES[shot.time]
-                : room
-                  ? { ...roomStage(shot.time), ...(shot.spot === "bus" && !night ? BUS_SKY : {}) }
-                  : night
-                    ? HALLWAY_NIGHT_STAGE
-                    : HALLWAY_STAGE;
+      ? { ...veliLook, haze: { ...veliLook.haze, density: 0.002 } }
+      : veliLook
+    : festival
+      ? drone
+        ? FESTIVAL_DRONE_STAGE
+        : FESTIVAL_STAGE
+      : teaShop
+        ? teaShopStage(mood)
+        : ammaHouse
+          ? ammaHouseStage(mood)
+          : moon
+            ? { ...MOON_STAGE }
+            : outdoors
+              ? OUTDOOR_STAGES[shot.time]
+              : town
+                ? TOWN_STAGES[shot.frozen ? "frozen" : shot.time]
+                : village
+                  ? VILLAGE_STAGES[shot.time]
+                  : room
+                    ? { ...roomStage(shot.time), ...(shot.spot === "bus" && !night ? BUS_SKY : {}) }
+                    : night
+                      ? HALLWAY_NIGHT_STAGE
+                      : HALLWAY_STAGE;
   // Lightning: the picture lights up twice, quickly, at each thunder
   const thunders = [
     ...shots.flatMap((s) => (s.sounds ?? []).filter((x) => x.sound === "thunder").map((x) => x.at)),
@@ -250,30 +273,48 @@ export const Picture = ({
         blur={
           drone
             ? FESTIVAL_DRONE_STAGE.blur
-            : festival
-              ? { from: distance + depth + 18, to: distance + depth + 110, strength: 1.8 }
-              : teaShop || ammaHouse
-                ? { from: distance + 3, to: distance + 45, strength: 2 }
-                : village || town || moon || outdoors
-                  ? // The village is much deeper than the hallway, and should stay readable
-                    { from: distance + depth + 4, to: distance + depth + 60, strength: 3 }
-                  : room
-                    ? { from: distance + depth + 5, to: distance + depth + 40, strength: 2 }
-                    : {
-                        from: distance + depth + 1.6,
-                        to: distance + depth + 16,
-                        strength: shot.camera === "wide" ? 3 : 6,
-                      }
+            : veli
+              ? { from: distance + depth + 34, to: distance + depth + 170, strength: 1.2 }
+              : festival
+                ? { from: distance + depth + 18, to: distance + depth + 110, strength: 1.8 }
+                : teaShop || ammaHouse
+                  ? { from: distance + 3, to: distance + 45, strength: 2 }
+                  : village || town || moon || outdoors
+                    ? // The village is much deeper than the hallway, and should stay readable
+                      { from: distance + depth + 4, to: distance + depth + 60, strength: 3 }
+                    : room
+                      ? { from: distance + depth + 5, to: distance + depth + 40, strength: 2 }
+                      : {
+                          from: distance + depth + 1.6,
+                          to: distance + depth + 16,
+                          strength: shot.camera === "wide" ? 3 : 6,
+                        }
         }
         subject={distance}
       >
         <CameraRig
           {...camera}
           far={
-            festival ? 700 : village || town || moon || outdoors || teaShop || ammaHouse ? 420 : 100
+            veli
+              ? 800
+              : festival
+                ? 700
+                : village || town || moon || outdoors || teaShop || ammaHouse
+                  ? 420
+                  : 100
           }
         />
-        {festival ? (
+        {veli ? (
+          <VeliGround
+            spot={drone ? "front" : ((shot.spot ?? "front") as VeliSpot)}
+            everybody={!!drone}
+            people={shot.people}
+            lit={lit}
+            power={power}
+            tint={tint}
+            day={veliDay}
+          />
+        ) : festival ? (
           <Kanakakkunnu
             spot={drone ? "sea" : ((shot.spot ?? "gate") as FestivalSpot)}
             everybody={!!drone}
@@ -313,7 +354,32 @@ export const Picture = ({
         ) : (
           <Hallway time={night ? "night" : "morning"} />
         )}
-        {drone ? null : festival ? (
+        {drone ? null : veli ? (
+          veliDay ? null : (
+            <>
+              <HeroLight
+                edge={lit > 0.5 && tint === "gold" ? "#ffe0a0" : "#9ab0ff"}
+                edgePower={160 + 260 * Math.max(power, lit)}
+                warm={tint === "blue" && lit > 0.5 ? "#a9ccff" : "#ffd2a4"}
+                warmPower={90 + 520 * Math.max(power * 0.75, lit)}
+              />
+              {/* In the dark, a phone lights up the face of its owner */}
+              {power < 0.5
+                ? people
+                    .filter((p) => p.holding === "phone")
+                    .map((p) => (
+                      <pointLight
+                        key={p.look}
+                        position={[p.x - 0.4, 3, p.z + 2.3]}
+                        color="#cfe4ff"
+                        intensity={26}
+                        distance={9}
+                      />
+                    ))
+                : null}
+            </>
+          )
+        ) : festival ? (
           <HeroLight edge="#9ab0ff" edgePower={420} warm="#ffd2a4" warmPower={620} />
         ) : teaShop ? (
           // Soft light on the faces
@@ -427,7 +493,7 @@ export const Picture = ({
           );
         })}
         {/* The town has its own dust */}
-        {town || moon || teaShop || festival ? null : (
+        {town || moon || teaShop || festival || veli ? null : (
           <Dust
             center={[camera.lookAt[0], 3.2, camera.lookAt[2] + 1]}
             size={[11, 6, 5]}
@@ -462,7 +528,9 @@ const StorySounds = ({ shots }: { shots: TimedShot[] }) => {
     {
       sound: "wind",
       volume: 0.5,
-      when: stretches((s) => s.time !== "morning" && s.place !== "kanakakkunnu"),
+      when: stretches(
+        (s) => s.time !== "morning" && s.place !== "kanakakkunnu" && s.place !== "veliGround",
+      ),
     },
     { sound: "rain", volume: 0.6, when: stretches((s) => s.time === "storm") },
     {
