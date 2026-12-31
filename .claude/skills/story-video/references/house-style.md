@@ -52,6 +52,9 @@ The user makes them in Google AI Studio: one script, one run, two voices (`voice
 | Muthashi | 2 | shaky, slow, old and sweet |
 | Monu | 2 | high-pitched, squeaky |
 | Teacher | 2 | low, slow, dry |
+| Sarasu | 2 | high, slow, sugary sing-song |
+| Gulf uncle | 1 | high, thin, slow, lazy and stretched |
+| Mahabali | 1 | slightly low, soft, round, unhurried, gentle and jolly |
 
 Add a line here for each new speaking person. There are only two voices, so its words must differ in pitch or speed from everybody else of the same speaker, subtly and still human (features to change: `voice-and-sound`, "The user makes the voice").
 
@@ -61,6 +64,7 @@ Add a line here for each new speaking person. There are only two voices, so its 
 
 1. One session for each story. The files carry the style over, not the chat.
 2. Reuse the places in `public/places/`; two or three new ones for a story. Names say what they show: `lane`, `27-home`, `27-classroom`, `27-searoad`, `27-sea`, `27-clinic`, `27-junction`, `27-potholes`, `27-clouds`, `27-moon`. Do not open them to find out.
+3. **From 1 January 2027 the user makes the painted places in another AI.** Give one ready prompt for each place, all in one message with the same style words (watercolour, tall 9:16, no people, no writing, open ground in the lower third), and save what they send as `public/places/<number>-<name>.jpg` (1216 x 2048). The local model below is only for when they ask for it.
 3. New places: paint all at once with `--places` (three seeds), then
    `.venv-captions/Scripts/python scripts/place_sheet.py out/places out/places-sheet.jpg kitchen shop`
    and look at that one picture. Open a single one only when something looks doubtful, such as letters on a wall.

@@ -1,14 +1,16 @@
 import { type ReactNode, useMemo } from "react";
 import { random } from "remotion";
-import { type BufferGeometry, PlaneGeometry } from "three";
+import { type BufferGeometry, PlaneGeometry, Vector3 } from "three";
 import { ball, box, merge, tube } from "../components/solid";
+import { Cat, type CatMood } from "./Cat";
 import { Dog, type DogMood } from "./Dog";
 import { Hen } from "./Hen";
 import { HeldHorn } from "./Horn";
 import { Splash, Waves } from "./Sea";
 import { Rooster, type RoosterMood } from "./Rooster";
 import { Frog, Puff, Well, type WellColor, WELLS } from "./Well";
-import { blob, join, limb, paint, type V3 } from "./shapes";
+import { blob, join, limb, paint, sheet, type V3 } from "./shapes";
+import { Globe } from "./Globe";
 import { Toon } from "./ToonStage";
 
 /** Things of the cartoon stories. Lengths are in meters. */
@@ -159,6 +161,34 @@ const pothole = () =>
     tube([0.5, 0.5, 0.012], "#9a6a4a", [0.02, 0.018, 0], undefined, 13),
     tube([0.2, 0.2, 0.012], "#c9a184", [-0.12, 0.023, 0.05], undefined, 9),
   ]);
+/** Cap of a policeman: khaki, dark band, red and gold badge */
+const policeCap = () =>
+  merge([
+    tube([0.205, 0.165, 0.06], "#b98f4e", [0, 0.035, 0]), tube([0.15, 0.205, 0.035], "#c79c58", [0, 0.08, 0]), tube([0.168, 0.165, 0.05], "#3a2620", [0, -0.012, 0]),
+    box([0.2, 0.014, 0.11], "#2a1c19", [0, -0.028, 0.185], [0.28, 0, 0], 0.006), ball(0.026, "#f3bd34", [0, 0.03, 0.178]), ball(0.014, "#d6362c", [0, 0.03, 0.2]),
+  ]);
+/** A clay pot that fell down: the lower half with a broken rim, and pieces around it */
+const brokenPot = () => {
+  const wall = (r: number) => sheet((u, w) => {
+    const a = u * Math.PI * 2;
+    const edge = 0.56 + 0.13 * Math.abs(((u * 7) % 1) * 2 - 1) + 0.06 * Math.sin(a * 2);
+    const b = w * edge * Math.PI;
+    return new Vector3(Math.sin(a) * Math.sin(b) * r, 0.17 - Math.cos(b) * r * 0.92, Math.cos(a) * Math.sin(b) * r);
+  }, 84, 22, true);
+  const piece = (i: number) => {
+    const [x, z, turn, size] = [[-0.3, 0.12, 0.4, 0.13], [0.29, 0.14, 2.2, 0.11], [0.12, 0.33, 4, 0.09], [-0.14, 0.31, 5.2, 0.075], [0.42, -0.02, 1.1, 0.07]][i];
+    return sheet((u, w) => new Vector3((u - 0.5) * 2 * (1 - w * 0.75), 0, (w - 0.4) * 1.5).multiplyScalar(size).add(new Vector3(0, (0.3 - (u - 0.5) ** 2) * size * 1.1, 0)).applyAxisAngle(new Vector3(0, 1, 0), turn).add(new Vector3(x, 0.012, z)), 10, 8);
+  };
+  return join([wall(0.19), wall(0.178), ...[0, 1, 2, 3, 4].map(piece)], ["#c0623a", "#7e3a22", "#c0623a", "#a9512f", "#c0623a", "#b5583a", "#a9512f"]);
+};
+/** Washing that hangs down from y = 0 */
+const washing = (color: string, second: string, shirt: boolean) => () =>
+  merge([
+    box([0.3, 0.4, 0.014], color, [0, -0.2, 0.03], undefined, 0.006), box([0.3, 0.05, 0.016], second, [0, -0.35, 0.031], undefined, 0.004),
+    ...(shirt ? [-1, 1].map((k) => box([0.16, 0.13, 0.014], color, [k * 0.19, -0.09, 0.03], [0, 0, k * -0.5], 0.006)) : []),
+    ...[-1, 1].map((k) => box([0.02, 0.07, 0.03], "#f3bd34", [k * 0.1, 0.005, 0.034], undefined, 0.004)),
+  ]);
+const WASHING = { red: washing("#d8453a", "#ffe08a", true), blue: washing("#4a8fd0", "#ffffff", false), green: washing("#5aa86a", "#fff1c4", true) };
 const helmet = () => merge([ball(0.185, "#ffd23c", [0, -0.05, 0], true), tube([0.215, 0.215, 0.02], "#f0b81e", [0, -0.05, 0.02]), box([0.04, 0.03, 0.3], "#f0b81e", [0, 0.13, 0], undefined, 0.01)]);
 const file = () => merge([box([0.22, 0.3, 0.03], "#c0452f", [0, 0.05, 0], undefined, 0), box([0.19, 0.27, 0.034], "#fffaf0", [0.012, 0.05, 0.002], undefined, 0)]);
 
@@ -294,6 +324,73 @@ const halo = () =>
     const a = (i / 22) * Math.PI * 2;
     return box([0.05, 0.024, 0.024], "#ffd83a", [Math.cos(a) * 0.15, 0.06, Math.sin(a) * 0.15], [0, -a + Math.PI / 2, 0], 0);
   }));
+
+/** Crown of Mahabali: a wide band and a tall golden cone with red and green stones */
+const crown = () =>
+  merge([
+    tube([0.172, 0.162, 0.075], "#f3b52a", [0, 0.0, 0]),
+    tube([0.18, 0.18, 0.018], "#ffe07a", [0, 0.042, 0]),
+    tube([0.13, 0.165, 0.1], "#ffcf3f", [0, 0.095, 0]),
+    tube([0.138, 0.138, 0.016], "#ffe07a", [0, 0.146, 0]),
+    tube([0.075, 0.125, 0.1], "#f3b52a", [0, 0.2, 0]),
+    tube([0.025, 0.07, 0.07], "#ffcf3f", [0, 0.28, 0]),
+    ball(0.032, "#e02f3a", [0, 0.33, 0]),
+    ball(0.034, "#e02f3a", [0, 0.01, 0.165]),
+    ...[-0.75, 0.75].map((a) => ball(0.022, "#21a366", [Math.sin(a) * 0.168, 0.005, Math.cos(a) * 0.168])),
+    ...[-1.1, -0.55, 0, 0.55, 1.1].map((a) => box([0.07, 0.11, 0.02], "#ffdc5e", [Math.sin(a) * 0.165, 0.085, Math.cos(a) * 0.165], [0, a, 0], 0.01)),
+  ]);
+/** Umbrella of palm leaf on a long stick, held in the middle of the stick */
+const palmUmbrella = () =>
+  merge([
+    tube([0.011, 0.013, 1.25], "#8a5230", [0, 0.38, 0]),
+    tube([0.03, 0.43, 0.13], "#d9b65a", [0, 0.98, 0], undefined, 18),
+    ...Array.from({ length: 18 }, (_, i) => {
+      const a = (i / 18) * Math.PI * 2;
+      return box([0.41, 0.008, 0.012], "#9c7428", [Math.cos(a) * 0.225, 0.99, Math.sin(a) * 0.225], [0, -a, -0.31], 0);
+    }),
+    tube([0.435, 0.435, 0.018], "#c4212f", [0, 0.915, 0], undefined, 18),
+    ball(0.035, "#c4212f", [0, 1.06, 0]),
+  ]);
+/** A purse held upside down: nothing falls out but a moth */
+const emptyPurse = () =>
+  merge([
+    box([0.19, 0.12, 0.05], "#8a4a26", [0, 0.045, 0], undefined, 0.03),
+    ...[-1, 1].map((q) => box([0.2, 0.075, 0.012], "#a85f33", [0, -0.035, q * 0.034], [q * 0.35, 0, 0], 0.005)),
+    ...[-1, 1].map((q) => box([0.21, 0.014, 0.018], "#ffce3a", [0, -0.07, q * 0.048], undefined, 0.004)),
+    ball(0.016, "#ffce3a", [0, -0.03, 0.055]),
+    // The moth
+    ball(0.012, "#5a4a42", [0.05, -0.15, 0.05]),
+    box([0.012, 0.045, 0.012], "#5a4a42", [0.05, -0.17, 0.05], undefined, 0.004),
+    ...[-1, 1].flatMap((q) => [box([0.055, 0.035, 0.005], "#d8c9b0", [0.05 + q * 0.032, -0.152, 0.048], [0, 0, q * 0.5], 0.002), box([0.036, 0.026, 0.005], "#bfae94", [0.05 + q * 0.024, -0.182, 0.048], [0, 0, -q * 0.4], 0.002)]),
+  ]);
+/** Treasure chest with nothing in it but a cobweb */
+const emptyChest = () =>
+  merge([
+    box([0.95, 0.42, 0.55], "#8a4a26", [0, 0.21, 0], undefined, 0.03),
+    box([0.83, 0.05, 0.43], "#2a1512", [0, 0.415, 0], undefined, 0),
+    box([0.95, 0.5, 0.09], "#8a4a26", [0, 0.64, -0.34], [-0.35, 0, 0], 0.03),
+    box([0.8, 0.36, 0.1], "#4a241a", [0, 0.64, -0.325], [-0.35, 0, 0], 0),
+    ...[-0.36, 0.36].flatMap((x) => [box([0.08, 0.44, 0.57], "#f3b52a", [x, 0.21, 0], undefined, 0.01), box([0.08, 0.52, 0.11], "#f3b52a", [x, 0.64, -0.34], [-0.35, 0, 0], 0.01)]),
+    box([0.16, 0.16, 0.04], "#ffdc5e", [0, 0.33, 0.28], undefined, 0.01),
+    ...[0, 0.5, 1].map((k) => box([0.012, 0.5, 0.008], "#f4efe6", [-0.1 + k * 0.2, 0.58, -0.12], [-0.75, 0, 0.5 - k], 0)),
+    ...[0.12, 0.22].map((r) => box([r * 1.6, 0.01, 0.008], "#f4efe6", [0, 0.44 + r, -0.02 - r * 0.8], undefined, 0)),
+    ball(0.035, "#2a2024", [0.05, 0.6, -0.1]),
+  ]);
+/** Open suitcase full of sand from the desert */
+const sandCase = () =>
+  merge([
+    box([0.72, 0.2, 0.46], "#e0453a", [0, 0.1, 0], undefined, 0.04),
+    box([0.72, 0.46, 0.1], "#e0453a", [0, 0.42, -0.27], [-0.2, 0, 0], 0.04),
+    box([0.62, 0.37, 0.1], "#7a2422", [0, 0.42, -0.255], [-0.2, 0, 0], 0),
+    ...Array.from({ length: 9 }, (_, i) => ball(0.12 + random(`sand${i}`) * 0.05, ["#f0c878", "#e8b95f", "#f6d592"][i % 3], [(i % 3) * 0.2 - 0.2, 0.15 + (i > 5 ? 0.03 : 0) + (i % 3 === 1 ? 0.06 : 0), Math.floor(i / 3) * 0.12 - 0.12])),
+    ...Array.from({ length: 8 }, (_, i) => ball(0.05 + random(`sb${i}`) * 0.06, ["#f0c878", "#e8b95f"][i % 2], [(random(`sx${i}`) - 0.5) * 0.7, 0.02, 0.3 + random(`sz${i}`) * 0.2])),
+  ]);
+/** A ladder that comes from far below. Its top is at the height 0. */
+const ladder = () =>
+  merge([
+    ...[-0.2, 0.2].map((x) => box([0.05, 14, 0.05], "#a8693a", [x, -6.9, 0], undefined, 0)),
+    ...Array.from({ length: 42 }, (_, i) => box([0.4, 0.035, 0.04], "#c98a4a", [0, -0.12 - i * 0.33, 0], undefined, 0)),
+  ]);
 
 /** Town bus, 7 m long. It drives toward -x, and its door is on the side that we see. */
 const bus = () => {
@@ -461,7 +558,21 @@ export const TOON_HELD = {
   covers: <Made make={folded} />,
   /** For `onHead` */
   helmet: <Made make={helmet} />,
+  /** For `onHead` of the look "police" */
+  policeCap: (
+    <group position={[0, -0.05, 0]}>
+      <Made make={policeCap} />
+    </group>
+  ),
   halo: <Made make={halo} />,
+  /** For `onHead` of the look "mahabali" */
+  crown: (
+    <group position={[0, -0.07, 0]}>
+      <Made make={crown} />
+    </group>
+  ),
+  palmUmbrella: <Made make={palmUmbrella} />,
+  emptyPurse: <Made make={emptyPurse} />,
   hen: (
     <group position={[0, -0.08, 0]} rotation={[0, 0.9, 0]}>
       <Hen />
@@ -474,7 +585,7 @@ export const TOON_HELD = {
   ),
 } satisfies Record<string, ReactNode>;
 /** These stay upright, whatever the hand does */
-export const UPRIGHT: string[] = ["marks", "popcorn", "pappadam", "tea", "glassBlue", "glassGreen", "glassPink", "glassPlain", "mixGlass"];
+export const UPRIGHT: string[] = ["palmUmbrella", "emptyPurse", "marks", "popcorn", "pappadam", "tea", "glassBlue", "glassGreen", "glassPink", "glassPlain", "mixGlass"];
 export type ToonHeldName = keyof typeof TOON_HELD;
 
 const JACKFRUITS = Array.from({ length: 9 }, (_, i) => ({
@@ -512,6 +623,23 @@ export const TOON_PROPS = {
   ),
   /** A street dog that looks toward the camera. `text` is run, walk, bark, bow or sit, and "sit bag" gives it the bag of fish. */
   dog: (t, text = "sit") => <Dog t={t} mood={text.split(" ")[0] as DogMood} bag={text.endsWith("bag")} />,
+  /** Sits and looks toward the camera. `text` is the second when a finger pokes its nose: the eyes cross. */
+  cat: (t, text, since = 0) => <Cat t={t} mood={(text === undefined ? "sit" : since >= Number(text) ? "poked" : "sit") as CatMood} />,
+  brokenPot: () => <Made make={brokenPot} />,
+  /** Turns over in the air: move it with `to` */
+  policeCap: (_, _text, since = 0) => (
+    <group rotation={[since * 5, 0, since * 7]}>
+      <Made make={policeCap} />
+    </group>
+  ),
+  /** Hangs down from its place and swings. `text` is red, blue or green. */
+  washing: (t, text = "red") => (
+    <group rotation={[Math.sin(t * 3 + text.length) * 0.12, 0, Math.sin(t * 2.1 + text.length) * 0.03]}>
+      <Made make={WASHING[text as keyof typeof WASHING] ?? WASHING.red} />
+    </group>
+  ),
+  /** The Earth with a radius of 1 m. India looks toward the camera. */
+  globe: () => <Globe />,
   /** Drives to the left */
   bus: (t) => (
     <group position={[0, Math.abs(Math.sin(t * 14)) * 0.02, 0]}>
@@ -568,6 +696,12 @@ export const TOON_PROPS = {
   ),
   payasam: () => <Made make={bucket} />,
   podium: () => <Made make={podium} />,
+  /** Open treasure chest with only a cobweb in it */
+  emptyChest: () => <Made make={emptyChest} />,
+  /** Open suitcase full of sand */
+  sandCase: () => <Made make={sandCase} />,
+  /** Its top is at the place of the prop, it goes 14 m down */
+  ladder: () => <Made make={ladder} />,
   suitcase: () => <Made make={suitcase} />,
   paintBucket: () => <Made make={paintBucket} />,
   tollBooth: () => (

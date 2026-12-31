@@ -17,6 +17,7 @@ import { Aura, auraPulse, type AuraPower } from "../toon/Aura";
 import { Backdrop, ShadowGround } from "../toon/Backdrop";
 import type { BeardPlan } from "../toon/Beard";
 import type { HornPlan } from "../toon/Horn";
+import { Finger, type FingerPlan, type LooseFinger } from "../toon/Finger";
 import { ToonCinema } from "../toon/ToonCinema";
 import { type BeardSpot, ToonBeard } from "../toon/ToonBeard";
 import { ToonLane, type ToonSpot } from "../toon/ToonLane";
@@ -24,9 +25,11 @@ import { ToonPerson } from "../toon/ToonPerson";
 import { Rain, type RoadSign, type RoadSpot, ToonRoad } from "../toon/ToonRoad";
 import { type ToonFinish, ToonStage, type ToonTime } from "../toon/ToonStage";
 import { type SadyaPlan, ToonWedding, type WeddingSpot } from "../toon/ToonWedding";
+import { ToonUnder, type UnderSpot } from "../toon/ToonUnder";
 import { ToonTower, towerEnd, type TowerSpot } from "../toon/ToonTower";
 import { SOUND_WORDS, SoundWord, type SoundWordPlan } from "./SoundWord";
 import { Highlight, type HighlightPlan } from "./Highlight";
+import { Vector3 } from "three";
 import type { StoryVoice } from "./plan";
 import { type Speakers, talkOf } from "./talking";
 
@@ -73,6 +76,8 @@ export type ToonActor = {
   inCar?: boolean;
   /** A loudspeaker instead of the mouth, see `HornPlan` */
   horn?: HornPlan;
+  /** A pointing finger that grows, see `FingerPlan` */
+  finger?: FingerPlan;
 };
 export type ToonShot = {
   start: number;
@@ -82,7 +87,7 @@ export type ToonShot = {
   flip?: boolean;
   /** "lane" when left out */
   place?: ToonPlace;
-  spot?: ToonSpot | BridgeSpot | TowerSpot | RoadSpot | WeddingSpot | BeardSpot | "bridge" | "seats";
+  spot?: ToonSpot | BridgeSpot | TowerSpot | RoadSpot | WeddingSpot | BeardSpot | UnderSpot | "bridge" | "seats";
   /** Only for the place "painted": the picture public/places/<picture>.jpg */
   picture?: string;
   /** Only for the place "painted": false for sky and sea, where no shadow can fall */
@@ -119,6 +124,8 @@ export type ToonShot = {
   memory?: boolean;
   /** Sounds drawn as comic words */
   words?: SoundWordPlan[];
+  /** Fingers whose owner is not in the picture, with the skin of the person `of` */
+  fingers?: (LooseFinger & { of: PersonName })[];
   /** Prices in the air. `over` puts one above the head of somebody, moved by x, y, z. `from` is in seconds: below 0 it was there before the shot. */
   tags?: { text: string; over?: PersonName; x?: number; y?: number; z?: number; from?: number; color?: TagColor; size?: number }[];
   /** The same person many times. They pop up one after another, `gap` seconds apart. With `drift` they fly around their places. */
@@ -146,6 +153,8 @@ export const TOON_PLACES = {
     spots: ["yard", "top", "heaven", "space"],
     draw: ({ t, shot, long, since }) => <ToonTower t={t} spot={shot.spot as TowerSpot} floors={long} gate={gateAt(shot, since)} />,
   },
+  /** Below the house and on the other side of the Earth (story 30) */
+  under: { spots: ["soil", "pathalam", "america"], draw: ({ t, shot, long }) => <ToonUnder t={t} spot={shot.spot as UnderSpot} long={long} /> },
   wedding: {
     spots: ["table", "stage"],
     draw: ({ t, shot, since, length }) => <ToonWedding t={t} spot={shot.spot as WeddingSpot} time={shot.time} plan={shot.sadya} since={since} length={length} />,
@@ -166,7 +175,7 @@ export const TOON_PLACES = {
 } satisfies Record<string, { spots: string[]; draw: (now: { t: number; shot: ToonShot; long: number; far: number; since: number; length: number }) => ReactNode }>;
 
 /** Length of the bridge at `t` seconds of the shot. A short stretch goes a little too far and swings back. A long one would run people over. */
-const longAt = ({ place, long = place === "tower" ? 1 : place === "beard" ? 0 : 16, growAt = 0.25, growFor = 0.7 }: ToonShot, t: number) =>
+const longAt = ({ place, long = place === "tower" || place === "under" ? 1 : place === "beard" ? 0 : 16, growAt = 0.25, growFor = 0.7 }: ToonShot, t: number) =>
   Array.isArray(long)
     ? interpolate(t, [growAt, growAt + growFor], long, { easing: Easing.out(Math.abs(long[1] - long[0]) > 5 ? Easing.cubic : Easing.back(1.4)), extrapolateLeft: "clamp", extrapolateRight: "clamp" })
     : long;
@@ -176,6 +185,15 @@ const beardAt = ({ long, growAt = 0.2, growFor = 0.45 }: BeardPlan, t: number) =
 /** Length of a loudspeaker at `t` seconds of the shot. It jumps out and swings back. */
 const hornAt = ({ long, growAt = 0.05, growFor = 0.3 }: HornPlan, t: number) =>
   Array.isArray(long) ? Math.max(0, interpolate(t, [growAt, growAt + growFor], long, { easing: Easing.out(Easing.back(long[1] > 1 ? 1.1 : 2)), extrapolateLeft: "clamp", extrapolateRight: "clamp" })) : long;
+/** Length of a finger at `t` seconds of the shot, as a part of its way */
+const fingerAt = ({ long = 1, growAt = 0.05, growFor = 0.35 }: Omit<FingerPlan, "to">, t: number) =>
+  Array.isArray(long) ? Math.max(0, Math.min(1, interpolate(t, [growAt, growAt + growFor], long, { easing: Easing.inOut(Easing.quad), extrapolateLeft: "clamp", extrapolateRight: "clamp" }))) : long;
+/** Points of the shot, seen from the feet of a person who stands at `at` and is turned */
+const fromFeet = (points: V3[], at: V3, turn: number, tall: number) =>
+  points.map(([x, y, z]): V3 => {
+    const [dx, dz] = [x - at[0], z - at[2]];
+    return [(dx * Math.cos(turn) - dz * Math.sin(turn)) / tall, (y - at[1]) / tall, (dx * Math.sin(turn) + dz * Math.cos(turn)) / tall];
+  });
 export type ToonPlace = keyof typeof TOON_PLACES;
 
 /** `y` and `h` are the middle and the height of what must be seen, as parts of the height of the person */
@@ -326,7 +344,12 @@ export const toonProblems = (shot: ToonShot, length: number) => {
     known("face", group.face, TOON_MOODS);
     if (group.at.length > 14) wrong.push("at most 14 copies");
   }
+  for (const finger of shot.fingers ?? []) {
+    known("owner of the finger", finger.of, PEOPLE);
+    if ((finger.path?.length ?? 0) < 2) wrong.push("a loose finger needs a `path` of at least 2 points");
+  }
   for (const actor of shot.cast) {
+    if (actor.finger && !actor.finger.to?.length) wrong.push(`the finger of ${actor.look} needs points in \`to\``);
     known("look", actor.look, PEOPLE);
     known("action", actor.action, TOON_ACTIONS);
     known("face", actor.face, TOON_MOODS);
@@ -368,7 +391,7 @@ export const ToonPicture = ({
   const marks = MARKS[Math.min(MARKS.length, Math.max(1, shot.cast.length)) - 1];
 
   const long = longAt(shot, t);
-  const end: V3 = shot.place === "bridge" ? bridgeEnd((shot.spot as BridgeSpot) ?? "deck", long) : shot.place === "tower" ? towerEnd((shot.spot as TowerSpot) ?? "yard", long) : [0, 0, 0];
+  const end: V3 = shot.place === "bridge" ? bridgeEnd((shot.spot as BridgeSpot) ?? "deck", long) : shot.place === "tower" ? towerEnd((shot.spot as TowerSpot) ?? "yard", long) : shot.place === "under" && shot.spot === "america" ? towerEnd("yard", long) : [0, 0, 0];
   const people = shot.cast.map((actor, i) => {
     const [mark, z] = marks[Math.min(i, marks.length - 1)];
     const at: V3 = actor.at ? [...actor.at] : [mark, 0, z];
@@ -454,6 +477,9 @@ export const ToonPicture = ({
             {(TOON_PROPS[prop] as (t: number, text?: string, since?: number, talk?: number) => ReactNode)(now, text, t, speaks && talkOf(speaks, now, beat, voice, speakers)?.open)}
           </group>
         ))}
+        {(shot.fingers ?? []).map(({ of, path, thick, ...plan }, i) => (
+          <Finger key={i} points={path.map((p) => new Vector3(...p))} long={fingerAt(plan, t)} thick={thick} skin={PEOPLE[of].face.skin} />
+        ))}
         {(shot.tags ?? []).map(({ text, over, x = 0, y = 0, z = 0, from = 0.25, color, size }, i) => {
           const owner = people.find((p) => p.look === over);
           const base: V3 = owner ? [owner.at[0], owner.at[1] + heightOf(owner.look) + 0.07, owner.at[2]] : [0, 0, 0];
@@ -497,6 +523,7 @@ export const ToonPicture = ({
               turn={framing.behind ? p.turn + Math.PI : p.turn}
               beard={p.beard ? { ...p.beard, long: beardAt(p.beard, t) } : undefined}
               horn={p.horn ? { long: hornAt(p.horn, t), side: p.horn.side, up: p.horn.up } : undefined}
+              finger={p.finger ? { ...p.finger, to: fromFeet(p.finger.to, p.at, framing.behind ? p.turn + Math.PI : p.turn, (PEOPLE[p.look] as Person).tall ?? 1), long: fingerAt(p.finger, t) } : undefined}
               onHead={p.onHead ? TOON_HELD[p.onHead] : undefined}
               bigHead={p.head ? headAt(p.head, t, now, p.look.length) : undefined}
             />

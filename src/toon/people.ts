@@ -32,6 +32,8 @@ export type Person = {
   /** Dark lenses in the glasses */
   shades?: boolean;
   jewels?: boolean;
+  /** With `jewels`: so many heavy gold chains more */
+  chains?: number;
   /** Towel over the shoulder */
   towel?: string;
   shoes?: string;
@@ -239,6 +241,17 @@ export const PEOPLE = {
     hair: "short",
     face: { skin: "#a5683f", mustache: true },
   },
+  /** Policeman, with `onHead: "policeCap"` */
+  police: {
+    body: "man",
+    belly: 0.35,
+    top: { kind: "shirt", color: "#c9a468" },
+    bottom: { kind: "trousers", color: "#a9824a" },
+    hair: "short",
+    face: { skin: "#9a5f3a", mustache: true },
+    shoes: "#6b3a22",
+    sneakers: true,
+  },
   /** Panchayat secretary */
   secretary: {
     body: "man",
@@ -301,6 +314,34 @@ export const PEOPLE = {
     hair: "long",
     face: { skin: "#a96c43", lashes: true, bindi: "#5b2a86" },
     jewels: true,
+  },
+  /** Sarasu with all her gold, which is not real */
+  goldSarasu: {
+    body: "woman",
+    tall: 0.98,
+    wide: 1.08,
+    belly: 0.3,
+    top: { kind: "blouse", color: "#f2c230" },
+    bottom: { kind: "sari", color: "#c2337a", pattern: "dots", second: "#ffd9ea", border: "#5b2a86" },
+    hair: "long",
+    face: { skin: "#a96c43", lashes: true, bindi: "#5b2a86" },
+    jewels: true,
+    chains: 4,
+  },
+  /** King of Pathalam, round and kind. Give him the crown with `onHead`. */
+  mahabali: {
+    body: "man",
+    tall: 1.07,
+    wide: 1.12,
+    belly: 1.15,
+    top: { kind: "none", color: "#ffffff" },
+    bottom: { kind: "mundu", color: "#ffc93a", border: "#c4212f" },
+    hair: "long",
+    face: { skin: "#b87a4e", mustache: true, curled: true, bindi: "#c4212f" },
+    towel: "#c4212f",
+    jewels: true,
+    chains: 3,
+    shoes: "#8a4a26",
   },
   /** Uncle from the Gulf: dark glasses, gold, bright shirt */
   ammavan: {

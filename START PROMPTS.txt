@@ -1,0 +1,89 @@
+START PROMPTS FOR A NEW VIDEO
+Open a new session in F:\AI-instagram-2\Another One (worktree off).
+Copy one block, fill in the ______ and send it.
+
+
+==================================================
+1. STORY FIRST, STYLE LATER (the usual way)
+==================================================
+
+New Power Naadu video. Use caveman mode for fewer tokens.
+Read house-style.md in the story-video skill first.
+
+Suggest 5 story ideas like our hits: the growing beard, the boasting house, the big heads.
+One everyday sentence people really say, one silly rule, and it grows out of control. 45 to 50 seconds.
+Do not repeat an idea from the stories folder.
+For each idea: the sentence, what happens, the biggest moment, the last joke. Two lines each.
+My wish for this one (may stay empty): ______
+
+I choose one. Then write the Malayalam script and wait for my yes.
+Then ask me for the style (painted / classic), and say which one fits this story better.
+Then give me the AI Studio voice script: one tab, two voices, tone changes for each character. Wait for my audio.
+
+Short answers for the next steps:
+   Idea ___. Write the script.
+   Script is good. Style: ______. Give me the voice script.
+
+
+==================================================
+2. NEW VIDEO, I HAVE A SCRIPT
+==================================================
+
+New Power Naadu video, ______ style (painted / classic).
+Use caveman mode for fewer tokens.
+Read house-style.md in the story-video skill first.
+
+Theme / narrator mood: ______ (funny / scary / emotional)
+
+Script:
+______
+
+First give me the AI Studio voice script: one tab, two voices, tone changes for each character. Then wait for my audio.
+
+
+==================================================
+3. NEW VIDEO, I ONLY HAVE AN IDEA
+==================================================
+
+New Power Naadu video, ______ style (painted / classic).
+Use caveman mode for fewer tokens.
+Read house-style.md in the story-video skill first.
+
+Theme / narrator mood: ______ (funny / scary / emotional)
+
+Idea: ______
+
+Write the script first: 45 to 50 seconds, one silly rule that grows out of control, like the beard and big head videos. Wait for my yes.
+Then give me the AI Studio voice script: one tab, two voices, tone changes for each character. Then wait for my audio.
+
+
+==================================================
+4. THE AUDIO IS READY (same session)
+==================================================
+
+Here is the audio: "Downloads\______.wav"
+Make the full video, cover and post texts.
+Reuse the painted places we have. New places only if needed, on one sheet.
+
+(Classic style: leave out the last line.)
+
+
+==================================================
+5. CHANGES (all in one message)
+==================================================
+
+Changes:
+1. at 0:__ : ______
+2. at 0:__ : ______
+Keep everything else the same.
+
+
+==================================================
+6. VIEWS OF A POSTED VIDEO
+==================================================
+
+Story ______, posted on ______.
+Views after 3 days: ______
+Views after 7 days: ______
+Stayed to watch: ______ %
+Put this in the table of animation-styles.md.

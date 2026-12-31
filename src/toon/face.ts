@@ -38,6 +38,8 @@ export type FaceLook = {
   lashes?: boolean;
   bindi?: string;
   mustache?: boolean;
+  /** A large mustache whose ends curl up, for a king */
+  curled?: boolean;
   wrinkles?: boolean;
   /** These are made from the skin when they are left out */
   blush?: string;
@@ -242,7 +244,19 @@ const paintFace = (look: FaceLook, hair: string, mood: ToonMood, painted: boolea
         c.moveTo(-0.16, my);
         c.quadraticCurveTo(0, my - (mood.mouth === "smile" ? 0.1 : 0), 0.16, my);
       });
-    if (look.mustache)
+    if (look.mustache && look.curled)
+      for (const s of [-1, 1]) {
+        const shape = () => {
+          c.moveTo(0, -0.27);
+          c.bezierCurveTo(s * 0.14, -0.22, s * 0.3, -0.36, s * 0.46, -0.3);
+          c.bezierCurveTo(s * 0.58, -0.26, s * 0.62, -0.14, s * 0.52, -0.1);
+          c.bezierCurveTo(s * 0.72, -0.12, s * 0.7, -0.36, s * 0.5, -0.43);
+          c.bezierCurveTo(s * 0.34, -0.48, s * 0.12, -0.44, 0, -0.38);
+        };
+        fill(hair, shape);
+        line(0.012, INK, shape);
+      }
+    else if (look.mustache)
       for (const s of [-1, 1]) {
         const shape = () => {
           c.moveTo(0, -0.285);

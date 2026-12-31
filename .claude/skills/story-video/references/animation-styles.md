@@ -7,7 +7,7 @@ The user wants both (31 December 2026): some videos in the old one, some in the 
 | Look | flat colors, strong ink lines, places built from shapes | soft shadows, paper grain, thin brown lines, real noses, people before a watercolour painting |
 | Top of `shots.json` and `cover.json` | `"style": "cartoon"` | `"style": "cartoon", "finish": "painted"` |
 | Place | every place in `cartoon.md` | `"place": "painted", "picture": "lane"`; the other places work too, but look plainer |
-| Used in | stories 17 to 26 and 28 | story 27, test clip `src/videos/PaintedLane.tsx` |
+| Used in | stories 17 to 26 and 28 | stories 27 and 29, test clip `src/videos/PaintedLane.tsx` |
 | Best for | places that grow or change: bridge, tower, road | faces, reactions, everyday places |
 
 People, actions, faces, cameras, captions and sounds are the same in both.
@@ -41,3 +41,4 @@ Add a line for each posted video. Ask the user for the numbers; compare at the s
 |---|---|---|---|---|---|---|
 | 25 beard | classic | | | | over 1M (total, day unknown) | |
 | 27 big heads | painted | 0:53 | | | | |
+| 29 growing finger | painted | 0:47 | | | | |

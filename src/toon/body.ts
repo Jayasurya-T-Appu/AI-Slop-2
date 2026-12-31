@@ -368,6 +368,11 @@ export const buildStill = (person: Person) => {
         around: 7,
       }),
       ...[-1, 1].map((s) => blob([0.013, 0.019, 0.013], [s * (head.w + 0.006), head.y - head.h * 0.32, -0.005], 12)),
+      // Heavier chains, one below the other
+      ...Array.from({ length: person.chains ?? 0 }, (_, i) => {
+        const deep = 0.12 + i * 0.045;
+        return limb(around(14, 1.3).map((a) => onBody(r, a, neck(0.9) + 0.02 - deep * k * Math.cos((a / 1.3) * (Math.PI / 2)), 0.02 + i * 0.003)), [i % 2 ? 0.013 : 0.009], { steps: 36, around: 8 });
+      }),
     );
   }
   let drape: BufferGeometry | null = null;

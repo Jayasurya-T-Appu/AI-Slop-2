@@ -6,6 +6,7 @@ import { bottomPicture, drapePicture, overPicture, topPicture } from "./cloth";
 import { facePicture, type ToonMood } from "./face";
 import { PEOPLE, type Person, type PersonName } from "./people";
 import { Beard } from "./Beard";
+import { aimArm, HandFinger } from "./Finger";
 import { heldHornAt, Horn } from "./Horn";
 import { TOON_HELD, UPRIGHT, type ToonHeldName } from "./things";
 import type { V3 } from "./shapes";
@@ -35,6 +36,7 @@ export const ToonPerson = ({
   horn,
   headSize = 1,
   bigHead,
+  finger,
 }: {
   who: PersonName;
   action?: ToonActionName;
@@ -64,6 +66,8 @@ export const ToonPerson = ({
   headSize?: number | V3;
   /** A swollen head that stands on the neck, covers no chest, and swings around the neck by `tilt` */
   bigHead?: { size: V3; tilt: V3 };
+  /** A pointing finger that has grown: `to` in meters from the feet, `long` 0 to 1. See Finger.tsx. */
+  finger?: { to: V3[]; long: number; thick?: number; hand?: "left" | "right" };
 }) => {
   const person: Person = PEOPLE[who];
   const painted = useContext(FinishContext) === "painted";
@@ -77,6 +81,8 @@ export const ToonPerson = ({
   const mood: ToonMood = horned ? { ...own, happyEyes: false, mouth: "oh" } : own;
   const chair: Partial<ToonPose> = seated ? seatOf(body, acted.bob) : {};
   const pose: ToonPose = { ...acted, ...chair, ...change };
+  const aimed = finger ? aimArm(body, pose, finger.to[0], finger.hand) : undefined;
+  if (aimed) pose.arms = { ...pose.arms, [aimed.side]: aimed.arm };
   // Only a new pose makes new shapes
   const poseKey = JSON.stringify(pose);
   const moving = useMemo(() => buildMoving(person, JSON.parse(poseKey)), [person, poseKey]);
@@ -134,6 +140,9 @@ export const ToonPerson = ({
         </group>
         </group>
       </group>
+      {finger && aimed && finger.long > 0 ? (
+        <HandFinger body={body} pose={pose} hipY={moving.hipY} grip={moving.arms[aimed.side === "left" ? 1 : 0].grip} side={aimed.side} to={finger.to} long={finger.long} thick={finger.thick} skin={skin} />
+      ) : null}
       {beard && beard.long > 0.01 ? <Beard {...beard} body={body} pose={pose} hipY={moving.hipY} t={now} /> : null}
     </group>
     </GrainContext.Provider>

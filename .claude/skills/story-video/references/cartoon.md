@@ -79,3 +79,21 @@ Most stories need one new place or thing. Show the user a picture of it before t
 - `"horn": { "long": 0.34 }` on a person: the mouth becomes a loudspeaker (`src/toon/Horn.tsx`). `growAt` and `growFor` (seconds in the shot) let it grow, `side` and `up` turn it; longer than 0.8 m it bends up to the sky. Leave room for it at the right edge of the picture. Not with the action `talk` on a child: the hand goes into it.
 - Actions `blare` (with the horn), `whisper`, `coverEars`, `carryHorn` (with `"holding": "horn"`, both hands under it; never `carry`, whose fingers go through it, and not for children: short arms). To hold: `popcorn`, `horn`. Prop `hotelParcels` with `text`.
 - Place `cinema`, spot `seats` (`src/toon/ToonCinema.tsx`): first row z 0, x -1.5 to 1.5 in steps of 0.75; second row `[x, 0.3, -1.15]`, x ±0.375 and ±1.125.
+
+## New with story 29
+
+`stories/29-njanalla/` is the example (painted).
+
+- `"finger": { "to": [[x, y, z], ...], "long": [0, 1], "growAt": 0.05, "growFor": 0.35, "thick": 0.026 }` on a person: a pointing finger that grows through these points of the shot (`src/toon/Finger.tsx`). `long` is a part of the way, `[1, 0]` pulls it back. The hand aims at the first point: keep it 0.3 m or more beyond the hand, or the finger bends back sharply. Use the action `proud` for the other hand. No thick finger that stands straight up.
+- `"fingers": [{ "of": "mla", "path": [...], "long", "growAt", "growFor", "thick" }]` on a shot: fingers whose owner is outside the picture.
+- Look `police` with `"onHead": "policeCap"`. Props: `cat` (`text` is the second when its nose is poked), `brokenPot`, `policeCap` (turns in the air, with `to`), `washing` (`text` red, blue, green), `globe` (radius 1 m).
+- Painted places `29-bus` `29-bridgenew` `29-bridgedown` `29-treetops` `29-earth`.
+
+## New with story 30
+
+`stories/30-kaashilla/` is the example (classic, part two of the boasting house; `make_voice.py` joins several recordings and shortens long silences).
+
+- **place** `tower`, spot `yard`: `long` below 1 lets the house go into the ground, with a hole. `[1, 0.7]` half in, `[1, -0.3]` gone. A person with `"end": true` at `[x, 0.34, -2.15]` stands on the veranda and goes down with it. From about 3 floors on, `end` is the highest balcony, as before.
+- **place** `under` (`src/toon/ToonUnder.tsx`): **spot** `soil` (cut through the ground, `long` is the depth in meters: well on the right down to 14, hot from about 45, `[52, 100]` falls through the Earth) `pathalam` (hall of Mahabali, flower carpet, lamps) `america` (street, `long` as in the yard).
+- Looks `mahabali` (with `"onHead": "crown"`) and `goldSarasu` (`"speakers": { "sarasu": "goldSarasu" }`). `chains` in `people.ts` hangs more gold on anybody with `jewels`; `curled` is a king's mustache.
+- To hold: `palmUmbrella` (with the action `proud`, or the stick crosses the face), `emptyPurse` (with a moth). Props `emptyChest`, `sandCase`, `ladder` (its top is at the place).

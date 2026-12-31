@@ -27,8 +27,12 @@ const BACK = -3.4;
 const STAND = 0.6;
 export const HEAVEN_HOUSE: V3 = [-1.75, 0, -2.2];
 const balcony = (floors: number) => GROUND + Math.max(0, floors - 2) * FLOOR;
+/** Below one floor the house goes into the ground: at 0 only the roof is left, at -0.2 all of it is gone */
+export const sinkOf = (floors: number) => Math.min(0, floors - 1) * 3.7;
 export const towerEnd = (spot: TowerSpot, floors: number): V3 =>
-  spot === "yard" ? [0, balcony(floors), BACK + STAND] : spot === "heaven" ? [HEAVEN_HOUSE[0], floors * FLOOR, HEAVEN_HOUSE[2] + STAND] : [0, 0, 0];
+  spot === "yard" && floors <= 1
+    ? [0, sinkOf(floors), 0]
+    : spot === "yard" ? [0, balcony(floors), BACK + STAND] : spot === "heaven" ? [HEAVEN_HOUSE[0], floors * FLOOR, HEAVEN_HOUSE[2] + STAND] : [0, 0, 0];
 
 const WALLS = ["#ffd35c", "#f48fb1", "#7fd1c4", "#f7a35c", "#a99be8", "#9fd46a"];
 const WOOD = "#7a4526";
@@ -83,7 +87,7 @@ const useParts = () =>
   );
 
 /** `from` and `to` limit what is drawn, in meters above the ground: a hundred floors are not all in the picture */
-const Tower = ({ floors, from = -99, to = 999 }: { floors: number; from?: number; to?: number }) => {
+export const Tower = ({ floors, from = -99, to = 999 }: { floors: number; from?: number; to?: number }) => {
   const g = useParts();
   const above = Math.max(0, floors - 1);
   const full = Math.floor(above + 1e-6);
@@ -109,9 +113,30 @@ const Tower = ({ floors, from = -99, to = 999 }: { floors: number; from?: number
   );
 };
 
+/** Dark hole with a rim of soil, where the house goes into the ground */
+export const Hole = ({ color = "#b9693f" }: { color?: string }) => {
+  const g = useMemo(
+    () => ({
+      dark: tube([3.1, 3.1, 0.03], "#2c1512", [0, 0, 0], undefined, 36),
+      rim: join(range(30).map((i) => {
+        const a = (i / 30) * Math.PI * 2;
+        const r = 0.3 + random(`rim${i}`) * 0.25;
+        return blob([r * 1.3, r * 0.75, r], [Math.cos(a) * 3.15, 0, Math.sin(a) * 3.15], 12);
+      })),
+    }),
+    [],
+  );
+  return (
+    <group position={[0, 0.03, BACK - 0.7]} scale={[1, 1, 0.86]}>
+      <Toon geometry={g.dark} color="#2c1512" shadow={false} />
+      <Toon geometry={g.rim} color={color} shadow={false} />
+    </group>
+  );
+};
+
 const DOMES = { day: ["#d8f0fb", "#74c1f2", "#2f8fe0"], high: ["#8fb4f5", "#5a4fc0", "#1b1650"], heaven: ["#fff1b8", "#ffc9a0", "#f59ac0"], space: ["#1a1546", "#120f38", "#0b0928"] };
 /** Sky all around. `high` 0 to 1 goes from the blue day to the edge of space. */
-const Dome = ({ kind, high = 0 }: { kind: keyof typeof DOMES; high?: number }) => {
+export const Dome = ({ kind, high = 0 }: { kind: keyof typeof DOMES; high?: number }) => {
   const step = Math.round(high * 24) / 24;
   const g = useMemo(() => {
     const s = new SphereGeometry(200, 32, 48);
@@ -283,9 +308,9 @@ const Heaven = ({ t, floors, gate }: { t: number; floors: number; gate: number }
   );
 };
 
-const [KOCHI_LON, KOCHI_LAT, TILT] = [(76.24 * Math.PI) / 180, (9.97 * Math.PI) / 180, 0.62];
+export const [KOCHI_LON, KOCHI_LAT, TILT] = [(76.24 * Math.PI) / 180, (9.97 * Math.PI) / 180, 0.62];
 /** Coasts around the Arabian Sea from the map of the bridge story, the rest is only hinted at */
-const paintEarth = () =>
+export const paintEarth = () =>
   paint(2048, 1024, (c) => {
     c.fillStyle = "#3fa9e0";
     c.fillRect(0, 0, 2048, 1024);
@@ -366,8 +391,9 @@ export const ToonTower = ({ t, spot = "yard", floors = 1, gate = 0 }: { t: numbe
             <Yard />
           </group>
         ) : null}
-        <group position={[0, 0, spot === "top" ? 0 : BACK]}>
-          <Tower floors={floors} from={y - 30} to={y + 150} />
+        {spot === "yard" && floors < 0.97 ? <Hole /> : null}
+        <group position={[0, spot === "yard" ? sinkOf(floors) : 0, spot === "top" ? 0 : BACK]}>
+          <Tower floors={Math.max(1, floors)} from={y - 30} to={y + 150} />
         </group>
         <Banks t={t} base={spot === "top" ? y : 40} />
       </group>
