@@ -10,6 +10,7 @@ Remotion renders React to video; Three.js (via `@remotion/three` and React Three
 - `npm run render -- Demo out/demo.mp4`: render a video by composition id
 - `npm run still -- Demo out/frame.png --frame=90`: render one frame
 - `npm run typecheck`
+- `npm run toon-check`: tests the cartoon people in every action, without drawing
 
 ## Layout
 
@@ -43,6 +44,17 @@ Remotion renders React to video; Three.js (via `@remotion/three` and React Three
 - `talk={{ open, wide }}` (0 to 1) moves the mouth and keeps the feeling of the face. In stories `src/story/talking.ts` fills it from the voice.
 - `src/story/life.ts` holds what makes people look alive in every action: uneven blinks, a swing into gestures after a cut, a start of surprise, hands that rest when the person is silent. `stretch` squashes and stretches the whole body. New actions build on `idle` and use `beat` (each word) and `speech` (is this person speaking).
 - Style: rounded boxes, layered clothes as separate pieces, hair made of many tufts, flat shoes with soles.
+
+## Cartoon style (beside the block style)
+
+- Code in `src/toon/`: smooth people, flat colors and ink lines. Use `<ToonStage background>` (not `<Stage>`) and `<Toon geometry color>` for every shape, with `<CameraRig>` inside. Lengths are in meters.
+- `<ToonPerson who="omana" action="shocked" t={t} talk={0 to 1} position turn />`. A person is one short entry in `people.ts` (body, `top`, `bottom`, hair, skin). An action is one entry in `actions.ts`: it puts hands at named places (`"cheek"`, `"hip"`, `"nose"`) and feet on the ground, and knees, elbows and clothes follow for every body. New cloth: `TOPS` and `BOTTOMS` in `body.ts`; new print: `PATTERNS` in `cloth.ts`.
+- After a change of a body, a cloth or an action run `npm run toon-check` (every person in every action: broken shapes, legs through skirts), then look at a still of `ToonPeople`. `ToonTest` is the example scene, with `<ToonLane>` and `<Hen>`.
+- `<ToonStage finish="painted">` (in stories `"finish": "painted"`): soft shadows, paper grain and thin brown lines, taken from a Google Flow clip the user liked. Without it the look is `flat`. `ToonPictures` draws people in either finish for other tools.
+- **Painted places**, the newer of two looks: `<Backdrop src t height position>` (its `rich`, 0.8, gives the pale paintings strong colours, which the user asked for) and `<ShadowGround />` (`src/toon/Backdrop.tsx`) behind people with `finish="painted"`. `scripts/cover_art.py --place out/places/x.png 11 27 42 < text` paints three to choose from with the local model; the chosen one goes to `public/places/`. `src/videos/PaintedLane.tsx` (24 pictures per second) is the example, also for weight, late reactions and squash. In stories: `"place": "painted", "picture": "lane"`. Both styles, classic and painted, stay in use: `references/animation-styles.md` in the story-video skill. What to aim for: `references/flow-lessons.md` in the story-video skill.
+- A shape without `userData.line` (plain `<mesh>`) gets no ink lines: use this for sky and clouds.
+- In stories: `"style": "cartoon"` at the top of `shots.json` and `cover.json`. `src/story/toon.tsx` has its form, cameras, checks and places (`TOON_PLACES`); things to hold or put on the ground are in `src/toon/things.tsx`. The cover is the drawn picture with the title, without the image model. The guide is `.claude/skills/story-video/references/cartoon.md`.
+- `<ToonLane spot="lane" | "yard" time="morning" | "evening" | "night" />` with `<ToonStage time>`: a lane with a laterite wall, and the yard in front of the house.
 
 ## Sets
 
@@ -96,14 +108,15 @@ Remotion renders React to video; Three.js (via `@remotion/three` and React Three
 
 - Put a recording in `public/voice/`, then `npm run captions -- name.mp3 [language]`. It writes `name.json` with the time of each word (runs locally in `.venv-captions`; edit the JSON to fix a wrong word).
 - Wrap a video's sounds in `<WithVoice voice={voice}>` and use `<Sfx sound="..." at={seconds} volume={...} />`, both in `src/components/Voice.tsx`. It plays the voice, shows the captions, and lowers every `<Sfx>` while someone speaks. Use `<Sfx>`, not plain `<Audio>`, so that sounds are lowered.
+- Cartoon stories use `"captions": "box"`: a small comic box at the top (`BoxCaptions.tsx`), and `"box": "danger"` and others on a shot let the box act (`boxEffects.tsx`). The font is in `public/fonts/`.
 - The `Talk` composition is the template: props `voiceName` and `time`. Its length follows the recording.
 
 ## From script to post
 
 1. `voice-and-sound`: script to finished sound. Its engine, tunes and effects are in `sound/`. `sound/app` is a copy from `F:\AI-Instagram\Roblox-Video-Setup`; only its sound part is used here.
 2. `story-video`: finished sound to shots, cover and post texts.
-3. Each story is one folder, `stories/<name>/`. A friend pulls it and double-clicks its `MAKE VIDEO.bat` (`scripts/make-video.mjs`), which makes the voices, the cover (`scripts/cover_art.py`) and the video in that folder. `public/stories/` is a copy made by `scripts/sync-stories.mjs`: never edit it.
-   `3 - MAKE MANY VIDEOS.bat` opens a window (`scripts/bulk.ps1`, WPF in Windows PowerShell, ASCII only) that runs `make-video.mjs <name> --app` for one story after another and reads its `@step`, `@bar` and `@warn` lines. A story is done when its .mp4 exists, or as `sound/marked.txt` says (set by hand in the window, not in git). A later edit of the story does not undo that. A story made on the writer's PC is not sent: list it in `stories/made-elsewhere.json` (the window then shows it as done) and in `.gitignore`.
+3. Each story is one folder, `stories/<name>/`. **Stories stay on this PC and are never committed**, nor are their painted places (`public/places/<number>-*`): the repository holds only the tools. To make a story on another PC, copy its folder there by hand. There, double-click its `MAKE VIDEO.bat` (`scripts/make-video.mjs`), which makes the voices, the cover (`scripts/cover_art.py`) and the video in that folder. `public/stories/` is a copy made by `scripts/sync-stories.mjs`: never edit it.
+   `3 - MAKE MANY VIDEOS.bat` opens a window (`scripts/bulk.ps1`, WPF in Windows PowerShell, ASCII only) that runs `make-video.mjs <name> --app` for one story after another and reads its `@step`, `@bar` and `@warn` lines. A story is done when its .mp4 exists, or as `sound/marked.txt` says (set by hand in the window, not in git). A later edit of the story does not undo that. A story listed in `stories/made-elsewhere.json` was made on another PC, and the window shows it as done.
    Two channels: `stories/<name>/` is Malayalam (Power Naadu), `stories/<name>-en/` is English (BloxTales), each a complete story folder with its own video and done mark. The window has a tick box for each language.
    A recording `stories/<name>/voice/lineNN.wav` is used as it is instead of the voice model, so the voice is the same on every PC. The user makes it in Google AI Studio from a script with a feeling for each line, and it is cut into lines here. `"bgm": 0.55` at the top of `story.json` makes the music softer, `"loud"` sets one line.
 4. Shots of such a story use `line` and `at`, never `start`: voice lengths differ a little between PCs.

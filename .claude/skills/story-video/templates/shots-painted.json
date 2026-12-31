@@ -1,0 +1,17 @@
+{
+ "style": "cartoon",
+ "finish": "painted",
+ "voice": "made/<name>",
+ "format": "tall",
+ "captions": "box",
+ "tail": 0,
+ "speakers": { "": "ravi" },
+ "strong": [],
+ "shots": [
+  {
+   "line": 1, "text": "", "camera": "wide", "focus": "shashi", "place": "painted", "picture": "lane", "time": "morning",
+   "view": { "from": [0, 1.55, 6.4], "look": [0, 1.62, 0], "fov": 36 },
+   "cast": [{ "look": "shashi", "action": "proud", "at": [0, 0, 0] }]
+  }
+ ]
+}

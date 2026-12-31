@@ -25,7 +25,8 @@ import { Room, type RoomSpot, roomStage } from "../sets/Room";
 import { act, FACE_FROM_ACTION, SPEED } from "./acting";
 import { CAMERAS, frameShot } from "./cameras";
 import { Drips, drawProp } from "./props";
-import type { Plan, Shot, StoryVoice } from "./plan";
+import type { Plan, Shot, StoryVoice, ToonPlan } from "./plan";
+import { ToonPicture, type ToonShot } from "./toon";
 import { Highlight } from "./Highlight";
 import { blinkOf, speechOf } from "./life";
 import { linesOf, talkOf } from "./talking";
@@ -83,7 +84,7 @@ export type StoryProps = {
   name: string;
   /** Also stops for shots that are too short or too long */
   strict?: boolean;
-  plan?: Plan | null;
+  plan?: Plan | ToonPlan | null;
   voice?: StoryVoice | null;
 };
 
@@ -91,16 +92,17 @@ export const Story = ({ plan, voice }: StoryProps) => {
   const { durationInFrames, fps } = useVideoConfig();
   if (!plan || !voice) return null;
   const end = durationInFrames / fps;
-  const shots = plan.shots.map((shot, i) => ({
-    ...shot,
-    index: i,
-    length: (plan.shots[i + 1]?.start ?? end) - shot.start,
-  }));
+  const timed = <S extends { start: number }>(list: S[]) =>
+    list.map((shot, i) => ({ ...shot, index: i, length: (list[i + 1]?.start ?? end) - shot.start }));
   return (
     <AbsoluteFill style={{ backgroundColor: "#0c1c52" }}>
-      <Picture shots={shots} voice={voice} rule={plan.rule} speakers={plan.speakers} />
-      <WithVoice voice={voice} strong={plan.strong}>
-        {voice.mixed ? null : <StorySounds shots={shots} />}
+      {plan.style === "cartoon" ? (
+        <ToonPicture finish={plan.finish} shots={timed(plan.shots)} voice={voice} speakers={plan.speakers} />
+      ) : (
+        <Picture shots={timed(plan.shots)} voice={voice} rule={plan.rule} speakers={plan.speakers} />
+      )}
+      <WithVoice voice={voice} strong={plan.strong} captions={plan.captions} effects={plan.style === "cartoon" ? plan.shots.map(({ start, box, aura }) => ({ start, effect: box, quiet: aura && !aura.wait })) : undefined} talkers={voice.sentences}>
+        {voice.mixed ? null : <StorySounds shots={timed<Shot | ToonShot>(plan.shots)} />}
       </WithVoice>
     </AbsoluteFill>
   );
@@ -513,9 +515,10 @@ export const Picture = ({
   );
 };
 
-const StorySounds = ({ shots }: { shots: TimedShot[] }) => {
+type HeardShot = (Shot | ToonShot) & { index: number; length: number };
+const StorySounds = ({ shots }: { shots: HeardShot[] }) => {
   // Background sounds for each stretch of shots, without a break at the cuts
-  const stretches = (test: (shot: TimedShot) => boolean) => {
+  const stretches = (test: (shot: HeardShot) => boolean) => {
     const found: { from: number; length: number }[] = [];
     shots.forEach((shot, i) => {
       if (!test(shot)) return;
@@ -529,7 +532,7 @@ const StorySounds = ({ shots }: { shots: TimedShot[] }) => {
       sound: "wind",
       volume: 0.5,
       when: stretches(
-        (s) => s.time !== "morning" && s.place !== "kanakakkunnu" && s.place !== "veliGround",
+        (s) => s.time !== "morning" && s.time !== "evening" && s.place !== "kanakakkunnu" && s.place !== "veliGround",
       ),
     },
     { sound: "rain", volume: 0.6, when: stretches((s) => s.time === "storm") },
@@ -547,7 +550,7 @@ const StorySounds = ({ shots }: { shots: TimedShot[] }) => {
         )),
       )}
       {shots.map((shot) => {
-        const moving = shot.cast.map((a) => a.action);
+        const moving = shot.cast.map((a): string => (a.action === "carryWalk" ? "walk" : a.action));
         const manual = shot.sounds ?? [];
         return (
           <Fragment key={shot.index}>

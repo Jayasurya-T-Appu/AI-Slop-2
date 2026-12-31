@@ -34,6 +34,7 @@ EACH LINE
 MUSIC AND SPEED (top of story.json)
   "music": {"bpm": 132, "volume": 1}   volume 0 = no music
   "voice": {"tempo": 1.0, "flow": "natural"}   tempo 1.2 is faster
+         "breaths": 0.5 in "voice" or in one line = these pauses half as long, for a story that gets too long
          natural = real pauses at every comma and full stop, and loudness that follows the tone
          Old stories have "gap" instead and keep their old, quicker timing
 
@@ -55,6 +56,7 @@ SHORT REEL STYLE (see 03-huss-biryani)
     around  background sound: party, night or crowd
     every   seconds between two shouts of a chant (0.3 short words, 0.72 "power")
     many    true = a whole crowd says it; "by" can then be a list of people
+    lead    0.8 = the recording begins with a laugh or a groan of 0.8 seconds: the captions wait for the words
     loud    1.5 = shouted, 0.8 = quiet         tempo  speed of this line only
   Talk calmly, shout only the chant, and leave 0.6 of silence before the joke.
 

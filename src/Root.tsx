@@ -1,3 +1,6 @@
+import { PaintedLane } from "./videos/PaintedLane";
+import { ToonPictures, type ToonPicturesProps } from "./videos/ToonPictures";
+import { ToonPeople, ToonTest } from "./videos/ToonTest";
 import { ChannelBanner, ChannelProfile } from "./videos/ChannelArt";
 import { FLIGHT_SECONDS } from "./sets/festivalFlight";
 import { VELI_FLIGHT_SECONDS } from "./sets/veliFlight";
@@ -172,7 +175,7 @@ export const Root = () => (
           props: { ...props, ...story },
           width: tall ? 1080 : 1920,
           height: tall ? 1920 : 1080,
-          durationInFrames: Math.ceil((story.voice.seconds + 0.6) * FPS),
+          durationInFrames: Math.floor((story.voice.seconds + (story.plan.tail ?? 0.6)) * FPS + 0.999),
         };
       }}
     />
@@ -287,6 +290,46 @@ export const Root = () => (
         rule: "ഇവിടെ ഒരു നിയമമുണ്ട്",
         high: false,
       }}
+    />
+    <Composition
+      id="ToonTest"
+      component={ToonTest}
+      width={1080}
+      height={1920}
+      fps={FPS}
+      durationInFrames={5 * FPS}
+    />
+    <Composition
+      id="PaintedLane"
+      component={PaintedLane}
+      width={1080}
+      height={1920}
+      fps={24}
+      durationInFrames={5 * 24}
+      defaultProps={{ place: "places/lane.jpg", sound: undefined as string | undefined, rich: undefined as number | undefined }}
+    />
+    <Composition
+      id="ToonPictures"
+      component={ToonPictures}
+      width={1080}
+      height={1920}
+      fps={FPS}
+      durationInFrames={5 * FPS}
+      defaultProps={
+        {
+          place: "plain",
+          cast: [{ who: "monu", head: 2 }],
+          camera: { y: 1, z: 6, look: 0.9, fov: 30 },
+        } as ToonPicturesProps
+      }
+    />
+    <Composition
+      id="ToonPeople"
+      component={ToonPeople}
+      width={1080}
+      height={1920}
+      fps={FPS}
+      durationInFrames={5 * FPS}
     />
   </>
 );

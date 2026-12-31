@@ -7,6 +7,7 @@
     "render": "remotion render",
     "still": "remotion still",
     "typecheck": "tsc --noEmit",
+    "toon-check": "esbuild scripts/check-toon.ts --bundle --platform=node --log-level=error --outfile=out/check-toon.cjs && node out/check-toon.cjs",
     "upgrade": "remotion upgrade",
     "captions": ".venv-captions\\Scripts\\python scripts/captions.py"
   },

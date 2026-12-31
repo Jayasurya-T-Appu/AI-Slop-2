@@ -10,11 +10,14 @@ export const CameraRig = ({
   lookAt: [tx, ty, tz] = [0, 0, 0],
   fov = 40,
   far = 1000,
+  roll = 0,
 }: {
   position: Vec3;
   lookAt?: Vec3;
   fov?: number;
   far?: number;
+  /** Tips the picture to one side, in radians */
+  roll?: number;
 }) => {
   const camera = useThree((s) => s.camera) as PerspectiveCamera;
 
@@ -23,8 +26,9 @@ export const CameraRig = ({
     camera.fov = fov;
     camera.far = far;
     camera.lookAt(tx, ty, tz);
+    if (roll) camera.rotateZ(roll);
     camera.updateProjectionMatrix();
-  }, [camera, x, y, z, tx, ty, tz, fov, far]);
+  }, [camera, x, y, z, tx, ty, tz, fov, far, roll]);
 
   return null;
 };

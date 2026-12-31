@@ -10,7 +10,7 @@
       Times every word, using the script for the spelling, and writes a first plan.
   sheet <name> [--shots 4 13]
       One picture per shot, or only of the chosen ones, on one page: out/<name>-shots.png
-  render <name>   The finished video: out/<name>.mp4, then checks it
+  render <name>   The finished video: stories/<name>/<name>.mp4, then checks it
   verify <name>   Only the checks on the finished video
   cover <name> [--seed 8] [--keep]
       Paints the cover from stories/<name>/cover.json: stories/<name>/cover.jpg. --keep sends this exact picture along.
@@ -219,7 +219,7 @@ def check(args):
         cover = read(folder / "cover.json")
         if not any(cover["title"]):
             wrong.append("cover.json has no title")
-        if not cover.get("paint"):
+        if not cover.get("paint") and cover.get("style") != "cartoon":
             wrong.append('cover.json does not say what to "paint"')
     # The window tells the languages apart by the name of the folder
     english = args.name.endswith("-en")
@@ -250,7 +250,7 @@ def check(args):
     if wrong:
         sys.exit("Not ready:\n- " + "\n- ".join(wrong))
     starts_of(args.name)
-    print(f"{args.name} is ready to send: git add stories/{args.name}")
+    print(f"{args.name} is complete. Stories are not in git: to make it on another PC, copy stories/{args.name} there.")
 
 
 def cover(args):
@@ -347,12 +347,12 @@ def sheet(args):
             print(f"{out}: shots {', '.join(str(n + 1) for n in chosen[first : first + size])}")
 
 
-def word_times(line):
-    """Shares a line's time over its words, by length. The words wait where the speaker breathes."""
+def word_times(line, lead=0.0):
+    """`lead` is a laugh or a groan before the first word, in seconds. Shares a line's time over its words, by length. The words wait where the speaker breathes."""
     words, start = line["text"].split(), line["start"]
     size = [len(w) + (4 if re.search(r"[.,!?…]$", w) else 2) for w in words]
-    stops = [(n, start + a, start + b) for n, a, b in line["breaks"] if 0 < n < len(words)]
-    out, first, now = [], 0, start
+    stops = [(n, start + a, start + b) for n, a, b in line["breaks"] if 0 < n < len(words) and a >= lead]
+    out, first, now = [], 0, start + lead
     for to, end, following in [*stops, (len(words), line["end"], line["end"])]:
         total, begin = sum(size[first:to]) or 1, now
         for w, n in zip(words[first:to], size[first:to]):
@@ -421,8 +421,9 @@ def sound(args):
         # mp3 keeps the folder small
         remotion("ffmpeg", "-v", "error", "-y", "-i", folder / f"{args.name}-full.wav", "-b:a", "320k", VOICES / f"{voice}.mp3")
     words, sentences = [], []
-    for line in timing["lines"]:
-        words += word_times(line)
+    leads = [float(x.get("lead", 0)) for x in read(STORIES / args.name / "story.json")["lines"]]
+    for line, lead in zip(timing["lines"], leads):
+        words += word_times(line, lead)
         by = line["by"] if isinstance(line["by"], str) else "+".join(line["by"])
         sentences.append({"text": line["text"], "start": line["start"], "end": line["end"], "by": by, "en": line["en"]})
     write(
@@ -458,9 +459,12 @@ def render(args):
     if starts_of(args.name)[1].get("guess"):
         sys.exit(f"Make the voices first: story.py sound {args.name}")
     bundle()
-    out = Path(f"out/{args.name}.mp4")
+    out = STORIES / args.name / f"{args.name}.mp4"
+    part = STORIES / args.name / "sound" / "unfinished.mp4"  # a render that stops keeps the last good video
+    part.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
-        remotion("render", "--timeout=180000", f"--concurrency={tabs()}", BUNDLE, "Story", out, f"--props={props_file(args.name, tmp)}", "--log=error")
+        remotion("render", "--timeout=180000", f"--concurrency={tabs()}", BUNDLE, "Story", part, f"--props={props_file(args.name, tmp)}", "--log=error")
+    part.replace(out)
     verify(args)
 
 
@@ -468,7 +472,7 @@ def verify(args):
     import numpy as np
     from PIL import Image
 
-    out = Path(f"out/{args.name}.mp4")
+    out = STORIES / args.name / f"{args.name}.mp4"
     starts, voice = starts_of(args.name)
     seconds = voice["seconds"]
     with tempfile.TemporaryDirectory() as tmp:

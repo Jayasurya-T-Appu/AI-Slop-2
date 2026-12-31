@@ -58,5 +58,23 @@
   "creator": "qubodup",
   "licence": "CC0 1.0 (public domain)",
   "page": "https://freesound.org/people/qubodup/sounds/182572"
+ },
+ "inflate": {
+  "title": "A head or balloon swells",
+  "creator": "Made in code for this project",
+  "licence": "Own work",
+  "page": ""
+ },
+ "bonk": {
+  "title": "Something hits a head",
+  "creator": "Made in code for this project",
+  "licence": "Own work",
+  "page": ""
+ },
+ "slideup": {
+  "title": "A rising whistle",
+  "creator": "Made in code for this project",
+  "licence": "Own work",
+  "page": ""
  }
 }

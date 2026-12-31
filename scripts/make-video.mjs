@@ -300,6 +300,13 @@ const drawCover = async (output, inputProps, imageFormat) => {
   await renderStill({ ...shared, composition, output, imageFormat, ...quality, overwrite: true });
 };
 
+const addTitle = async (art, { name, folder }) => {
+  const data = `data:image/png;base64,${readFileSync(art).toString("base64")}`;
+  await drawCover(`${folder}/cover.jpg`, { name, art: data }, "jpeg");
+  bar(1, "done");
+  console.log();
+};
+
 /** Our own 3D scene, painted by the image model, with the title on top. A cover-art.png in the story is used as it is. */
 const makeCover = async ({ name, folder }, { seed, keep } = {}) => {
   const plan = json(`${folder}/cover.json`);
@@ -310,6 +317,11 @@ const makeCover = async ({ name, folder }, { seed, keep } = {}) => {
   let art = kept;
   if (seed !== undefined || !existsSync(kept)) {
     await drawCover(scene, { name }, "png");
+    // The cartoon is a finished drawing already: painting it again would change the people
+    if (plan.style === "cartoon") {
+      await addTitle(scene, { name, folder });
+      return true;
+    }
     const from = Date.now();
     bar(0.1, "loading the image model, about a minute");
     // Nobody can say how long one picture takes, so the bar slows down before the end
@@ -348,10 +360,7 @@ const makeCover = async ({ name, folder }, { seed, keep } = {}) => {
       art = scene;
     } else if (keep) copyFileSync(painted, kept);
   }
-  const data = `data:image/png;base64,${readFileSync(art).toString("base64")}`;
-  await drawCover(`${folder}/cover.jpg`, { name, art: data }, "jpeg");
-  bar(1, "done");
-  console.log();
+  await addTitle(art, { name, folder });
   return art !== scene;
 };
 

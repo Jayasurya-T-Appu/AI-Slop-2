@@ -1,6 +1,8 @@
 """Paints a cover with FLUX.2 klein from a picture of our own 3D scene. Started by make-video.mjs with the Python in sound/local.json:
 
 python cover_art.py SCENE.png PAINTED.png SEED < text
+python cover_art.py --place PLACE.png SEED [SEED ...] < text    paints a place without people, one picture for each seed
+python cover_art.py --places PLACES.json FOLDER SEED [SEED ...]    many places in one go: {"name": {"look": "outside" | "inside" | "free", "text": "..."}}
 
 ComfyUI runs only for this one picture, without its web page, and is stopped afterwards, so the graphics card is free again."""
 import json, shutil, socket, subprocess, sys, time, urllib.request
@@ -19,6 +21,28 @@ STYLE = (
     " Glossy 3D animated cartoon render, rounded edges, soft rim light, dramatic light, saturated colors, crisp details. "
     "The top third of the picture is calm: the sky, wall or ceiling behind the people simply continues up to the edge, a little darker, with nothing important in it. No text, no letters, no signs, no logos."
 )
+
+# Cartoon people with ink lines stand in front of it, so the place itself has none
+PLACE = (
+    "Background painting for a hand-drawn 2D animated film, without any people or animals. {} "
+    "Soft gouache brushwork, no black outlines, warm morning sunlight, palm leaf shadows with spots of sun on the ground, "
+    "far trees paler and bluish in the haze. Eye-level view, vertical picture. The lower third is wide, open, empty ground. "
+    "No people, no animals, no text, no signs."
+)
+# "free" is for the sky, the sea and everything without ground
+PLACES = {
+    "outside": PLACE,
+    "inside": (
+        "Background painting for a hand-drawn 2D animated film, a room without any people or animals. {} "
+        "Soft gouache and watercolour brushwork, thin soft brown lines, warm light from the window. Eye-level view, vertical picture. "
+        "The lower third is wide, open, empty floor. No people, no animals, no text, no signs."
+    ),
+    "free": (
+        "Background painting for a hand-drawn 2D animated film, without any people or animals. {} "
+        "Soft gouache and watercolour brushwork, no black outlines, rich colors. Vertical picture. No people, no animals, no text, no signs."
+    ),
+}
+PLACE_SIZE = (1216, 2048)
 
 
 def graph(scene, text, seed):
@@ -42,11 +66,20 @@ def graph(scene, text, seed):
         "picture": ("VAEDecode", {"samples": ["paint", 0], "vae": ["vae", 0]}),
         "save": ("SaveImage", {"images": ["picture", 0], "filename_prefix": "cover"}),
     }
+    if scene is None:
+        for name in ("scene", "small", "seen", "yes", "no"):
+            del nodes[name]
+        nodes["text"][1]["text"] = text
+        nodes["guide"][1].update(positive=["text", 0], negative=["empty", 0])
+        for name in ("paper", "steps"):
+            nodes[name][1].update(width=PLACE_SIZE[0], height=PLACE_SIZE[1])
     return {name: {"class_type": kind, "inputs": inputs} for name, (kind, inputs) in nodes.items()}
 
 
 def main():
     test = sys.argv[1] == "--test"
+    many = sys.argv[1] == "--places"
+    place = sys.argv[1] == "--place"
     here = json.loads((ROOT / "sound/local.json").read_text(encoding="utf-8-sig"))
     if not here.get("comfy") or not here.get("image"):
         raise SystemExit("The image model is not set up on this PC. Run setup again.")
@@ -54,10 +87,19 @@ def main():
     shutil.rmtree(base, ignore_errors=True)
     for name in ("input", "output", "temp", "user", "custom_nodes", "models", "page"):
         (base / name).mkdir(parents=True)
-    if not test:
+    if many:
+        folder = Path(sys.argv[3])
+        wanted = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
+        jobs = [(None, int(seed), folder / f"{name}-{seed}.png", PLACES[p["look"]].format(p["text"])) for name, p in wanted.items() for seed in sys.argv[4:]]
+    elif place:
+        painted, seeds = Path(sys.argv[2]), [int(seed) for seed in sys.argv[3:]]
+        text = sys.stdin.buffer.read().decode("utf-8").strip()
+        jobs = [(None, seed, painted if len(seeds) == 1 else painted.with_stem(f"{painted.stem}-{seed}"), PLACE.format(text)) for seed in seeds]
+    elif not test:
         scene, painted, seed = Path(sys.argv[1]), Path(sys.argv[2]), int(sys.argv[3])
         text = sys.stdin.buffer.read().decode("utf-8").strip()
         shutil.copyfile(scene, base / "input/scene.png")
+        jobs = [("scene.png", seed, painted, text)]
     # JSON is also valid YAML
     places = {"covers": {"base_path": here["image"], "diffusion_models": ".", "text_encoders": ".", "vae": "."}}
     (base / "models.yaml").write_text(json.dumps(places), encoding="utf-8")
@@ -103,21 +145,22 @@ def main():
             print("  Image program works and finds its models")
             return
         print("painting", flush=True)
-        job = call("/prompt", {"prompt": graph("scene.png", text, seed)})["prompt_id"]
-        limit = time.time() + 900
-        done = {}
-        while job not in done:
-            try:
-                done = call(f"/history/{job}")
-            except OSError:
-                time.sleep(2)
-            if server.poll() is not None or time.time() > limit:
-                fail(f"The image program stopped while painting (code {server.poll()}).")
-            time.sleep(1)
-        pictures = [p for output in done[job]["outputs"].values() for p in output.get("images", [])]
-        if not pictures:
-            fail("The image program made no picture.")
-        shutil.copyfile(base / "output" / pictures[0]["filename"], painted)
+        for scene, seed, painted, text in jobs:
+            job = call("/prompt", {"prompt": graph(scene, text, seed)})["prompt_id"]
+            limit = time.time() + 900
+            done = {}
+            while job not in done:
+                try:
+                    done = call(f"/history/{job}")
+                except OSError:
+                    time.sleep(2)
+                if server.poll() is not None or time.time() > limit:
+                    fail(f"The image program stopped while painting (code {server.poll()}).")
+                time.sleep(1)
+            pictures = [p for output in done[job]["outputs"].values() for p in output.get("images", [])]
+            if not pictures:
+                fail("The image program made no picture.")
+            shutil.copyfile(base / "output" / pictures[0]["filename"], painted)
         print("done", flush=True)
     finally:
         server.terminate()

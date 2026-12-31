@@ -1,6 +1,6 @@
 # AI-Slop-2: from a script to a finished video
 
-A script becomes voices with feeling, music and effects, then a 3D block-character video with big captions, a cover image and the texts for Instagram and YouTube. Two PCs share the work through this repository.
+A script becomes voices with feeling, music and effects, then a 3D block-character video with big captions, a cover image and the texts for Instagram and YouTube. This repository holds the tools. The stories themselves stay on the writer's PC and are not in git; to make one on another PC, copy its folder there by hand.
 
 | Who | Does | With |
 |---|---|---|
@@ -9,15 +9,15 @@ A script becomes voices with feeling, music and effects, then a 3D block-charact
 
 On the render PC, start with `READ ME FIRST.txt`.
 
-## One story, one folder
+## One story, one folder (not in git)
 
 ```
 stories/<name>/
-  story.json        words, feelings, music, effects          from the writer, in git
-  shots.json        camera shots, tied to the spoken lines   from the writer, in git
-  cover.json        title and idea of the cover              from the writer, in git
-  post.txt          titles and descriptions for posting      from the writer, in git
-  MAKE VIDEO.bat    double-click                             in git
+  story.json        words, feelings, music, effects          from the writer
+  shots.json        camera shots, tied to the spoken lines   from the writer
+  cover.json        title and idea of the cover              from the writer
+  post.txt          titles and descriptions for posting      from the writer
+  MAKE VIDEO.bat    double-click                             made by story.py new
   <name>.mp4        the finished video                       made on the render PC
   cover.jpg         the finished cover                       made on the render PC
   sound/            the sound mix, and log.txt               made on the render PC
@@ -64,7 +64,7 @@ If the old video maker `Roblox-Video-Setup` is on that PC, setup uses its models
 
 ## Good to know
 
-- To send exactly the voices that were approved on the writer's PC, run `story.py sound <name> --lock` there and push. The render PC then uses those recordings and makes none.
+- To send exactly the voices that were approved on the writer's PC, run `story.py sound <name> --lock` there before you copy the story folder. The render PC then uses those recordings and makes none.
 - This repository is public: no private recordings, names, passwords or keys.
 - Every post needs the voice credit in `post.txt`, because the licence of the voice asks for it.
 - The image model is Apache 2.0, free also for videos that earn money.

@@ -1,0 +1,18 @@
+{
+ "title": "",
+ "language": "ml",
+ "tune": "tiptoe",
+ "look": "studio",
+ "sets": true,
+ "sound": "wide",
+ "captions": "word",
+ "captionY": 0.73,
+ "music": { "volume": 0 },
+ "bgm": 0.55,
+ "voice": { "style": "talk", "seed": 7, "tempo": 1.0, "flow": "natural", "breaths": 0.5 },
+ "characters": { "omana": { "pos": [0, 5], "voice": 0 } },
+ "lines": [
+  { "text": "", "en": "", "do": [{ "at": 0, "sfx": "whoosh", "vol": 0.3 }], "pause": 0.17 },
+  { "by": "omana", "text": "", "en": "", "do": [{ "at": "end", "sfx": "bounce", "vol": 0.3 }], "pause": 0.9 }
+ ]
+}

@@ -7,10 +7,12 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
+import { BoxCaptions, type BoxMoment, type BoxTalker } from "./BoxCaptions";
 import { SOUNDS } from "./sounds";
 
 /** Times are in seconds from the start of the recording. Made by `npm run captions`. */
 export type Word = { text: string; start: number; end: number };
+export type CaptionStyle = "big" | "box" | false;
 export type Voice = {
   file: string;
   seconds: number;
@@ -69,11 +71,20 @@ const SpeechContext = createContext<Span[]>([]);
 export const WithVoice = ({
   voice,
   strong,
+  captions = "big",
+  effects,
+  talkers,
   children,
 }: {
   voice?: Voice | null;
   /** Words that get their own big red caption */
   strong?: string[];
+  /** "big" when left out. "box" is the small comic box, false hides the spoken words. */
+  captions?: CaptionStyle;
+  /** What the caption box does, for captions "box" */
+  effects?: BoxMoment[];
+  /** Who speaks when: with two or more, each has a box of another color */
+  talkers?: BoxTalker[];
   children: ReactNode;
 }) => (
   <SpeechContext.Provider value={voice ? speechSpans(voice.words) : []}>
@@ -81,7 +92,11 @@ export const WithVoice = ({
     {voice ? (
       <>
         {voice.guess ? null : <Audio src={staticFile(`voice/${voice.file}`)} />}
-        <Captions words={voice.words} strong={strong?.map(bare)} />
+        {captions === "box" ? (
+          <BoxCaptions words={voice.words} strong={(strong ?? []).map(bare)} effects={effects} talkers={talkers} />
+        ) : captions ? (
+          <Captions words={voice.words} strong={strong?.map(bare)} />
+        ) : null}
       </>
     ) : null}
   </SpeechContext.Provider>
@@ -130,7 +145,7 @@ export const Sfx = ({
 export const bare = (text: string) => text.replace(/[.!?,;:…"'”’]/g, "").toLowerCase();
 
 /** Splits speech into short lines: up to 3 words, ending at punctuation or a pause. A strong word stands alone. */
-const toLines = (words: Word[], strong: string[]) => {
+export const captionLines = (words: Word[], strong: string[], most = 14) => {
   const lines: Word[][] = [];
   for (const word of words) {
     const line = lines[lines.length - 1];
@@ -141,7 +156,7 @@ const toLines = (words: Word[], strong: string[]) => {
       line.length >= 3 ||
       strong.includes(bare(word.text)) ||
       strong.includes(bare(last.text)) ||
-      [...line, word].map((w) => w.text).join(" ").length > 14 ||
+      [...line, word].map((w) => w.text).join(" ").length > most ||
       /[.!?,;:…]["'”’]*$/.test(last.text) ||
       word.start - last.end > 0.45;
     if (full) lines.push([word]);
@@ -167,7 +182,7 @@ const Captions = ({ words, strong = [] }: { words: Word[]; strong?: string[] }) 
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const t = (frame + 0.5) / fps;
-  const lines = toLines(words, strong);
+  const lines = captionLines(words, strong);
   const index = lines.filter((words) => words[0].start <= t).length - 1;
   const line = lines[index];
   if (!line) return null;

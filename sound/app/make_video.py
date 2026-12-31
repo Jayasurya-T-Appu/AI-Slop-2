@@ -252,7 +252,7 @@ def make_voice(story, folder, work, redo=False, saved=False):
         elif not line.get("solo"): last[by] = (re.sub(r"<\|.*?\|>", "", text), cache)
         if line.get("many"): x = many(x)
         clips.append(x)
-    if natural(story): return [c if l.get("chant") else breathe(tempo(c, float(l.get("tempo", cfg.get("tempo", 1.0)))), l) for c, l in zip(clips, story["lines"])]
+    if natural(story): return [c if l.get("chant") else breathe(tempo(c, float(l.get("tempo", cfg.get("tempo", 1.0)))), l, k=float(l.get("breaths", cfg.get("breaths", 1.0)))) for c, l in zip(clips, story["lines"])]
     return [c if l.get("chant") else tempo(tighten(c, 0.35 if "pause|>" in spoken(l) else 0.13), float(l.get("tempo", cfg.get("tempo", 1.12)))) for c, l in zip(clips, story["lines"])]
 
 
@@ -376,8 +376,8 @@ def marks(line):
     return [(a / letters, sec, w) for a, sec, w in out if a < letters]
 
 
-def breathe(x, line, spare=0.16):
-    """Gives every comma and full stop inside a line its proper silence. Other silences are kept short. Silence is never put inside a word."""
+def breathe(x, line, spare=0.16, k=1.0):
+    """`k` below 1 makes all these silences shorter ("breaths" in "voice", or in one line). Gives every comma and full stop inside a line its proper silence. Other silences are kept short. Silence is never put inside a word."""
     hop = int(RATE * 0.01); n = len(x) // hop; line.pop("breaks", None)
     if n < 20: return x
     e = np.sqrt((x[: n * hop].reshape(n, hop) ** 2).mean(1)); quiet = e < 0.045 * np.percentile(e, 95); runs, i = [], 0
@@ -388,7 +388,7 @@ def breathe(x, line, spare=0.16):
         i = j
     said = max(1, n - sum(b - a for a, b in runs)); at, gone = [], 0
     for a, b in runs: at.append((a - gone) / said); gone += b - a
-    want = marks(line); best = {(0, 0): (0.0, [])}  # pairs marks with silences in order: near the right place, and long
+    want = [(a, sec * k, w) for a, sec, w in marks(line)]; best = {(0, 0): (0.0, [])}  # pairs marks with silences in order: near the right place, and long
     for q in range(len(want) + 1):
         for r in range(len(runs) + 1):
             if (q, r) not in best: continue

@@ -1,0 +1,41 @@
+{
+ "style": "cartoon",
+ "finish": "painted",
+ "titleStyle": "page",
+ "title": [
+  "",
+  ""
+ ],
+ "shot": {
+  "camera": "wide",
+  "focus": "shashi",
+  "place": "painted",
+  "picture": "lane",
+  "time": "morning",
+  "view": {
+   "from": [
+    0,
+    1.75,
+    5.0
+   ],
+   "look": [
+    0,
+    1.85,
+    0
+   ],
+   "fov": 36
+  },
+  "cast": [
+   {
+    "look": "shashi",
+    "action": "proud",
+    "at": [
+     -0.5,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "paint": ""
+}

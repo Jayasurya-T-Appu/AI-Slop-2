@@ -2,7 +2,8 @@ import { staticFile } from "remotion";
 import { type Expression, FACES } from "../components/Faces";
 import { type LookName, LOOKS } from "../components/looks";
 import { SOUNDS } from "../components/sounds";
-import { bare, type Voice } from "../components/Voice";
+import { PEOPLE } from "../toon/people";
+import { bare, type Voice, type CaptionStyle } from "../components/Voice";
 import { type HeldName, HELD } from "../components/BlockCharacter";
 import type { HomePlan } from "../sets/AmmaHouse";
 import { FLIGHT_SECONDS } from "../sets/festivalFlight";
@@ -17,6 +18,10 @@ import { type ActionName, ACTIONS, SPEED } from "./acting";
 import { type CameraName, CAMERAS } from "./cameras";
 import type { HighlightPlan } from "./Highlight";
 import { type PropName, PROPS } from "./props";
+import type { Speakers } from "./talking";
+import type { TitleStyle } from "./CoverTitle";
+import type { ToonFinish } from "../toon/ToonStage";
+import { type ToonShot, toonProblems } from "./toon";
 
 export type Actor = {
   look: LookName;
@@ -131,23 +136,44 @@ export type Plan = {
   voice: string;
   /** Words that get their own big red caption: one to four in a story, the ones that carry a joke */
   strong?: string[];
+  /** The words of the speaker: "big" (when left out), "box" (small comic box, for new stories) or false for none */
+  captions?: CaptionStyle;
+  /** Seconds that the last picture stays after the sound. 0.6 when left out. */
+  tail?: number;
   /** What the rule board in the town says, in one or two lines */
   rule?: string;
   format: "tall" | "wide";
   /** Who has which voice, when the name in story.json is not the look: { "unni": "hero" } */
-  speakers?: Record<string, LookName | LookName[]>;
+  speakers?: Speakers;
+  style?: undefined;
   shots: Shot[];
+};
+/** `"style": "cartoon"` at the top of a plan: smooth cartoon people, see toon.tsx */
+export type ToonPlan = Omit<Plan, "style" | "shots"> & {
+  style: "cartoon";
+  /** "painted": soft shadows, paper grain, thin brown lines, a warm morning. Left out: flat. */
+  finish?: ToonFinish;
+  shots: ToonShot[];
 };
 
 /** stories/<name>/cover.json. `shot` is drawn in 3D, and the image model paints it as `paint` says. */
 export type CoverPlan = {
   /** One or two short lines, the last one in yellow */
   title: string[];
+  /** The title in comic boxes, like the captions. Left out: big letters without a box. */
+  titleStyle?: TitleStyle;
   /** Such as "Part 2", small and green near the bottom */
   part?: string;
   shot: Omit<Shot, "start" | "sounds">;
+  /** Not used for the cartoon style, whose cover is the drawn picture itself */
   paint: string;
   seed?: number;
+  style?: undefined;
+};
+export type ToonCoverPlan = Omit<CoverPlan, "shot" | "style"> & {
+  style: "cartoon";
+  finish?: ToonFinish;
+  shot: Omit<ToonShot, "start" | "sounds">;
 };
 
 type Sentence = { text: string; start: number; end: number; by?: string; en?: string };
@@ -181,7 +207,8 @@ export const loadStory = async (name: string, strict = false) => {
     `stories/${name}.json`,
   );
   const voice = inEnglish(await getJson(`voice/${planned.voice}.json`));
-  const plan: Plan = { ...planned, shots: withStarts(planned.shots, voice.sentences ?? []) };
+  // The style decides which form the shots have, and findProblems checks it
+  const plan = { ...planned, shots: withStarts(planned.shots, voice.sentences ?? []) } as Plan | ToonPlan;
   const { problems, timing } = findProblems(plan, voice);
   // Voices made on another PC can be a little longer or shorter. That must not stop a finished plan.
   if (strict || !planned.shots.some((shot) => shot.line)) problems.push(...timing);
@@ -192,10 +219,10 @@ export const loadStory = async (name: string, strict = false) => {
 
 /** Loads a cover, and stops with a list of every mistake in its shot. */
 export const loadCover = async (name: string) => {
-  const cover: CoverPlan = await getJson(`stories/${name}.cover.json`);
+  const cover: CoverPlan | ToonCoverPlan = await getJson(`stories/${name}.cover.json`);
   const shot = { ...cover.shot, start: 0 };
   const { problems } = findProblems(
-    { voice: "", format: "tall", shots: [shot] },
+    { voice: "", format: "tall", style: cover.style, finish: (cover as Partial<ToonCoverPlan>).finish, shots: [shot] } as Plan | ToonPlan,
     { file: "", seconds: 3, words: [] },
   );
   if (problems.length)
@@ -219,26 +246,30 @@ const withStarts = (shots: PlannedShot[], sentences: Sentence[]) => {
 };
 
 const findProblems = (
-  { format, shots, speakers = {}, strong = [] }: Plan,
+  plan: Plan | ToonPlan,
   { seconds, mixed, sentences = [], words = [] }: StoryVoice,
 ) => {
+  const { format, style, shots: planned, speakers = {}, strong = [] } = plan;
   const problems: string[] = [];
+  const { finish } = plan as Partial<ToonPlan>;
+  // Both forms have the fields that every story needs. The others are checked in checkBlocks and toon.tsx.
+  const shots = planned as Shot[];
   const timing: string[] = [];
   const known = (where: string, kind: string, value: string, all: object) => {
     if (!(value in all))
       problems.push(`${where}: unknown ${kind} "${value}". Use: ${Object.keys(all).join(", ")}`);
   };
   if (!["tall", "wide"].includes(format)) problems.push('format must be "tall" or "wide"');
-  for (const look of Object.values(speakers).flat()) known("speakers", "look", look, LOOKS);
+  for (const look of Object.values(speakers).flat()) known("speakers", "look", look, style === "cartoon" ? PEOPLE : LOOKS);
   for (const word of strong)
     if (!words.some(({ text }) => bare(text) === bare(word)))
       problems.push(`strong: nobody says "${word}"`);
+  if (style !== undefined && style !== "cartoon") problems.push('style must be "cartoon", or left out');
+  if (style === "cartoon" && finish !== "painted" && (plan as ToonPlan).shots.some((s) => s.place === "painted")) problems.push('the place "painted" needs "finish": "painted" at the top');
+  if (finish !== undefined && !["flat", "painted"].includes(finish)) problems.push('finish must be "flat" or "painted", or left out');
   if (shots[0]?.start !== 0) problems.push("the first shot must start at 0");
 
-  shots.forEach((shot, i) => {
-    const where = `shot ${i + 1} (${shot.start} s)`;
-    const length = (shots[i + 1]?.start ?? seconds) - shot.start;
-    const before = shots[i - 1];
+  const checkBlocks = (shot: Shot, where: string, length: number) => {
     known(where, "camera", shot.camera, CAMERAS);
     const place = shot.place ?? "hallway";
     known(where, "place", place, {
@@ -311,6 +342,15 @@ const findProblems = (
           `${where}: ${look} would ${action} too far in ${length.toFixed(1)} s. Split the shot.`,
         );
     }
+  };
+
+  shots.forEach((shot, i) => {
+    const where = `shot ${i + 1} (${shot.start} s)`;
+    const length = (shots[i + 1]?.start ?? seconds) - shot.start;
+    const before = shots[i - 1];
+    if (style === "cartoon")
+      problems.push(...toonProblems(planned[i] as ToonShot, length).map((p) => `${where}: ${p}`));
+    else checkBlocks(shot, where, length);
     if (mixed && shot.sounds?.length)
       problems.push(
         `${where}: this recording already has its music and effects. Add sounds in story.json instead.`,

@@ -9,6 +9,14 @@ The user gives a script and a voice. You return a finished video without asking 
 
 Run everything from the project folder. `PY` below means `.venv-captions/Scripts/python scripts/story.py`.
 
+## Start here for a cartoon story
+
+Every new Power Naadu story is a cartoon. Read `references/house-style.md` first: fixed look, sound and voices, templates to copy, and how to work with few tokens. Where it differs from the text below, it wins.
+
+## Which animation style
+
+Cartoon stories have two, and the user is comparing their reach: **classic** (flat colors, ink lines) and **painted** (watercolour places, soft shadows). Read `references/animation-styles.md`, agree with the user on one before planning the shots, and fill in its table when a video is posted.
+
 ## Where the sound comes from
 
 - **Only a script:** use the skill `voice-and-sound` first. It makes voices, music, effects and silences in one file, and writes the plan draft. Then start here at step 3.
@@ -29,8 +37,8 @@ A sound from `voice-and-sound` is marked `"mixed": true` in `public/voice/made/<
 4. **Look at every shot.** `PY sheet <name>`, then open the picture it names (long stories get several: `out/<name>-shots-1.png`, `-2.png`...). It rejects a plan with mistakes and lists them all. Fix what looks wrong and redo only those shots with `--shots 4 13`.
 5. **Render.** `PY render <name>` in the background, since a minute of video takes roughly two to three minutes. It then checks the length, black areas and cuts.
 6. **Cover and post texts**, as described below. Every story gets both.
-7. **Send it to the friend, who makes the video.** `PY check <name>` lists what is still missing. Then commit `stories/<name>/`, and ask before you push. The friend pulls, opens `stories/<name>/` and double-clicks `MAKE VIDEO`: voices, cover and video come out in that folder. To send the exact voices the user has approved, run `PY sound <name> --lock` first: the friend's PC then uses those and makes none. When a video is posted, add `"finished": true` at the top of `shots.json`.
-8. **Or deliver it here:** `out/<name>.mp4` with one or two lines about it. You cannot hear audio, so say that you only measured it and ask the user to listen once.
+7. **If the friend makes the video,** `PY check <name>` lists what is still missing. Stories are never committed. The user copies `stories/<name>/` to the friend's PC by hand, with any `public/places/` pictures it uses. The friend opens it and double-clicks `MAKE VIDEO`: voices, cover and video come out in that folder. To send the exact voices the user has approved, run `PY sound <name> --lock` first: the friend's PC then uses those and makes none. When a video is posted, add `"finished": true` at the top of `shots.json`.
+8. **Or deliver it here:** `stories/<name>/<name>.mp4` (where `PY render` saves it; `out/` is only for test pictures) with one or two lines about it. You cannot hear audio, so say that you only measured it and ask the user to listen once.
 
 ## Two channels
 
@@ -45,7 +53,7 @@ The end of the folder name decides the language: `15-robot` and `15-robot-en` ar
 
 ## One folder for each story
 
-`PY new <name>` starts `stories/<name>/`; `PY sound` and `PY align` do it too. In git: `story.json` (voices and sound, from `voice-and-sound`), `shots.json` (the plan), `cover.json`, `post.txt`, `MAKE VIDEO.bat`, and `script.txt`, `sounds/`, `voice/` when there are any. Made on each PC and not in git: `<name>.mp4`, `cover.jpg`, subtitles and `sound/`. `public/stories/` is only a copy that `scripts/sync-stories.mjs` makes: never edit it.
+`PY new <name>` starts `stories/<name>/`; `PY sound` and `PY align` do it too. Nothing of a story is in git. Its parts: `story.json` (voices and sound, from `voice-and-sound`), `shots.json` (the plan), `cover.json`, `post.txt`, `MAKE VIDEO.bat`, and `script.txt`, `sounds/`, `voice/` when there are any. Made on each PC: `<name>.mp4`, `cover.jpg`, subtitles and `sound/`. `public/stories/` is only a copy that `scripts/sync-stories.mjs` makes: never edit it.
 
 ## The cover
 
@@ -133,6 +141,10 @@ The end of the folder name decides the language: `15-robot` and `15-robot-en` ar
 - **Put a sound on the word that causes it**, using the printed word times. One or two per shot are enough. Leave quiet moments quiet.
 - **Open strongly**, because viewers decide in the first two seconds, and end on the main character or the whole group.
 
+## The cartoon style
+
+Smooth people with ink lines instead of blocks, for Power Naadu. Use it when the user says "cartoon", "the new style" or "like the hen picture": put `"style": "cartoon"` at the top of `shots.json` and `cover.json`, and read `references/cartoon.md` for its own people, actions, places and cameras. The steps, lines, captions, sounds and rules for attention are the same. The lists of looks, actions and places below are only for blocks.
+
 ## Two styles
 
 Before planning a new story or building a new place, read `references/styles.md`. It has the two looks the user approved, with places, light, cameras, jokes and sound: the **tea shop** (one small warm place, film-like, a feeling) and the **festival vlog** (a real event, crowd, thousands of lamps, Unni and Appu).
@@ -187,7 +199,7 @@ Push only when the user says so.
 
 ## Amma's house
 
-`"place": "ammaHouse"` (`src/sets/AmmaHouse.tsx`), `"time": "night"`, always with `view` and `at`. `stories/14-biscuit-tin/shots.json` is the example, and it is in git.
+`"place": "ammaHouse"` (`src/sets/AmmaHouse.tsx`), `"time": "night"`, always with `view` and `at`. `stories/14-biscuit-tin/shots.json` is the example, on the PC of the writer.
 
 - `"home"`: `mood` 0 (moonlight) to 1 (warm lamp), or `[0, 1]`; `lid` of the tin 0 to 1, or `[0, 1]`: it opens toward the camera, hides what is inside and lights up the face behind it; `contents: true` shows needles and thread, for a camera from above; `tin` false or `[x, y, z]` in somebody's arms, with `tilt`; `shirt` `[x, y, z]`, the little mended shirt; `biscuits: true` opens the rice pot.
 - People: behind the table `[0, 0.35, -1.55]`, in front of it z 1 to 2, outside the window `[-3.4, 1.15, -6.2]`, at the rice pot `[3.6, 0, -1.9]`.

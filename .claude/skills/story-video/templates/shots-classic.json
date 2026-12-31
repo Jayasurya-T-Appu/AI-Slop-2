@@ -1,0 +1,15 @@
+{
+ "style": "cartoon",
+ "voice": "made/<name>",
+ "format": "tall",
+ "captions": "box",
+ "tail": 0,
+ "speakers": { "": "ravi" },
+ "strong": [],
+ "shots": [
+  {
+   "line": 1, "text": "", "camera": "medium", "focus": "shashi", "place": "lane", "time": "morning",
+   "cast": [{ "look": "shashi", "action": "proud" }]
+  }
+ ]
+}

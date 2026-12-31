@@ -5,6 +5,8 @@ description: Turns a script into finished audio on the user's PC - Malayalam (or
 
 # Voice and sound
 
+**For a Power Naadu cartoon story** first read `../story-video/references/house-style.md`: the fixed music, volumes and pauses, and the Style words of every person, so that voices stay the same from video to video. Start `story.json` from `../story-video/templates/story.json`, not from the example below.
+
 **First decide who makes the voice.** For Power Naadu stories the user does it in Google AI Studio (section "The user makes the voice"), because the voices of the local model sounded childish to them. The local model is for everything else, or when the user asks for it.
 
 Script in, `stories/<nn-name>/sound/<nn-name>-full.wav` out. The voice is Higgs TTS 3 through `sound/app/make_video.py`. The finished sound is also copied to `public/voice/made/`, where the skill `story-video` draws the picture to it.
@@ -32,6 +34,15 @@ The folder name ends in `-en`, and `story.json` has `"language": "en"` and `"voi
 ## The user makes the voice
 
 1. **Give the script** in one block to paste, ready for two speakers. The user likes it acted, not read, so it has four parts: one sentence that says to act it and not to speak the words in [brackets]; CHARACTERS (age, voice, how they feel about each other; Unni is a grown man, warm, cheeky, never childish or like a news reader); PACE; SCRIPT. In the script every line has a feeling in English, more exact than one word (`[completely flat, tired of him, slow]`), changes of feeling inside the line, and `[pause]`. Name the two or three lines that matter most.
+   **One script, one run, one tab, two voices** (the user's rule, 31 December 2026). Never split a story into several runs.
+   - Speaker 1, male: the narrator and the men. The narrator is usually a warm, happy, excited man; his mood may change with the story. Speaker 2, female: the women, grandmothers and small children.
+   - Each character gets a fixed sound in Style, repeated in the same words in every turn of theirs, then the feeling: `deep, booming, slow, pompous` (politician), `thin, nasal, clipped` (doctor), `gruff, loud` (Shashi), `shaky, slow, old and sweet` (grandmother), `high-pitched, squeaky` (small boy), `low, slow, dry` (teacher). Pitch, speed and texture make a new person; a feeling alone does not.
+   - **AI Studio gives only two voices in a tab, so every script must already contain the tone changes that turn two voices into many people** (asked for by the user, 31 December 2026). Do this unasked, for every person in every script. Change two or three of these for each person, subtly, so that it still sounds like a real human and not like a parody:
+     pitch (low, natural, high) · speed (slow, quick, clipped) · texture (gruff, thin, nasal, breathy, shaky, smooth) · energy (sleepy, calm, bouncy) · way of speaking (formal speech, gossiping, whining, bossy, dry) · `<short pause>`, `<sigh>` or `<laugh>` as a habit of one person.
+     No two people of the same speaker may share pitch and speed. The narrator stays the most natural one, without a special texture. Before giving the script, list the people of each speaker with their features and compare them. The fixed words of known people are in `../story-video/references/house-style.md`; add new people there.
+   - When two characters of one speaker talk directly after each other, make their sounds opposites, or let the line in between go to the other speaker.
+   - Write it to `stories/<name>/voice-script.txt` in story order and give it in one block. `stories/27-enikkariyam/voice-script.txt` is the example.
+   **Gemini 3.8 TTS** (what the user has now) reads the text exactly as written, so the form is different: no opening instructions and nothing in [square brackets]. Give turns in speaking order, each with Speaker, Style and Text. Style is a short English phrase for the whole turn (`shocked, shouting upward`), about sound and feeling, without naming an age or gender. Momentary sounds stand in the text in English with angle brackets: `<gasp> <laugh> <sigh> <scream> <short pause> <long pause>`; no sound effects. A change of feeling is a new turn. One run takes at most 2 speakers, both with prebuilt voices: all characters share these two, as above. Source: https://aistudio.google.com/docs/speech-generation
 2. **Look at the recording.** Copy it to `out/<name>/voice.wav`, then
 
    ```
@@ -42,7 +53,7 @@ The folder name ends in `-en`, and `story.json` has `"language": "en"` and `"voi
 3. **Cut it:** `cut_voice.py cut out/<name>/voice.wav <story> 0.02-3.36 4.00-9.34 ...`, one piece for each line, in order. It writes `stories/<story>/voice/line01.wav` and so on. The mixer uses these as they are, on every PC, and needs no model.
 4. **Write `story.json`** as below, without tags in `text`. `"loud"` 1.15 for shouts and 0.65 for a whisper, `"bgm": 0.55` at the top because the user wants the music subtle, `"pause"` about 0.9 after a joke. Then `PY sound <story>`.
 
-These recordings go to the public repository with the story: remind the user of that before the first push.
+These recordings stay on this PC with the story: stories are not in git.
 
 ## 2. Direct it
 

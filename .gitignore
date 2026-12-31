@@ -1,3 +1,8 @@
+# Stories stay on this PC: the repository holds only the tools that make the videos
+/stories/*
+!/stories/README.txt
+/public/places/[0-9]*
+
 # Downloaded by setup
 node_modules/
 /tools/
@@ -8,10 +13,6 @@ node_modules/
 # Made on each PC
 /out/
 /videos/
-/stories/*/sound/
-/stories/*/*.mp4
-/stories/*/*.srt
-/stories/*/cover.jpg
 /public/stories/
 /dist/
 .remotion/
@@ -30,11 +31,6 @@ sound/local.json
 # Tests
 public/voice/test.*
 public/voice/third-knock-opening.*
-/stories/zz-*/
-
-# Made on the PC of the writer, so only their names are in stories/made-elsewhere.json
-/stories/11-vazhi-chodikkaruth/
-/stories/13-oru-kodi-chaya/
 
 # Recordings that stay on the PC of the writer
 /public/voice/third-knock.*

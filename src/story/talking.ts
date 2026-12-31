@@ -1,12 +1,14 @@
 import type { Talk } from "../components/Faces";
-import type { LookName } from "../components/looks";
-import type { Plan, StoryVoice } from "./plan";
+import type { StoryVoice } from "./plan";
+
+/** Who has which voice, when the name in story.json is not the look */
+export type Speakers = Record<string, string | string[]>;
 
 /** Samples per second in `voice.mouth`. scripts/story.py has the same number. */
 const RATE = 30;
 
 /** The lines that this person speaks */
-export const linesOf = (look: LookName, voice: StoryVoice, speakers: Plan["speakers"] = {}) =>
+export const linesOf = (look: string, voice: StoryVoice, speakers: Speakers = {}) =>
   (voice.sentences ?? []).filter((line) =>
     line.by
       ?.split("+")
@@ -20,11 +22,11 @@ export const linesOf = (look: LookName, voice: StoryVoice, speakers: Plan["speak
  * Without `voice.mouth` (voices that are not made yet) the mouth opens once per word.
  */
 export const talkOf = (
-  look: LookName,
+  look: string,
   now: number,
   beat: number,
   voice: StoryVoice,
-  speakers: Plan["speakers"] = {},
+  speakers: Speakers = {},
 ): Talk | undefined => {
   if (!linesOf(look, voice, speakers).some((s) => now >= s.start - 0.05 && now < s.end + 0.08))
     return undefined;

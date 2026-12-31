@@ -12,7 +12,8 @@ ONLY ONCE
 3. When it says READY, this PC can make every video.
 
 EVERY VIDEO
-1. In GitHub Desktop press "Fetch origin", then "Pull".
+1. Copy the story folder you were sent into the folder "stories". Stories are not
+   on GitHub. "Fetch origin" and "Pull" only bring newer tools.
 2. Close games, browsers and other heavy programs.
 3. Open the folder "stories", then the folder of the story, and double-click
    "MAKE VIDEO". A bar shows how much is done and how long it still takes.
@@ -23,7 +24,7 @@ EVERY VIDEO
 MANY VIDEOS, ONE AFTER ANOTHER
 1. Close games, browsers and other heavy programs.
 2. Double-click "3 - MAKE MANY VIDEOS" in the main folder. A window opens.
-   Press "Update" to get the newest stories. GitHub Desktop is not needed for that.
+   It lists the stories in the folder "stories". "Update" gets newer tools.
 3. Click the stories in the order you want, or press "Choose all new". Press Start.
    While it works you can still add stories, or take waiting ones out.
 4. A green tick means done, and it stays after an update. "Mark done" sets it by
