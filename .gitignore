@@ -1,6 +1,11 @@
 # Stories stay on this PC: the repository holds only the tools that make the videos
 /stories/*
 !/stories/README.txt
+# This one story goes through git, without what each PC makes from it
+!/stories/31-chakka-venda/
+/stories/31-chakka-venda/sound/
+/stories/31-chakka-venda/*.mp4
+/stories/31-chakka-venda/*.srt
 /public/places/[0-9]*
 
 # Downloaded by setup

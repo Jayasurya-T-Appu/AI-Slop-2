@@ -248,6 +248,20 @@ const mixGlass = () =>
 const trayOfGlasses = () =>
   merge([tube([0.24, 0.22, 0.025], "#b9c3cc", [0, -0.05, 0]), ...[glasses[0], glasses[1], glasses[2]].map((make, i) => make().translate((i - 1) * 0.14, 0.035, (i % 2) * 0.05))]);
 
+const jackfruitSkin = () =>
+  paint(1024, 1024, (c) => {
+    c.fillStyle = "#a4b93a";
+    c.fillRect(0, 0, 1024, 1024);
+    for (let j = 0; j < 26; j++)
+      for (let i = 0; i < 24; i++) {
+        const x = (i + (j % 2) / 2) * 42.7;
+        const y = j * 40 + 14;
+        c.fillStyle = random(`jack${i}-${j}`) > 0.3 ? "#5f7a1e" : "#7d962a";
+        c.beginPath();
+        c.ellipse(x, y, 9, 12, 0, 0, 7);
+        c.fill();
+      }
+  });
 const Jackfruit = ({ size = 1 }: { size?: number }) => {
   const g = useMemo(
     () => ({
@@ -256,27 +270,59 @@ const Jackfruit = ({ size = 1 }: { size?: number }) => {
     }),
     [size],
   );
-  const skin = useMemo(
-    () =>
-      paint(1024, 1024, (c) => {
-        c.fillStyle = "#a4b93a";
-        c.fillRect(0, 0, 1024, 1024);
-        for (let j = 0; j < 26; j++)
-          for (let i = 0; i < 24; i++) {
-            const x = (i + (j % 2) / 2) * 42.7;
-            const y = j * 40 + 14;
-            c.fillStyle = random(`jack${i}-${j}`) > 0.3 ? "#5f7a1e" : "#7d962a";
-            c.beginPath();
-            c.ellipse(x, y, 9, 12, 0, 0, 7);
-            c.fill();
-          }
-      }),
-    [],
-  );
+  const skin = useMemo(jackfruitSkin, []);
   return (
     <>
       <Toon geometry={g.fruit} map={skin} lineColor="#a4b93a" />
       <Toon geometry={g.stem} color="#7a5a34" />
+    </>
+  );
+};
+
+/**
+ * Many jackfruits that share one skin, so that a hundred of them fit into the graphics memory. `text` is
+ * "count from gap base deep": fruit i falls at second `from` + i * `gap`, `base` of them are side by side at the bottom
+ * and `deep` behind each other. With `from` below 0 and `gap` 0 the heap is there already.
+ */
+const JackfruitPile = ({ text, since }: { text: string; since: number }) => {
+  const [count = 9, from = -9, gap = 0, base = 5, deep = 2] = text.split(" ").map(Number);
+  const g = useMemo(
+    () => ({
+      fruit: blob([0.15, 0.2, 0.15], [0, 0.19, 0], 20),
+      stem: limb([[0, 0.37, 0], [0.01, 0.43, 0], [0.04, 0.47, 0]], [0.018], { steps: 6, around: 6 }),
+    }),
+    [],
+  );
+  const skin = useMemo(jackfruitSkin, []);
+  const places = useMemo(() => {
+    const all: { at: V3; turn: V3 }[] = [];
+    for (let layer = 0; all.length < count; layer++) {
+      const wide = Math.max(1, base - layer);
+      for (let i = 0; i < wide * deep && all.length < count; i++) {
+        const r = (k: string) => random(`pile${k}${layer}-${i}`) - 0.5;
+        const row = Math.floor(i / wide);
+        all.push({
+          at: [((i % wide) - (wide - 1) / 2) * 0.3 + r("x") * 0.06, layer * 0.27, ((deep - 1) / 2 - row) * 0.28 + r("z") * 0.06],
+          turn: [r("a") * 0.5, r("b") * 6, r("c") * 0.6],
+        });
+      }
+    }
+    return all;
+  }, [count, base, deep]);
+  return (
+    <>
+      {places.map(({ at, turn }, i) => {
+        const own = since - from - i * gap;
+        if (own < 0) return null;
+        // Falls 4 m in 0.35 s, then one small jump
+        const high = own < 0.35 ? 4 * (1 - (own / 0.35) ** 2) : own < 0.6 ? 0.12 * Math.sin(((own - 0.35) / 0.25) * Math.PI) : 0;
+        return (
+          <group key={i} position={[at[0], at[1] + high, at[2]]} rotation={turn}>
+            <Toon geometry={g.fruit} map={skin} lineColor="#a4b93a" />
+            <Toon geometry={g.stem} color="#7a5a34" />
+          </group>
+        );
+      })}
     </>
   );
 };
@@ -607,6 +653,8 @@ export const TOON_PROPS = {
       ))}
     </>
   ),
+  /** Heap or rain of jackfruits, `text` is "count from gap base deep" */
+  jackfruitPile: (_, text = "", since = 0) => <JackfruitPile text={text} since={since} />,
   /** A board with `text` on two posts */
   board: (_, text = "") => (
     <>

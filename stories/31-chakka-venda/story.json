@@ -1,0 +1,187 @@
+{
+ "title": "ചക്ക വേണ്ട!",
+ "language": "ml",
+ "tune": "tiptoe",
+ "look": "studio",
+ "sets": true,
+ "sound": "wide",
+ "captions": "word",
+ "captionY": 0.73,
+ "music": {
+  "volume": 0
+ },
+ "bgm": 0.55,
+ "voice": {
+  "style": "talk",
+  "seed": 7,
+  "tempo": 1.0,
+  "flow": "natural",
+  "breaths": 0.5
+ },
+ "characters": {
+  "shashi": {
+   "pos": [
+    0,
+    5
+   ],
+   "voice": -2.5
+  },
+  "omana": {
+   "pos": [
+    0,
+    5
+   ],
+   "voice": 2
+  },
+  "monu": {
+   "pos": [
+    0,
+    5
+   ],
+   "voice": 5
+  },
+  "sarasu": {
+   "pos": [
+    0,
+    5
+   ],
+   "voice": 3
+  },
+  "mla": {
+   "pos": [
+    0,
+    5
+   ],
+   "voice": -4
+  },
+  "muthashi": {
+   "pos": [
+    0,
+    5
+   ],
+   "voice": 2.5
+  }
+ },
+ "lines": [
+  {
+   "text": "ഞാൻ ഒരു ചക്ക വേണ്ടെന്ന് പറഞ്ഞു. നാട് മുഴുവൻ മുങ്ങി!",
+   "en": "I said no to one jackfruit. The whole town drowned!",
+   "pause": 0.5
+  },
+  {
+   "text": "തുടങ്ങിയത് ഇങ്ങനെയാ.",
+   "en": "It began like this.",
+   "pause": 0.3
+  },
+  {
+   "by": "shashi",
+   "text": "രവീ, ഒരു ചക്ക തരട്ടെ?",
+   "en": "Ravi, shall I give you a jackfruit?",
+   "pause": 0.3
+  },
+  {
+   "text": "അയ്യോ, വേണ്ട ചേട്ടാ!",
+   "en": "Oh no, I don't want it, brother!",
+   "pause": 0.9
+  },
+  {
+   "by": "shashi",
+   "text": "എടാ! ഒന്ന് രണ്ടായി!",
+   "en": "Hey! One became two!",
+   "pause": 0.3
+  },
+  {
+   "by": "omana",
+   "text": "ഇവിടെയും വേണ്ടേ വേണ്ട!",
+   "en": "We don't want any here either, no no!",
+   "pause": 0.9
+  },
+  {
+   "text": "രണ്ട് വട്ടം പറഞ്ഞു. എട്ടെണ്ണം!",
+   "en": "She said it twice. Eight of them!",
+   "pause": 0.3
+  },
+  {
+   "by": "monu",
+   "text": "അമ്മേ, വേണ്ട എന്ന് പറയല്ലേ!",
+   "en": "Mummy, don't say 'no'!",
+   "pause": 0.8
+  },
+  {
+   "text": "ദാ, പതിനാറ്!",
+   "en": "There, sixteen!",
+   "pause": 0.4
+  },
+  {
+   "text": "വേണ്ട എന്ന് കേട്ടാൽ ചക്ക ഇരട്ടിക്കും!",
+   "en": "When they hear 'no', the jackfruits double!",
+   "pause": 0.4
+  },
+  {
+   "by": "sarasu",
+   "text": "ചേട്ടാ, ചായയിൽ പഞ്ചസാര വേണ്ട!",
+   "en": "Brother, no sugar in my tea!",
+   "pause": 0.9
+  },
+  {
+   "text": "അയ്യോ, അതും എണ്ണി!",
+   "en": "Oh no, that one counted too!",
+   "pause": 0.4
+  },
+  {
+   "by": "mla",
+   "text": "പ്രിയ നാട്ടുകാരേ, പേടി വേണ്ട!",
+   "en": "Dear people, no need to fear!",
+   "pause": 1.1
+  },
+  {
+   "text": "തീർന്നു! റോഡും പോയി, എം.എൽ.എയും പോയി!",
+   "en": "Finished! The road is gone, and so is the MLA!",
+   "pause": 0.6
+  },
+  {
+   "by": "muthashi",
+   "text": "മക്കളേ, ആരെങ്കിലും വേണം എന്ന് പറഞ്ഞോ?",
+   "en": "Children, did anybody say 'yes, please'?",
+   "pause": 0.8
+  },
+  {
+   "text": "ഇല്ല മുത്തശ്ശീ.",
+   "en": "No, grandma.",
+   "pause": 0.4
+  },
+  {
+   "by": "muthashi",
+   "text": "എന്നാൽ എനിക്ക് വേണം, ഒരു ചക്ക!",
+   "en": "Then I want one jackfruit!",
+   "pause": 1.0
+  },
+  {
+   "text": "എല്ലാം മാഞ്ഞു! ഒരെണ്ണം മാത്രം ബാക്കി.",
+   "en": "Everything vanished! Only one was left.",
+   "pause": 0.4
+  },
+  {
+   "text": "സ്നേഹത്തോടെ തരുന്നത് വാങ്ങിയാൽ മതിയായിരുന്നു.",
+   "en": "We only had to take what was given with love.",
+   "pause": 0.7
+  },
+  {
+   "by": "shashi",
+   "text": "അപ്പോൾ, എനിക്ക് പൈസ വേണ്ട!",
+   "en": "Then, I don't want money!",
+   "pause": 1.3
+  },
+  {
+   "text": "ശശിയേട്ടാ, അത് ചക്കയ്ക്ക് മാത്രമാ!",
+   "en": "Shashi, that only works for jackfruit!",
+   "pause": 0.9
+  },
+  {
+   "by": "shashi",
+   "text": "അയ്യോ! എനിക്കിനി ഒന്നും വേണ്ട!",
+   "en": "Ouch! I don't want anything any more!",
+   "pause": 2.2
+  }
+ ]
+}

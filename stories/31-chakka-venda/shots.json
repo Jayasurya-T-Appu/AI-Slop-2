@@ -1,0 +1,1513 @@
+{
+ "style": "cartoon",
+ "voice": "made/31-chakka-venda",
+ "format": "tall",
+ "captions": "box",
+ "tail": 0,
+ "speakers": {
+  "": "ravi"
+ },
+ "strong": [
+  "ഇരട്ടിക്കും!",
+  "വേണം,"
+ ],
+ "shots": [
+  {
+   "line": 1,
+   "camera": "medium",
+   "focus": "ravi",
+   "place": "lane",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "shocked",
+     "at": [
+      0,
+      0.0,
+      -0.45
+     ]
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.5,
+     4.0
+    ],
+    "look": [
+     0.0,
+     1.35,
+     0
+    ],
+    "fov": 36,
+    "push": 0.05
+   },
+   "props": [
+    {
+     "prop": "jackfruitPile",
+     "x": 0,
+     "z": 0.35,
+     "text": "34 -9 0 7 2"
+    },
+    {
+     "prop": "jackfruitPile",
+     "x": 0,
+     "z": -1.3,
+     "text": "14 0.3 0.09 7 1"
+    }
+   ],
+   "box": "danger",
+   "text": "I said no to one jackfruit. The whole town drowned!"
+  },
+  {
+   "line": 1,
+   "at": 0.55,
+   "camera": "wide",
+   "place": "lane",
+   "time": "morning",
+   "cast": [],
+   "view": {
+    "from": [
+     0.0,
+     3.0,
+     8.5
+    ],
+    "look": [
+     0.0,
+     1.9,
+     0
+    ],
+    "fov": 36,
+    "push": 0.05
+   },
+   "props": [
+    {
+     "prop": "jackfruitPile",
+     "x": -1.5,
+     "z": 0.2,
+     "text": "60 -9 0 8 3"
+    },
+    {
+     "prop": "jackfruitPile",
+     "x": 1.5,
+     "z": 0.6,
+     "text": "60 -9 0 8 3"
+    },
+    {
+     "prop": "jackfruitPile",
+     "x": 0,
+     "z": 1.6,
+     "text": "40 0.1 0.03 8 2"
+    }
+   ],
+   "text": "I said no to one jackfruit. The whole town drowned!"
+  },
+  {
+   "line": 2,
+   "camera": "medium",
+   "focus": "ravi",
+   "place": "lane",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "wave",
+     "at": [
+      0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "text": "It began like this."
+  },
+  {
+   "line": 3,
+   "camera": "group",
+   "focus": "shashi",
+   "place": "lane",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "carry",
+     "at": [
+      -0.45,
+      0.0,
+      0.0
+     ],
+     "turn": 0.5,
+     "holding": "jackfruit",
+     "face": "happy"
+    },
+    {
+     "look": "ravi",
+     "action": "idle",
+     "at": [
+      0.5,
+      0.0,
+      0.0
+     ],
+     "turn": -0.5
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.5,
+     4.8
+    ],
+    "look": [
+     0.0,
+     1.3,
+     0
+    ],
+    "fov": 36,
+    "push": 0.05
+   },
+   "text": "Ravi, shall I give you a jackfruit?"
+  },
+  {
+   "line": 3,
+   "at": 0.55,
+   "camera": "close",
+   "focus": "shashi",
+   "place": "lane",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "proud",
+     "face": "happy"
+    }
+   ],
+   "text": "Ravi, shall I give you a jackfruit?"
+  },
+  {
+   "line": 4,
+   "camera": "medium",
+   "focus": "ravi",
+   "place": "lane",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "shrug",
+     "face": "disgusted"
+    }
+   ],
+   "flip": true,
+   "text": "Oh no, I don't want it, brother!"
+  },
+  {
+   "line": 4,
+   "at": "end",
+   "after": -0.2,
+   "camera": "group",
+   "focus": "shashi",
+   "place": "lane",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "shocked",
+     "at": [
+      -0.55,
+      0.0,
+      0.0
+     ],
+     "turn": 0.4
+    },
+    {
+     "look": "ravi",
+     "action": "shocked",
+     "at": [
+      0.55,
+      0.0,
+      0.0
+     ],
+     "turn": -0.4
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.5,
+     5.5
+    ],
+    "look": [
+     0.0,
+     1.3,
+     0
+    ],
+    "fov": 36,
+    "push": 0.05
+   },
+   "props": [
+    {
+     "prop": "jackfruitPile",
+     "x": -0.15,
+     "z": 0.55,
+     "text": "1 -9 0 1 1"
+    },
+    {
+     "prop": "jackfruitPile",
+     "x": 0.2,
+     "z": 0.55,
+     "text": "1 0.15 0 1 1"
+    },
+    {
+     "prop": "puff",
+     "x": 0.2,
+     "z": 0.5,
+     "text": "0.45"
+    }
+   ],
+   "text": "Oh no, I don't want it, brother!"
+  },
+  {
+   "line": 5,
+   "camera": "high",
+   "focus": "ravi",
+   "place": "lane",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "headache"
+    }
+   ],
+   "props": [
+    {
+     "prop": "jackfruitPile",
+     "x": 0.45,
+     "z": 0.35,
+     "text": "2 -9 0 2 1"
+    }
+   ],
+   "text": "Hey! One became two!"
+  },
+  {
+   "line": 6,
+   "camera": "medium",
+   "focus": "omana",
+   "place": "lane",
+   "spot": "yard",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "omana",
+     "action": "scold"
+    }
+   ],
+   "text": "We don't want any here either, no no!"
+  },
+  {
+   "line": 6,
+   "at": "end",
+   "after": -0.2,
+   "camera": "full",
+   "focus": "omana",
+   "place": "lane",
+   "spot": "yard",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "omana",
+     "action": "shocked",
+     "at": [
+      0,
+      0.0,
+      -0.35
+     ]
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.5,
+     5.0
+    ],
+    "look": [
+     0.0,
+     1.3,
+     0
+    ],
+    "fov": 36,
+    "push": 0.05
+   },
+   "props": [
+    {
+     "prop": "jackfruitPile",
+     "x": 0,
+     "z": 0.6,
+     "text": "2 -9 0 2 1"
+    },
+    {
+     "prop": "jackfruitPile",
+     "x": -0.65,
+     "z": 0.6,
+     "text": "2 0.1 0.06 2 1"
+    },
+    {
+     "prop": "jackfruitPile",
+     "x": 0.75,
+     "z": 0.6,
+     "text": "4 0.45 0.06 2 2"
+    }
+   ],
+   "text": "We don't want any here either, no no!"
+  },
+  {
+   "line": 7,
+   "camera": "medium",
+   "focus": "ravi",
+   "place": "lane",
+   "spot": "yard",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "point",
+     "turn": 0.4
+    }
+   ],
+   "text": "She said it twice. Eight of them!"
+  },
+  {
+   "line": 7,
+   "at": 0.55,
+   "camera": "wide",
+   "place": "lane",
+   "spot": "yard",
+   "time": "morning",
+   "cast": [],
+   "view": {
+    "from": [
+     0.0,
+     1.7,
+     4.4
+    ],
+    "look": [
+     0.0,
+     0.95,
+     0
+    ],
+    "fov": 36,
+    "push": 0.05
+   },
+   "props": [
+    {
+     "prop": "jackfruitPile",
+     "x": 0,
+     "z": 0.2,
+     "text": "8 -9 0 4 2"
+    }
+   ],
+   "box": "surprise",
+   "text": "She said it twice. Eight of them!"
+  },
+  {
+   "line": 8,
+   "camera": "medium",
+   "focus": "monu",
+   "place": "lane",
+   "spot": "yard",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "monu",
+     "action": "beg",
+     "face": "scared"
+    }
+   ],
+   "text": "Mummy, don't say 'no'!"
+  },
+  {
+   "line": 8,
+   "at": "end",
+   "after": -0.2,
+   "camera": "group",
+   "focus": "monu",
+   "place": "lane",
+   "spot": "yard",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "omana",
+     "action": "headache",
+     "at": [
+      -0.45,
+      0.0,
+      -0.2
+     ]
+    },
+    {
+     "look": "monu",
+     "action": "shocked",
+     "at": [
+      0.45,
+      0.0,
+      -0.1
+     ]
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.5,
+     5.0
+    ],
+    "look": [
+     0.0,
+     1.3,
+     0
+    ],
+    "fov": 36,
+    "push": 0.05
+   },
+   "props": [
+    {
+     "prop": "jackfruitPile",
+     "x": -0.55,
+     "z": 0.75,
+     "text": "8 -9 0 4 2"
+    },
+    {
+     "prop": "jackfruitPile",
+     "x": 0.65,
+     "z": 0.75,
+     "text": "8 0.1 0.05 4 2"
+    }
+   ],
+   "text": "Mummy, don't say 'no'!"
+  },
+  {
+   "line": 9,
+   "camera": "group",
+   "focus": "ravi",
+   "place": "lane",
+   "spot": "yard",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "omana",
+     "action": "faint",
+     "at": [
+      -0.45,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "look": "ravi",
+     "action": "point",
+     "at": [
+      0.55,
+      0.0,
+      -0.2
+     ],
+     "turn": -0.4,
+     "face": "shocked"
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.9,
+     5.8
+    ],
+    "look": [
+     0.0,
+     1.35,
+     0
+    ],
+    "fov": 36,
+    "push": 0.05
+   },
+   "props": [
+    {
+     "prop": "jackfruitPile",
+     "x": 0.45,
+     "z": 0.8,
+     "text": "16 -9 0 5 2"
+    }
+   ],
+   "text": "There, sixteen!"
+  },
+  {
+   "line": 10,
+   "camera": "close",
+   "focus": "ravi",
+   "place": "lane",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "think",
+     "face": "scared"
+    }
+   ],
+   "box": "danger",
+   "text": "When they hear 'no', the jackfruits double!"
+  },
+  {
+   "line": 10,
+   "at": 0.5,
+   "camera": "wide",
+   "place": "lane",
+   "time": "morning",
+   "cast": [],
+   "view": {
+    "from": [
+     0.0,
+     2.6,
+     7.5
+    ],
+    "look": [
+     0.0,
+     1.7,
+     0
+    ],
+    "fov": 36,
+    "push": 0.05
+   },
+   "props": [
+    {
+     "prop": "jackfruitPile",
+     "x": -1.1,
+     "z": 0.4,
+     "text": "20 -9 0 6 2"
+    },
+    {
+     "prop": "jackfruitPile",
+     "x": 0.9,
+     "z": 0.6,
+     "text": "40 0.15 0.025 7 3"
+    }
+   ],
+   "text": "When they hear 'no', the jackfruits double!"
+  },
+  {
+   "line": 11,
+   "camera": "group",
+   "focus": "sarasu",
+   "place": "teaShop",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "sarasu",
+     "action": "hold",
+     "at": [
+      0.25,
+      0.0,
+      0.15
+     ],
+     "holding": "tea",
+     "turn": -0.3,
+     "face": "happy"
+    },
+    {
+     "look": "teaMan",
+     "action": "idle",
+     "at": [
+      -0.6,
+      0.0,
+      -1.3
+     ]
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.5,
+     4.9
+    ],
+    "look": [
+     0.0,
+     1.4,
+     0
+    ],
+    "fov": 36,
+    "push": 0.05
+   },
+   "text": "Brother, no sugar in my tea!"
+  },
+  {
+   "line": 11,
+   "at": 0.5,
+   "camera": "close",
+   "focus": "sarasu",
+   "place": "teaShop",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "sarasu",
+     "action": "sip",
+     "holding": "tea"
+    }
+   ],
+   "text": "Brother, no sugar in my tea!"
+  },
+  {
+   "line": 11,
+   "at": "end",
+   "after": -0.2,
+   "camera": "group",
+   "focus": "sarasu",
+   "place": "teaShop",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "sarasu",
+     "action": "shocked",
+     "at": [
+      0.35,
+      0.0,
+      -0.1
+     ]
+    },
+    {
+     "look": "teaMan",
+     "action": "shocked",
+     "at": [
+      -0.6,
+      0.0,
+      -1.3
+     ]
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.5,
+     5.2
+    ],
+    "look": [
+     0.0,
+     1.4,
+     0
+    ],
+    "fov": 36,
+    "push": 0.05
+   },
+   "props": [
+    {
+     "prop": "jackfruitPile",
+     "x": 0,
+     "z": 0.75,
+     "text": "36 0.05 0.02 7 2"
+    }
+   ],
+   "box": "surprise",
+   "text": "Brother, no sugar in my tea!"
+  },
+  {
+   "line": 12,
+   "camera": "medium",
+   "focus": "ravi",
+   "place": "teaShop",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "headache"
+    }
+   ],
+   "text": "Oh no, that one counted too!"
+  },
+  {
+   "line": 13,
+   "camera": "group",
+   "focus": "mla",
+   "place": "lane",
+   "time": "evening",
+   "cast": [
+    {
+     "look": "mla",
+     "action": "wave",
+     "at": [
+      0,
+      0,
+      -0.2
+     ]
+    },
+    {
+     "look": "secretary",
+     "action": "idle",
+     "at": [
+      0.75,
+      0.0,
+      -0.5
+     ]
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.5,
+     5.0
+    ],
+    "look": [
+     0.0,
+     1.4,
+     0
+    ],
+    "fov": 36,
+    "push": 0.05
+   },
+   "props": [
+    {
+     "prop": "podium",
+     "x": 0,
+     "z": 0.3
+    }
+   ],
+   "text": "Dear people, no need to fear!"
+  },
+  {
+   "line": 13,
+   "at": 0.5,
+   "camera": "low",
+   "focus": "mla",
+   "place": "lane",
+   "time": "evening",
+   "cast": [
+    {
+     "look": "mla",
+     "action": "proud"
+    }
+   ],
+   "text": "Dear people, no need to fear!"
+  },
+  {
+   "line": 13,
+   "at": "end",
+   "after": -0.2,
+   "camera": "wide",
+   "focus": "mla",
+   "place": "lane",
+   "time": "evening",
+   "cast": [
+    {
+     "look": "mla",
+     "action": "shocked",
+     "at": [
+      0,
+      0.0,
+      -0.35
+     ]
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.5,
+     5.6
+    ],
+    "look": [
+     0.0,
+     1.5,
+     0
+    ],
+    "fov": 36,
+    "push": 0.05
+   },
+   "props": [
+    {
+     "prop": "jackfruitPile",
+     "x": 0,
+     "z": 0.5,
+     "text": "90 0 0.012 8 3"
+    }
+   ],
+   "box": "danger",
+   "text": "Dear people, no need to fear!"
+  },
+  {
+   "line": 14,
+   "camera": "wide",
+   "place": "beard",
+   "spot": "road",
+   "time": "evening",
+   "cast": [],
+   "view": {
+    "from": [
+     0.0,
+     3.4,
+     9.0
+    ],
+    "look": [
+     0.0,
+     2.0,
+     0
+    ],
+    "fov": 36,
+    "push": 0.05
+   },
+   "props": [
+    {
+     "prop": "jackfruitPile",
+     "x": -1.6,
+     "z": -0.4,
+     "text": "70 -9 0 9 3"
+    },
+    {
+     "prop": "jackfruitPile",
+     "x": 1.5,
+     "z": 0.2,
+     "text": "70 -9 0 9 3"
+    },
+    {
+     "prop": "jackfruitPile",
+     "x": 0,
+     "z": 1.6,
+     "text": "50 0 0.02 9 2"
+    }
+   ],
+   "text": "Finished! The road is gone, and so is the MLA!"
+  },
+  {
+   "line": 14,
+   "at": 0.55,
+   "camera": "medium",
+   "focus": "mla",
+   "place": "lane",
+   "time": "evening",
+   "cast": [
+    {
+     "look": "mla",
+     "action": "shoutUp",
+     "at": [
+      0,
+      0.0,
+      -0.5
+     ],
+     "face": "scared"
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.5,
+     4.2
+    ],
+    "look": [
+     0.0,
+     1.35,
+     0
+    ],
+    "fov": 36,
+    "push": 0.05
+   },
+   "props": [
+    {
+     "prop": "jackfruitPile",
+     "x": 0,
+     "z": 0.35,
+     "text": "44 -9 0 8 2"
+    }
+   ],
+   "text": "Finished! The road is gone, and so is the MLA!"
+  },
+  {
+   "line": 15,
+   "camera": "medium",
+   "focus": "muthashi",
+   "place": "lane",
+   "spot": "yard",
+   "time": "evening",
+   "cast": [
+    {
+     "look": "muthashi",
+     "action": "think"
+    }
+   ],
+   "text": "Children, did anybody say 'yes, please'?"
+  },
+  {
+   "line": 15,
+   "at": 0.5,
+   "camera": "close",
+   "focus": "muthashi",
+   "place": "lane",
+   "spot": "yard",
+   "time": "evening",
+   "cast": [
+    {
+     "look": "muthashi",
+     "action": "point",
+     "face": "serious"
+    }
+   ],
+   "flip": true,
+   "text": "Children, did anybody say 'yes, please'?"
+  },
+  {
+   "line": 15,
+   "at": "end",
+   "after": -0.2,
+   "camera": "group",
+   "focus": "ravi",
+   "place": "lane",
+   "spot": "yard",
+   "time": "evening",
+   "cast": [
+    {
+     "look": "omana",
+     "action": "sad",
+     "at": [
+      -0.7,
+      0.0,
+      -0.2
+     ],
+     "eyes": [
+      0.6,
+      0
+     ]
+    },
+    {
+     "look": "ravi",
+     "action": "think",
+     "at": [
+      0,
+      0.0,
+      -0.2
+     ]
+    },
+    {
+     "look": "shashi",
+     "action": "sad",
+     "at": [
+      0.7,
+      0.0,
+      -0.2
+     ],
+     "eyes": [
+      -0.6,
+      0
+     ]
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.5,
+     5.6
+    ],
+    "look": [
+     0.0,
+     1.4,
+     0
+    ],
+    "fov": 36,
+    "push": 0.05
+   },
+   "props": [
+    {
+     "prop": "jackfruitPile",
+     "x": 0,
+     "z": 0.7,
+     "text": "16 -9 0 7 2"
+    }
+   ],
+   "text": "Children, did anybody say 'yes, please'?"
+  },
+  {
+   "line": 16,
+   "camera": "close",
+   "focus": "ravi",
+   "place": "lane",
+   "spot": "yard",
+   "time": "evening",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "sad"
+    }
+   ],
+   "box": "sad",
+   "text": "No, grandma."
+  },
+  {
+   "line": 17,
+   "camera": "medium",
+   "focus": "muthashi",
+   "place": "lane",
+   "spot": "yard",
+   "time": "evening",
+   "cast": [
+    {
+     "look": "muthashi",
+     "action": "proud",
+     "face": "happy"
+    }
+   ],
+   "text": "Then I want one jackfruit!"
+  },
+  {
+   "line": 17,
+   "at": 0.5,
+   "camera": "low",
+   "focus": "muthashi",
+   "place": "lane",
+   "spot": "yard",
+   "time": "evening",
+   "cast": [
+    {
+     "look": "muthashi",
+     "action": "cheer",
+     "face": "happy"
+    }
+   ],
+   "text": "Then I want one jackfruit!"
+  },
+  {
+   "line": 17,
+   "at": "end",
+   "after": -0.2,
+   "camera": "wide",
+   "focus": "muthashi",
+   "place": "lane",
+   "spot": "yard",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "muthashi",
+     "action": "cheer",
+     "at": [
+      0,
+      0.0,
+      -0.3
+     ]
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     2.0,
+     6.4
+    ],
+    "look": [
+     0.0,
+     1.6,
+     0
+    ],
+    "fov": 36,
+    "push": 0.05
+   },
+   "props": [
+    {
+     "prop": "jackfruitPile",
+     "x": -1.0,
+     "z": 0.4,
+     "text": "40 -9 0 7 2",
+     "gone": 0.45
+    },
+    {
+     "prop": "jackfruitPile",
+     "x": 1.0,
+     "z": 0.4,
+     "text": "40 -9 0 7 2",
+     "gone": 0.45
+    },
+    {
+     "prop": "puff",
+     "x": -1.4,
+     "z": 0.8,
+     "text": "0.4",
+     "size": 0.8
+    },
+    {
+     "prop": "puff",
+     "x": -0.7,
+     "z": 0.8,
+     "text": "0.4",
+     "size": 0.8
+    },
+    {
+     "prop": "puff",
+     "x": 0.7,
+     "z": 0.8,
+     "text": "0.4",
+     "size": 0.8
+    },
+    {
+     "prop": "puff",
+     "x": 1.4,
+     "z": 0.8,
+     "text": "0.4",
+     "size": 0.8
+    }
+   ],
+   "box": "gold",
+   "text": "Then I want one jackfruit!"
+  },
+  {
+   "line": 18,
+   "camera": "group",
+   "focus": "ravi",
+   "place": "lane",
+   "spot": "yard",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "omana",
+     "action": "cheer",
+     "at": [
+      -0.7,
+      0.0,
+      -0.1
+     ]
+    },
+    {
+     "look": "ravi",
+     "action": "cheer",
+     "at": [
+      0,
+      0.0,
+      -0.1
+     ]
+    },
+    {
+     "look": "monu",
+     "action": "dance",
+     "at": [
+      0.65,
+      0.0,
+      0.2
+     ]
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.5,
+     5.6
+    ],
+    "look": [
+     0.0,
+     1.4,
+     0
+    ],
+    "fov": 36,
+    "push": 0.05
+   },
+   "text": "Everything vanished! Only one was left."
+  },
+  {
+   "line": 18,
+   "at": 0.5,
+   "camera": "high",
+   "focus": "muthashi",
+   "place": "lane",
+   "spot": "yard",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "muthashi",
+     "action": "carry",
+     "holding": "jackfruit",
+     "face": "happy"
+    }
+   ],
+   "text": "Everything vanished! Only one was left."
+  },
+  {
+   "line": 19,
+   "camera": "group",
+   "focus": "muthashi",
+   "place": "lane",
+   "spot": "yard",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "namaste",
+     "at": [
+      -0.7,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "look": "muthashi",
+     "action": "carry",
+     "at": [
+      0,
+      0.0,
+      0.1
+     ],
+     "holding": "jackfruit",
+     "face": "happy"
+    },
+    {
+     "look": "ravi",
+     "action": "namaste",
+     "at": [
+      0.7,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.5,
+     5.4
+    ],
+    "look": [
+     0.0,
+     1.35,
+     0
+    ],
+    "fov": 36,
+    "push": 0.05
+   },
+   "text": "We only had to take what was given with love."
+  },
+  {
+   "line": 19,
+   "at": 0.5,
+   "camera": "close",
+   "focus": "ravi",
+   "place": "lane",
+   "spot": "yard",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "talk",
+     "face": "happy"
+    }
+   ],
+   "text": "We only had to take what was given with love."
+  },
+  {
+   "line": 20,
+   "camera": "medium",
+   "focus": "shashi",
+   "place": "lane",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "think"
+    }
+   ],
+   "text": "Then, I don't want money!"
+  },
+  {
+   "line": 20,
+   "at": 0.45,
+   "camera": "low",
+   "focus": "shashi",
+   "place": "lane",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "cheer",
+     "face": "laughing"
+    }
+   ],
+   "box": "gold",
+   "text": "Then, I don't want money!"
+  },
+  {
+   "line": 20,
+   "at": "end",
+   "after": -0.2,
+   "camera": "close",
+   "focus": "shashi",
+   "place": "lane",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "idle",
+     "face": "happy",
+     "eyes": [
+      0,
+      1
+     ]
+    }
+   ],
+   "text": "Then, I don't want money!"
+  },
+  {
+   "line": 21,
+   "camera": "medium",
+   "focus": "ravi",
+   "place": "lane",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "shrug",
+     "face": "calm"
+    }
+   ],
+   "text": "Shashi, that only works for jackfruit!"
+  },
+  {
+   "line": 21,
+   "at": 0.6,
+   "camera": "close",
+   "focus": "shashi",
+   "place": "lane",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "idle",
+     "face": "confused"
+    }
+   ],
+   "text": "Shashi, that only works for jackfruit!"
+  },
+  {
+   "line": 21,
+   "at": "end",
+   "after": -0.2,
+   "camera": "full",
+   "focus": "shashi",
+   "place": "lane",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "headache",
+     "at": [
+      0,
+      0.0,
+      0
+     ],
+     "hit": 0.35
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.5,
+     4.8
+    ],
+    "look": [
+     0.0,
+     1.35,
+     0
+    ],
+    "fov": 36,
+    "push": 0.05
+   },
+   "props": [
+    {
+     "prop": "jackfruit",
+     "x": 0,
+     "y": 5.0,
+     "z": 0.05,
+     "to": [
+      0,
+      1.62,
+      0.05
+     ],
+     "moveAt": 0,
+     "moveFor": 0.35,
+     "gone": 0.4
+    },
+    {
+     "prop": "jackfruit",
+     "x": 0.05,
+     "y": 1.62,
+     "z": 0.2,
+     "to": [
+      0.6,
+      0,
+      0.5
+     ],
+     "moveAt": 0.4,
+     "moveFor": 0.3,
+     "shown": 0.4
+    }
+   ],
+   "text": "Shashi, that only works for jackfruit!"
+  },
+  {
+   "line": 22,
+   "camera": "close",
+   "focus": "shashi",
+   "place": "lane",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "headache",
+     "face": "angry"
+    }
+   ],
+   "flip": true,
+   "text": "Ouch! I don't want anything any more!"
+  },
+  {
+   "line": 22,
+   "at": 0.45,
+   "camera": "low",
+   "focus": "shashi",
+   "place": "lane",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "shoutUp"
+    }
+   ],
+   "text": "Ouch! I don't want anything any more!"
+  },
+  {
+   "line": 22,
+   "at": "end",
+   "after": -0.2,
+   "camera": "wide",
+   "focus": "shashi",
+   "place": "lane",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "shocked",
+     "at": [
+      0,
+      0.0,
+      -0.4
+     ]
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.5,
+     5.6
+    ],
+    "look": [
+     0.0,
+     1.5,
+     0
+    ],
+    "fov": 36,
+    "push": 0.05
+   },
+   "props": [
+    {
+     "prop": "jackfruitPile",
+     "x": 0,
+     "z": 0.45,
+     "text": "110 0.35 0.012 8 3"
+    }
+   ],
+   "box": "danger",
+   "text": "Ouch! I don't want anything any more!"
+  }
+ ]
+}
