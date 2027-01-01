@@ -6,7 +6,17 @@
 /stories/31-chakka-venda/sound/
 /stories/31-chakka-venda/*.mp4
 /stories/31-chakka-venda/*.srt
+/stories/31-chakka-venda/paintings/
+/stories/31-chakka-venda/audio.wav
+!/stories/32-daa-ethi/
+/stories/32-daa-ethi/sound/
+/stories/32-daa-ethi/paintings/
+/stories/32-daa-ethi/*.mp4
+/stories/32-daa-ethi/*.srt
+/stories/32-daa-ethi/*.wav
+/stories/32-daa-ethi/cover.jpg
 /public/places/[0-9]*
+!/public/places/32-*
 
 # Downloaded by setup
 node_modules/

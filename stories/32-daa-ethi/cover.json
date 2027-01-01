@@ -1,0 +1,44 @@
+{
+ "style": "cartoon",
+ "finish": "painted",
+ "titleStyle": "page",
+ "title": [
+  "ദാ,",
+  "എത്തി!"
+ ],
+ "shot": {
+  "camera": "wide",
+  "focus": "ravi",
+  "place": "painted",
+  "picture": "32-space",
+  "ground": false,
+  "time": "morning",
+  "view": {
+   "from": [
+    0,
+    1.6,
+    4.6
+   ],
+   "look": [
+    0,
+    1.85,
+    0
+   ],
+   "fov": 36
+  },
+  "cast": [
+   {
+    "look": "ravi",
+    "action": "float",
+    "face": "shocked",
+    "holding": "garlandInHand",
+    "at": [
+     0.1,
+     0.0,
+     0
+    ]
+   }
+  ]
+ },
+ "paint": ""
+}

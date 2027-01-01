@@ -1,0 +1,1784 @@
+{
+ "style": "cartoon",
+ "finish": "painted",
+ "voice": "made/32-daa-ethi",
+ "format": "tall",
+ "captions": "box",
+ "tail": 0,
+ "speakers": {
+  "": "ravi"
+ },
+ "strong": [
+  "അമേരിക്ക!",
+  "സോറി."
+ ],
+ "shots": [
+  {
+   "line": 1,
+   "camera": "medium",
+   "focus": "ravi",
+   "place": "painted",
+   "picture": "32-space",
+   "ground": false,
+   "time": "morning",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "float",
+     "at": [
+      -0.1,
+      0.1,
+      0
+     ],
+     "to": [
+      0.1,
+      0.3,
+      0
+     ],
+     "moveAt": 0,
+     "moveFor": 2.4,
+     "holding": "garlandInHand"
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.55,
+     4.6
+    ],
+    "look": [
+     0.0,
+     1.5,
+     0
+    ],
+    "fov": 36,
+    "push": 0.03
+   },
+   "box": "speed",
+   "text": "I lied 'almost there'. I ended up in space!"
+  },
+  {
+   "line": 1,
+   "at": 0.62,
+   "camera": "wide",
+   "focus": "ravi",
+   "place": "painted",
+   "picture": "32-space",
+   "ground": false,
+   "time": "morning",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "float",
+     "at": [
+      -0.8,
+      0.5,
+      0
+     ],
+     "to": [
+      0.7,
+      1.3,
+      0
+     ],
+     "moveAt": 0,
+     "moveFor": 2.2,
+     "holding": "garlandInHand"
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.55,
+     8.5
+    ],
+    "look": [
+     0.0,
+     2.1,
+     0
+    ],
+    "fov": 36,
+    "push": 0.03
+   },
+   "text": "I lied 'almost there'. I ended up in space!"
+  },
+  {
+   "line": 2,
+   "camera": "medium",
+   "focus": "omana",
+   "place": "painted",
+   "picture": "32-wedding",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "omana",
+     "action": "call",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "holding": "phone",
+     "face": "scared"
+    }
+   ],
+   "text": "Ravi, where is the garland? It is time!"
+  },
+  {
+   "line": 2,
+   "at": 0.5,
+   "camera": "group",
+   "focus": "omana",
+   "place": "painted",
+   "picture": "32-wedding",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "omana",
+     "action": "call",
+     "at": [
+      -0.75,
+      0,
+      0.1
+     ],
+     "holding": "phone",
+     "face": "angry"
+    },
+    {
+     "look": "muthashi",
+     "action": "think",
+     "at": [
+      0,
+      0,
+      -0.15
+     ]
+    },
+    {
+     "look": "shashi",
+     "action": "idle",
+     "at": [
+      0.75,
+      0,
+      0.1
+     ],
+     "face": "confused"
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.55,
+     6.3
+    ],
+    "look": [
+     0.0,
+     1.55,
+     0
+    ],
+    "fov": 36,
+    "push": 0.03
+   },
+   "text": "Ravi, where is the garland? It is time!"
+  },
+  {
+   "line": 3,
+   "camera": "full",
+   "focus": "ravi",
+   "place": "painted",
+   "picture": "32-home",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "call",
+     "at": [
+      0.1,
+      0.0,
+      0.0
+     ],
+     "holding": "phone",
+     "face": "proud"
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.55,
+     6.0
+    ],
+    "look": [
+     0.0,
+     1.55,
+     0
+    ],
+    "fov": 36,
+    "push": 0.03
+   },
+   "text": "Almost there, sister!"
+  },
+  {
+   "line": 4,
+   "camera": "close",
+   "focus": "ravi",
+   "place": "painted",
+   "picture": "32-home",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "idle",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "face": "confused",
+     "eyes": [
+      0.7,
+      0
+     ]
+    }
+   ],
+   "text": "The truth: I have not even bathed."
+  },
+  {
+   "line": 4,
+   "at": 0.45,
+   "camera": "medium",
+   "focus": "ravi",
+   "place": "painted",
+   "picture": "32-home",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "shrug",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "face": "sad"
+    }
+   ],
+   "text": "The truth: I have not even bathed."
+  },
+  {
+   "line": 4,
+   "at": "end",
+   "after": -0.1,
+   "camera": "full",
+   "focus": "ravi",
+   "place": "painted",
+   "picture": "32-home",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "shocked",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "to": [
+      0.25,
+      5.2,
+      0
+     ],
+     "moveAt": 0.22,
+     "moveFor": 0.42
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.55,
+     6.4
+    ],
+    "look": [
+     0.0,
+     1.62,
+     0
+    ],
+    "fov": 36,
+    "push": 0.03
+   },
+   "props": [
+    {
+     "prop": "puff",
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.3,
+     "text": "0.15",
+     "size": 1.0
+    }
+   ],
+   "text": "The truth: I have not even bathed."
+  },
+  {
+   "line": 5,
+   "camera": "low",
+   "focus": "ravi",
+   "place": "painted",
+   "picture": "32-teashop",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "shocked",
+     "at": [
+      0.0,
+      4.6,
+      0.0
+     ],
+     "to": [
+      0,
+      0,
+      0
+     ],
+     "moveAt": 0,
+     "moveFor": 0.24,
+     "hit": 0.24
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.55,
+     6.4
+    ],
+    "look": [
+     0.0,
+     1.62,
+     0
+    ],
+    "fov": 36,
+    "push": 0.03
+   },
+   "props": [
+    {
+     "prop": "puff",
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.3,
+     "text": "0.22",
+     "size": 0.6
+    }
+   ],
+   "box": "surprise",
+   "text": "Boom! I am at the tea shop!"
+  },
+  {
+   "line": 5,
+   "at": 0.56,
+   "camera": "medium",
+   "focus": "ravi",
+   "place": "painted",
+   "picture": "32-teashop",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "headache",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "face": "confused"
+    }
+   ],
+   "text": "Boom! I am at the tea shop!"
+  },
+  {
+   "line": 6,
+   "camera": "close",
+   "focus": "omana",
+   "place": "painted",
+   "picture": "32-wedding",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "omana",
+     "action": "call",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "holding": "phone",
+     "face": "angry"
+    }
+   ],
+   "text": "Hey, where are you?"
+  },
+  {
+   "line": 7,
+   "camera": "medium",
+   "focus": "ravi",
+   "place": "painted",
+   "picture": "32-teashop",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "call",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "holding": "phone",
+     "face": "scared",
+     "eyes": [
+      0.8,
+      0.2
+     ]
+    }
+   ],
+   "text": "I am at the gate!"
+  },
+  {
+   "line": 7,
+   "at": "end",
+   "after": -0.1,
+   "camera": "full",
+   "focus": "ravi",
+   "place": "painted",
+   "picture": "32-teashop",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "shocked",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "to": [
+      0.25,
+      5.2,
+      0
+     ],
+     "moveAt": 0.22,
+     "moveFor": 0.42
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.55,
+     6.4
+    ],
+    "look": [
+     0.0,
+     1.62,
+     0
+    ],
+    "fov": 36,
+    "push": 0.03
+   },
+   "props": [
+    {
+     "prop": "puff",
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.3,
+     "text": "0.15",
+     "size": 1.0
+    }
+   ],
+   "text": "I am at the gate!"
+  },
+  {
+   "line": 8,
+   "camera": "low",
+   "focus": "ravi",
+   "place": "painted",
+   "picture": "32-seabridge",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "shocked",
+     "at": [
+      0.0,
+      4.6,
+      0.0
+     ],
+     "to": [
+      0,
+      0,
+      0
+     ],
+     "moveAt": 0,
+     "moveFor": 0.24,
+     "hit": 0.24
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.55,
+     6.4
+    ],
+    "look": [
+     0.0,
+     1.62,
+     0
+    ],
+    "fov": 36,
+    "push": 0.03
+   },
+   "props": [
+    {
+     "prop": "puff",
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.3,
+     "text": "0.22",
+     "size": 0.6
+    }
+   ],
+   "box": "surprise",
+   "text": "Boom! On the sea bridge!"
+  },
+  {
+   "line": 8,
+   "at": 0.5,
+   "camera": "wide",
+   "focus": "ravi",
+   "place": "painted",
+   "picture": "32-seabridge",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "shocked",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.9,
+     9.5
+    ],
+    "look": [
+     0.0,
+     2.2,
+     0
+    ],
+    "fov": 36,
+    "push": 0.03
+   },
+   "text": "Boom! On the sea bridge!"
+  },
+  {
+   "line": 9,
+   "camera": "close",
+   "focus": "ravi",
+   "place": "painted",
+   "picture": "32-seabridge",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "think",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "face": "scared"
+    }
+   ],
+   "box": "danger",
+   "text": "The more I lie, the further I go!"
+  },
+  {
+   "line": 9,
+   "at": 0.5,
+   "camera": "high",
+   "focus": "ravi",
+   "place": "painted",
+   "picture": "32-seabridge",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "headache",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "face": "scared"
+    }
+   ],
+   "text": "The more I lie, the further I go!"
+  },
+  {
+   "line": 10,
+   "camera": "medium",
+   "focus": "shashi",
+   "place": "painted",
+   "picture": "32-wedding",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "hold",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "holding": "payasam",
+     "face": "happy"
+    }
+   ],
+   "text": "Hey, the feast is almost over!"
+  },
+  {
+   "line": 11,
+   "camera": "medium",
+   "focus": "ravi",
+   "place": "painted",
+   "picture": "32-seabridge",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "call",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "holding": "phone",
+     "face": "scared"
+    }
+   ],
+   "text": "Five minutes, brother!"
+  },
+  {
+   "line": 11,
+   "at": "end",
+   "after": -0.1,
+   "camera": "full",
+   "focus": "ravi",
+   "place": "painted",
+   "picture": "32-seabridge",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "shocked",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "to": [
+      0.25,
+      5.2,
+      0
+     ],
+     "moveAt": 0.22,
+     "moveFor": 0.42
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.55,
+     6.4
+    ],
+    "look": [
+     0.0,
+     1.62,
+     0
+    ],
+    "fov": 36,
+    "push": 0.03
+   },
+   "props": [
+    {
+     "prop": "puff",
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.3,
+     "text": "0.15",
+     "size": 1.0
+    }
+   ],
+   "text": "Five minutes, brother!"
+  },
+  {
+   "line": 12,
+   "camera": "low",
+   "focus": "ravi",
+   "place": "painted",
+   "picture": "32-america",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "shocked",
+     "at": [
+      0.0,
+      4.6,
+      0.0
+     ],
+     "to": [
+      0,
+      0,
+      0
+     ],
+     "moveAt": 0,
+     "moveFor": 0.24,
+     "hit": 0.24
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.55,
+     6.4
+    ],
+    "look": [
+     0.0,
+     1.62,
+     0
+    ],
+    "fov": 36,
+    "push": 0.03
+   },
+   "props": [
+    {
+     "prop": "puff",
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.3,
+     "text": "0.22",
+     "size": 0.6
+    }
+   ],
+   "box": "surprise",
+   "text": "Boom! America!"
+  },
+  {
+   "line": 12,
+   "at": "end",
+   "after": -0.25,
+   "camera": "medium",
+   "focus": "ravi",
+   "place": "painted",
+   "picture": "32-america",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "idle",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "face": "calm",
+     "eyes": [
+      0,
+      0
+     ]
+    }
+   ],
+   "text": "Boom! America!"
+  },
+  {
+   "line": 13,
+   "camera": "medium",
+   "focus": "omana",
+   "place": "painted",
+   "picture": "32-wedding",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "omana",
+     "action": "call",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "holding": "phone",
+     "face": "serious"
+    }
+   ],
+   "text": "Ravi, tell the truth. Are you here?"
+  },
+  {
+   "line": 13,
+   "at": 0.62,
+   "camera": "close",
+   "focus": "omana",
+   "place": "painted",
+   "picture": "32-wedding",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "omana",
+     "action": "call",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "holding": "phone",
+     "face": "angry"
+    }
+   ],
+   "text": "Ravi, tell the truth. Are you here?"
+  },
+  {
+   "line": 13,
+   "at": "end",
+   "after": -0.1,
+   "camera": "close",
+   "focus": "ravi",
+   "place": "painted",
+   "picture": "32-america",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "shiver",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "face": "scared"
+    }
+   ],
+   "text": "Ravi, tell the truth. Are you here?"
+  },
+  {
+   "line": 14,
+   "camera": "close",
+   "focus": "ravi",
+   "place": "painted",
+   "picture": "32-america",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "call",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "holding": "phone",
+     "face": "shocked"
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.6,
+     3.4
+    ],
+    "look": [
+     0.0,
+     1.55,
+     0
+    ],
+    "fov": 32,
+    "push": 0.45
+   },
+   "box": "speed",
+   "text": "Here, here, here!"
+  },
+  {
+   "line": 14,
+   "at": "end",
+   "after": -0.1,
+   "camera": "full",
+   "focus": "ravi",
+   "place": "painted",
+   "picture": "32-america",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "shocked",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "to": [
+      0.25,
+      5.2,
+      0
+     ],
+     "moveAt": 0.22,
+     "moveFor": 0.42
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.55,
+     6.4
+    ],
+    "look": [
+     0.0,
+     1.62,
+     0
+    ],
+    "fov": 36,
+    "push": 0.03
+   },
+   "props": [
+    {
+     "prop": "puff",
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.3,
+     "text": "0.15",
+     "size": 1.0
+    }
+   ],
+   "text": "Here, here, here!"
+  },
+  {
+   "line": 15,
+   "camera": "low",
+   "focus": "ravi",
+   "place": "painted",
+   "picture": "32-space",
+   "ground": false,
+   "time": "morning",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "run",
+     "at": [
+      0.3,
+      -2.6,
+      0
+     ],
+     "to": [
+      -0.1,
+      1.2,
+      0
+     ],
+     "moveAt": 0,
+     "moveFor": 0.9,
+     "face": "shocked",
+     "turn": 0.2
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.55,
+     6.4
+    ],
+    "look": [
+     0.0,
+     1.62,
+     0
+    ],
+    "fov": 36,
+    "push": 0.03
+   },
+   "box": "danger",
+   "text": "Three times! Straight to space!"
+  },
+  {
+   "line": 15,
+   "at": 0.5,
+   "camera": "medium",
+   "focus": "ravi",
+   "place": "painted",
+   "picture": "32-space",
+   "ground": false,
+   "time": "morning",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "float",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "face": "scared"
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.55,
+     4.4
+    ],
+    "look": [
+     0.0,
+     1.5,
+     0
+    ],
+    "fov": 36,
+    "push": 0.03
+   },
+   "text": "Three times! Straight to space!"
+  },
+  {
+   "line": 15,
+   "at": "end",
+   "after": -0.1,
+   "camera": "wide",
+   "focus": "ravi",
+   "place": "painted",
+   "picture": "32-space",
+   "ground": false,
+   "time": "morning",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "float",
+     "at": [
+      0.3,
+      1.1,
+      0
+     ],
+     "to": [
+      -0.3,
+      1.3,
+      0
+     ],
+     "moveAt": 0,
+     "moveFor": 1.3,
+     "face": "sad"
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.55,
+     11.5
+    ],
+    "look": [
+     0.0,
+     2.6,
+     0
+    ],
+    "fov": 36,
+    "push": -0.06
+   },
+   "text": "Three times! Straight to space!"
+  },
+  {
+   "line": 16,
+   "camera": "close",
+   "focus": "muthashi",
+   "place": "painted",
+   "picture": "32-wedding",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "muthashi",
+     "action": "call",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "holding": "phone",
+     "face": "calm"
+    }
+   ],
+   "text": "Son, where are you really?"
+  },
+  {
+   "line": 16,
+   "at": 0.55,
+   "camera": "close",
+   "focus": "ravi",
+   "place": "painted",
+   "picture": "32-space",
+   "ground": false,
+   "time": "morning",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "call",
+     "at": [
+      0,
+      0.05,
+      0
+     ],
+     "holding": "phone",
+     "face": "sad"
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.6,
+     2.7
+    ],
+    "look": [
+     0.0,
+     1.58,
+     0
+    ],
+    "fov": 34,
+    "push": 0.03
+   },
+   "text": "Son, where are you really?"
+  },
+  {
+   "line": 17,
+   "camera": "medium",
+   "focus": "ravi",
+   "place": "painted",
+   "picture": "32-space",
+   "ground": false,
+   "time": "morning",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "call",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "holding": "phone",
+     "face": "sad",
+     "eyes": [
+      0,
+      -0.8
+     ]
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.55,
+     3.9
+    ],
+    "look": [
+     0.0,
+     1.5,
+     0
+    ],
+    "fov": 36,
+    "push": 0.03
+   },
+   "box": "sad",
+   "text": "Grandma, I am late. Sorry."
+  },
+  {
+   "line": 17,
+   "at": 0.45,
+   "camera": "medium",
+   "focus": "muthashi",
+   "place": "painted",
+   "picture": "32-wedding",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "muthashi",
+     "action": "call",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "holding": "phone",
+     "face": "happy"
+    }
+   ],
+   "text": "Grandma, I am late. Sorry."
+  },
+  {
+   "line": 17,
+   "at": 0.75,
+   "camera": "close",
+   "focus": "ravi",
+   "place": "painted",
+   "picture": "32-space",
+   "ground": false,
+   "time": "morning",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "call",
+     "at": [
+      0,
+      0.05,
+      0
+     ],
+     "holding": "phone",
+     "face": "sad"
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.62,
+     2.7
+    ],
+    "look": [
+     0.0,
+     1.7,
+     0
+    ],
+    "fov": 34,
+    "push": 0.06
+   },
+   "text": "Grandma, I am late. Sorry."
+  },
+  {
+   "line": 17,
+   "at": "end",
+   "after": -0.1,
+   "camera": "wide",
+   "focus": "ravi",
+   "place": "painted",
+   "picture": "32-space",
+   "ground": false,
+   "time": "morning",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "float",
+     "at": [
+      0,
+      0.9,
+      0
+     ],
+     "face": "surprised",
+     "shown": [
+      0,
+      0.55
+     ]
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.55,
+     7.5
+    ],
+    "look": [
+     0.0,
+     1.9,
+     0
+    ],
+    "fov": 36,
+    "push": 0.03
+   },
+   "props": [
+    {
+     "prop": "puff",
+     "x": 0,
+     "y": 0.9,
+     "z": 0.3,
+     "text": "0.45",
+     "size": 1.3
+    }
+   ],
+   "box": "gold",
+   "text": "Grandma, I am late. Sorry."
+  },
+  {
+   "line": 18,
+   "camera": "group",
+   "focus": "ravi",
+   "place": "painted",
+   "picture": "32-wedding",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "omana",
+     "action": "shocked",
+     "at": [
+      -0.85,
+      0,
+      -0.1
+     ],
+     "turn": 0.4
+    },
+    {
+     "look": "ravi",
+     "action": "shocked",
+     "at": [
+      0,
+      4.6,
+      0.15
+     ],
+     "to": [
+      0,
+      0,
+      0.15
+     ],
+     "moveAt": 0,
+     "moveFor": 0.24,
+     "hit": 0.24
+    },
+    {
+     "look": "shashi",
+     "action": "shocked",
+     "at": [
+      0.85,
+      0,
+      -0.1
+     ],
+     "turn": -0.4
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.55,
+     6.9
+    ],
+    "look": [
+     0.0,
+     1.65,
+     0
+    ],
+    "fov": 36,
+    "push": 0.03
+   },
+   "props": [
+    {
+     "prop": "puff",
+     "x": 0,
+     "y": 0.0,
+     "z": 0.45,
+     "text": "0.22",
+     "size": 0.6
+    }
+   ],
+   "box": "surprise",
+   "text": "Boom! I am at the wedding!"
+  },
+  {
+   "line": 18,
+   "at": 0.56,
+   "camera": "medium",
+   "focus": "ravi",
+   "place": "painted",
+   "picture": "32-wedding",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "hold",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "holding": "garlandInHand",
+     "face": "happy"
+    }
+   ],
+   "text": "Boom! I am at the wedding!"
+  },
+  {
+   "line": 18,
+   "at": "end",
+   "after": 0.0001,
+   "camera": "group",
+   "focus": "ravi",
+   "place": "painted",
+   "picture": "32-wedding",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "omana",
+     "action": "cheer",
+     "at": [
+      -0.85,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "look": "ravi",
+     "action": "hold",
+     "at": [
+      -0.22,
+      0,
+      0.1
+     ],
+     "holding": "garlandInHand",
+     "face": "happy"
+    },
+    {
+     "look": "monu",
+     "action": "dance",
+     "at": [
+      0.35,
+      0,
+      0.35
+     ]
+    },
+    {
+     "look": "shashi",
+     "action": "cheer",
+     "at": [
+      0.85,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.55,
+     6.9
+    ],
+    "look": [
+     0.0,
+     1.65,
+     0
+    ],
+    "fov": 36,
+    "push": 0.03
+   },
+   "text": "Boom! I am at the wedding!"
+  },
+  {
+   "line": 19,
+   "camera": "medium",
+   "focus": "muthashi",
+   "place": "painted",
+   "picture": "32-wedding",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "muthashi",
+     "action": "talk",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "face": "happy"
+    }
+   ],
+   "text": "Late is fine, just tell the truth, son."
+  },
+  {
+   "line": 19,
+   "at": 0.5,
+   "camera": "group",
+   "focus": "muthashi",
+   "place": "painted",
+   "picture": "32-wedding",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "muthashi",
+     "action": "point",
+     "at": [
+      -0.42,
+      0.0,
+      0.0
+     ],
+     "turn": 0.5,
+     "face": "happy"
+    },
+    {
+     "look": "ravi",
+     "action": "namaste",
+     "at": [
+      0.42,
+      0.0,
+      0.0
+     ],
+     "turn": -0.5,
+     "face": "happy"
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.55,
+     4.9
+    ],
+    "look": [
+     0.0,
+     1.35,
+     0
+    ],
+    "fov": 36,
+    "push": 0.03
+   },
+   "text": "Late is fine, just tell the truth, son."
+  },
+  {
+   "line": 20,
+   "camera": "close",
+   "focus": "omana",
+   "place": "painted",
+   "picture": "32-wedding",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "omana",
+     "action": "think",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "face": "confused"
+    }
+   ],
+   "text": "But where is the MLA?"
+  },
+  {
+   "line": 20,
+   "at": 0.55,
+   "camera": "group",
+   "focus": "omana",
+   "place": "painted",
+   "picture": "32-wedding",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "shrug",
+     "at": [
+      -0.85,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "look": "omana",
+     "action": "think",
+     "at": [
+      -0.3,
+      0,
+      0.1
+     ]
+    },
+    {
+     "look": "ravi",
+     "action": "shrug",
+     "at": [
+      0.35,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "look": "muthashi",
+     "action": "think",
+     "at": [
+      0.85,
+      0,
+      0.1
+     ]
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.55,
+     7.0
+    ],
+    "look": [
+     0.0,
+     1.65,
+     0
+    ],
+    "fov": 36,
+    "push": 0.03
+   },
+   "text": "But where is the MLA?"
+  },
+  {
+   "line": 21,
+   "camera": "medium",
+   "focus": "mla",
+   "place": "painted",
+   "picture": "32-office",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "mla",
+     "action": "call",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "holding": "phone",
+     "face": "proud"
+    }
+   ],
+   "text": "I am almost there!"
+  },
+  {
+   "line": 21,
+   "at": 0.55,
+   "camera": "close",
+   "focus": "mla",
+   "place": "painted",
+   "picture": "32-office",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "mla",
+     "action": "call",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "holding": "phone",
+     "face": "laughing"
+    }
+   ],
+   "text": "I am almost there!"
+  },
+  {
+   "line": 21,
+   "at": "end",
+   "after": -0.1,
+   "camera": "full",
+   "focus": "mla",
+   "place": "painted",
+   "picture": "32-office",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "mla",
+     "action": "shocked",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "to": [
+      0.25,
+      5.2,
+      0
+     ],
+     "moveAt": 0.3,
+     "moveFor": 0.45
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.55,
+     6.4
+    ],
+    "look": [
+     0.0,
+     1.62,
+     0
+    ],
+    "fov": 36,
+    "push": 0.03
+   },
+   "props": [
+    {
+     "prop": "puff",
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.3,
+     "text": "0.22",
+     "size": 1.0
+    }
+   ],
+   "text": "I am almost there!"
+  },
+  {
+   "line": 22,
+   "camera": "medium",
+   "focus": "ravi",
+   "place": "painted",
+   "picture": "32-wedding",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "ravi",
+     "action": "shoutUp",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "face": "shocked"
+    }
+   ],
+   "text": "Oh no, sir!"
+  },
+  {
+   "line": 22,
+   "at": "end",
+   "after": -0.1,
+   "camera": "wide",
+   "focus": "mla",
+   "place": "painted",
+   "picture": "32-space",
+   "ground": false,
+   "time": "morning",
+   "cast": [
+    {
+     "look": "mla",
+     "action": "float",
+     "at": [
+      -1.3,
+      0.3,
+      0
+     ],
+     "to": [
+      1.0,
+      1.1,
+      0
+     ],
+     "moveAt": 0,
+     "moveFor": 2.6,
+     "face": "shocked",
+     "holding": "phone"
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.55,
+     6.6
+    ],
+    "look": [
+     0.0,
+     1.9,
+     0
+    ],
+    "fov": 36,
+    "push": 0.03
+   },
+   "box": "danger",
+   "text": "Oh no, sir!"
+  }
+ ]
+}

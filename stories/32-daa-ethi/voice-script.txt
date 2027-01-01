@@ -1,0 +1,87 @@
+Speaker 1
+Style: warm, happy, excited storyteller, amazed at himself, big opening
+Text: <laugh> ദാ, എത്തി എന്ന് കള്ളം പറഞ്ഞതാ. <short pause> ഞാൻ സ്പേസിലെത്തി!
+
+Speaker 2
+Style: natural pitch, fast, on the phone, worried and impatient
+Text: രവീ, മാല എവിടെ? മുഹൂർത്തമായി!
+
+Speaker 1
+Style: warm, natural, on the phone, cheerful and far too confident, lying
+Text: ദാ, എത്തി ചേച്ചീ!
+
+Speaker 1
+Style: warm, happy, excited storyteller, whispering a guilty secret
+Text: സത്യത്തിൽ, <short pause> ഞാൻ കുളിച്ചിട്ട് പോലുമില്ല.
+
+Speaker 1
+Style: warm, happy, excited storyteller, sudden and startled, confused
+Text: ഠിം! <short pause> ഞാൻ ചായക്കടയിൽ!
+
+Speaker 2
+Style: natural pitch, fast, on the phone, angry
+Text: എടാ, എവിടെയാ നീ?
+
+Speaker 1
+Style: warm, natural, on the phone, nervous, lying quickly
+Text: ദാ, ഗേറ്റിലെത്തി!
+
+Speaker 1
+Style: warm, happy, excited storyteller, sudden and louder, alarmed
+Text: ഠിം! <short pause> കടൽപ്പാലത്തിൽ!
+
+Speaker 1
+Style: warm, happy, excited storyteller, slower, understanding a strange rule, scared
+Text: കള്ളം പറയുംതോറും <short pause> ദൂരം കൂടും!
+
+Speaker 1
+Style: gruff, loud, on the phone, mouth full of food, enjoying himself
+Text: എടാ, സദ്യ തീരാറായി!
+
+Speaker 1
+Style: warm, natural, on the phone, panicking, the words slip out
+Text: അഞ്ച് മിനിറ്റ് ചേട്ടാ!
+
+Speaker 1
+Style: warm, happy, excited storyteller, sudden, shocked, then flat and helpless
+Text: ഠിം! <short pause> അമേരിക്ക!
+
+Speaker 2
+Style: natural pitch, fast, on the phone, slower now, strict and suspicious
+Text: രവീ, സത്യം പറ. <short pause> എത്തിയോ?
+
+Speaker 1
+Style: warm, natural, on the phone, total panic, faster and higher with each word
+Text: എത്തി, എത്തി, എത്തി!
+
+Speaker 1
+Style: warm, happy, excited storyteller, shouting while flying upward, terrified
+Text: മൂന്ന് വട്ടം! നേരെ സ്പേസിൽ!
+
+Speaker 2
+Style: shaky, slow, old and sweet, on the phone, very gentle, quiet
+Text: മോനേ, <short pause> നീ ശരിക്കും എവിടെയാ?
+
+Speaker 1
+Style: warm, natural, quiet, ashamed, honest, close to tears
+Text: <sigh> മുത്തശ്ശീ, ഞാൻ വൈകിപ്പോയി. <short pause> സോറി.
+
+Speaker 1
+Style: warm, happy, excited storyteller, sudden, full of joy and relief
+Text: ഠിം! <short pause> ഞാൻ കല്യാണപ്പന്തലിൽ!
+
+Speaker 2
+Style: shaky, slow, old and sweet, loving, smiling
+Text: വൈകിയാലും, സത്യം പറഞ്ഞാൽ മതി മോനേ.
+
+Speaker 2
+Style: natural pitch, fast, puzzled, looking around
+Text: അല്ല, <short pause> എം എൽ എ എവിടെ?
+
+Speaker 1
+Style: deep, booming, slow, pompous, on the phone, completely sure of himself, lying
+Text: ഞാൻ, <short pause> ദാ, എത്തി!
+
+Speaker 1
+Style: warm, natural, horrified, shouting upward at the sky
+Text: അയ്യോ, സാറേ!

@@ -574,6 +574,8 @@ export const TOON_HELD = {
       <Made make={garland} />
     </group>
   ),
+  /** The same garland in a hand: the hand holds the top of it */
+  garlandInHand: <Made make={garland} />,
   phone: <Made make={phone} />,
   tea: <Made make={tea} />,
   money: <Made make={money} />,
@@ -631,7 +633,7 @@ export const TOON_HELD = {
   ),
 } satisfies Record<string, ReactNode>;
 /** These stay upright, whatever the hand does */
-export const UPRIGHT: string[] = ["palmUmbrella", "emptyPurse", "marks", "popcorn", "pappadam", "tea", "glassBlue", "glassGreen", "glassPink", "glassPlain", "mixGlass"];
+export const UPRIGHT: string[] = ["garlandInHand", "palmUmbrella", "emptyPurse", "marks", "popcorn", "pappadam", "tea", "glassBlue", "glassGreen", "glassPink", "glassPlain", "mixGlass"];
 export type ToonHeldName = keyof typeof TOON_HELD;
 
 const JACKFRUITS = Array.from({ length: 9 }, (_, i) => ({

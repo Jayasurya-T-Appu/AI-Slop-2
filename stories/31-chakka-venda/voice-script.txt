@@ -1,0 +1,87 @@
+Speaker 1
+Style: warm, happy, excited storyteller, shocked and amazed, big opening
+Text: ഞാൻ ഒരു ചക്ക വേണ്ടെന്ന് പറഞ്ഞു. <short pause> നാട് മുഴുവൻ മുങ്ങി!
+
+Speaker 1
+Style: warm, happy, excited storyteller, quieter, leaning in to tell a secret
+Text: തുടങ്ങിയത് ഇങ്ങനെയാ.
+
+Speaker 1
+Style: gruff, loud, friendly and proud, offering a gift
+Text: രവീ, ഒരു ചക്ക തരട്ടെ?
+
+Speaker 1
+Style: warm, natural, light and quick, politely refusing with a small laugh
+Text: അയ്യോ, വേണ്ട ചേട്ടാ!
+
+Speaker 1
+Style: gruff, loud, suddenly shocked, cannot believe it
+Text: <gasp> എടാ! ഒന്ന് രണ്ടായി!
+
+Speaker 2
+Style: natural pitch, fast, annoyed, waving it away
+Text: ഇവിടെയും വേണ്ടേ വേണ്ട!
+
+Speaker 1
+Style: warm, happy, excited storyteller, counting, amused and alarmed
+Text: രണ്ട് വട്ടം പറഞ്ഞു. <short pause> എട്ടെണ്ണം!
+
+Speaker 2
+Style: high-pitched, squeaky, scared, begging
+Text: അമ്മേ, വേണ്ട എന്ന് പറയല്ലേ!
+
+Speaker 1
+Style: warm, happy storyteller, flat and defeated, dry humour
+Text: ദാ, പതിനാറ്!
+
+Speaker 1
+Style: warm, excited storyteller, slower, mysterious, explaining a strange rule
+Text: വേണ്ട എന്ന് കേട്ടാൽ ചക്ക ഇരട്ടിക്കും!
+
+Speaker 2
+Style: high, slow, sugary sing-song, relaxed and innocent
+Text: ചേട്ടാ, ചായയിൽ പഞ്ചസാര വേണ്ട!
+
+Speaker 1
+Style: warm, excited storyteller, horrified, fast
+Text: അയ്യോ, അതും എണ്ണി!
+
+Speaker 1
+Style: deep, booming, slow, pompous, giving a speech to a crowd
+Text: പ്രിയ നാട്ടുകാരേ, <short pause> പേടി വേണ്ട!
+
+Speaker 1
+Style: warm, excited storyteller, shouting in despair, out of breath
+Text: തീർന്നു! റോഡും പോയി, എം എൽ എയും പോയി!
+
+Speaker 2
+Style: shaky, slow, old and sweet, calm and curious
+Text: മക്കളേ, ആരെങ്കിലും വേണം എന്ന് പറഞ്ഞോ?
+
+Speaker 1
+Style: warm, natural, very quiet, ashamed
+Text: ഇല്ല മുത്തശ്ശീ.
+
+Speaker 2
+Style: shaky, slow, old and sweet, happy and sure of herself
+Text: എന്നാൽ എനിക്ക് വേണം, <short pause> ഒരു ചക്ക!
+
+Speaker 1
+Style: warm, happy, excited storyteller, full of wonder and relief
+Text: എല്ലാം മാഞ്ഞു! <short pause> ഒരെണ്ണം മാത്രം ബാക്കി.
+
+Speaker 1
+Style: warm, soft storyteller, gentle and heartfelt, slow
+Text: സ്നേഹത്തോടെ തരുന്നത് വാങ്ങിയാൽ മതിയായിരുന്നു.
+
+Speaker 1
+Style: gruff, loud, sly and greedy, very pleased with his own idea
+Text: അപ്പോൾ, <short pause> എനിക്ക് പൈസ വേണ്ട!
+
+Speaker 1
+Style: warm, natural, dry and tired, explaining the obvious
+Text: ശശിയേട്ടാ, അത് ചക്കയ്ക്ക് മാത്രമാ!
+
+Speaker 1
+Style: gruff, loud, in pain and furious, shouting
+Text: അയ്യോ! എനിക്കിനി ഒന്നും വേണ്ട!

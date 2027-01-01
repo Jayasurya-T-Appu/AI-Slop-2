@@ -113,6 +113,8 @@ Remotion renders React to video; Three.js (via `@remotion/three` and React Three
 
 ## From script to post
 
+**On a PC without an NVIDIA card** follow the skill `low-end-pc` (`.claude/skills/low-end-pc/`): everything is made here except the full render, and the one story that a friend renders goes through git by its own lines in `.gitignore`. Its recordings go along and are taken out after the render; videos never go to git.
+
 1. `voice-and-sound`: script to finished sound. Its engine, tunes and effects are in `sound/`. `sound/app` is a copy from `F:\AI-Instagram\Roblox-Video-Setup`; only its sound part is used here.
 2. `story-video`: finished sound to shots, cover and post texts.
 3. Each story is one folder, `stories/<name>/`. **Stories stay on this PC and are never committed**, nor are their painted places (`public/places/<number>-*`): the repository holds only the tools. To make a story on another PC, copy its folder there by hand. There, double-click its `MAKE VIDEO.bat` (`scripts/make-video.mjs`), which makes the voices, the cover (`scripts/cover_art.py`) and the video in that folder. `public/stories/` is a copy made by `scripts/sync-stories.mjs`: never edit it.
