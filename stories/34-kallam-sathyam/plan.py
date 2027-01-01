@@ -83,18 +83,19 @@ shot(2, "junction", "medium", "shashi", [P("shashi", "mustache", -0.4, 0, 0.1, f
 shot(2, "junction", "full", "shashi", [P("shashi", "idle", -0.45, 0, 0.1, face="calm", **G)], 3.1, at="end", top=0.42, x=0.02, size=0.9, box="danger", props=[bush(x=0.5, z=-0.9), tiger(0.4, z=0.1)])
 # 3 Run!
 shot(3, "junction", "close", "shashi", [P("shashi", "shocked", face="shocked", eyes=[0.9, 0], **G)], 1.85, top=0.5, size=0.85, box="surprise")
-shot(3, "junction", "wide", "shashi", [P("shashi", "run", -0.2, 0, 0.2, turn=1.2, to=[0.42, 0, 0.2], moveAt=0, moveFor=1.3, **G)], 3.6, at=0.5, top=0.42, box="speed", props=[tiger(-1.5, "run", turn=1.3, to=[-0.62, 0, -0.2], moveAt=0, moveFor=1.3, ease=True)])
+shot(3, "junction", "wide", "shashi", [P("shashi", "run", -0.35, 0, 0.2, turn=1.2, to=[0.45, 0, 0.2], moveAt=0, moveFor=2.4, **G)], 3.6, at=0.5, top=0.42, box="speed", props=[tiger(-1.7, "run", turn=1.3, to=[-0.6, 0, -0.2], moveAt=0, moveFor=2.4, ease=True)])
 # 4 The man who caught a tiger
 shot(4, "junction", "medium", "shashi", [P("shashi", "proud", face="happy", **G)], 2.5)
 shot(4, "junction", "wide", "shashi", [P("shashi", "shiver", 0, 1.5, 0, seat=True, face="scared", eyes=[0.3, -0.9], **G)], 4.2, at=0.5, view=see(2.85, 4.2, 0, 0.42), props=[{"prop": "branch", "x": 0, "y": 1.8, "z": -0.05}, tiger(0.35, "sit", z=0)])
+# The tiger has time
+shot(4, "junction", "close", None, [], at="end", after=0.3, view={"from": [0.0, 1.0, 3.4], "look": [0.0, 0.95, 0], "fov": 34, "push": 0.25}, props=[tiger(0, "sit", z=0)])
 # 5-6 The tea is paid after all
 shot(5, "junction", "medium", "shashi", [P("shashi", "shocked", 0, 1.5, 0, seat=True, face="shocked", eyes=[0.9, 0.7], **G)], 2.7, view=see(2.85, 2.7, 0.1, 0.45),
      props=[{"prop": "branch", "x": 0, "y": 1.8, "z": -0.05}] + [{"prop": "note", "x": 0.25, "y": 2.0, "z": 0.3, "size": 1.3, "shown": 0.25 * k, "moveAt": 0.25 * k, "moveFor": 1.3, "to": [1.2, 2.9 + 0.2 * k, 0.3]} for k in range(4)])
 shot(6, "teashop", "medium", "muthashi", [P("muthashi", "hold", holding="money", face="happy")], 2.4, picture="32-teashop")
-shot(6, "junction", "close", "shashi", [P("shashi", "shiver", 0, 1.5, 0, seat=True, face="scared", eyes=[0, 1], **G)], 2.0, at="end", view=see(2.85, 2.0, 0, 0.5), size=0.85, falls=99, props=[{"prop": "branch", "x": 0, "y": 1.8, "z": -0.05}])
+shot(6, "junction", "close", "shashi", [P("shashi", "shiver", 0, 1.5, 0, seat=True, face="scared", eyes=[0, 1], **G)], 2.0, at="end", view=see(2.85, 2.0, 0, 0.5), size=0.85, after=0.35, falls=99, props=[{"prop": "branch", "x": 0, "y": 1.8, "z": -0.05}])
 # 7 The question of the episode
 shot(7, "junction", "medium", "monu", [P("monu", "point", turn=-0.2, face="surprised", eyes=[-0.6, 0.9])], 1.7, top=0.48, size=0.75)
-shot(7, "junction", "close", "monu", [P("monu", "think", face="confused", eyes=[0.5, 0.8])], 1.5, at=0.55, top=0.5, size=0.7)
 # 8-9 The plane
 shot(8, "yard", "medium", "omana", [P("omana", "call", face="surprised")], 2.5)
 shot(8, "yard", "wide", "omana", [P("omana", "point", 0.72, 0, 0.5, turn=-0.3, face="surprised", eyes=[-0.9, 0])], 3.5, at=0.45, top=0.42, props=[{"prop": "plane", "x": -0.3, "z": -0.4, "text": "off"}], x=0.05)
@@ -102,8 +103,8 @@ shot(9, "yard", "medium", "shashi", [P("shashi", "beg", 0, 0.31, 0, seat=True, f
 # 10-11 Up
 shot(10, "yard", "wide", "shashi", [P("shashi", "shocked", 0, 0.31, 0, seat=True, to=[0, 1.1, 0], moveAt=0.1, moveFor=1.3, face="shocked", **G)], 4.0, view=see(2.4, 4.0, 0, 0.45),
      props=[{"prop": "plane", "x": 0, "to": [0, 0.79, 0], "moveAt": 0.1, "moveFor": 1.3, "ease": True}, tiger(0.75, "sit", z=0.5, size=0.8)])
-shot(10, "sky", "wide", "shashi", [P("shashi", "cheer", 0, 0.31, 0, seat=True, face="scared", to=[0, 0.75, 0], moveAt=0, moveFor=1.6, **G)], 4.4, at=0.5, picture="34-sky", ground=False, view=see(2.1, 4.4, 0, 0.5), box="speed",
-     props=[{"prop": "plane", "x": 0, "to": [0, 0.44, 0], "moveAt": 0, "moveFor": 1.6, "ease": True}])
+shot(10, "sky", "wide", "shashi", [P("shashi", "cheer", 0, 0.31, 0, seat=True, face="scared", to=[0, 0.85, 0], moveAt=0, moveFor=2.8, **G)], 4.4, at=0.5, picture="34-sky", ground=False, view=see(2.1, 4.4, 0, 0.5), box="speed",
+     props=[{"prop": "plane", "x": 0, "to": [0, 0.54, 0], "moveAt": 0, "moveFor": 2.8, "ease": True}])
 shot(11, "sky", "medium", "shashi", [P("shashi", "headache", 0, 0.31, 0, seat=True, face="scared", eyes=[0, -0.9], **G)], 2.3, picture="34-sky", ground=False, view=see(1.72, 2.3, 0, 0.47), box="danger", size=0.9, **flying(0))
 # 12-13 Aha: the lies come true. Monu counts them.
 shot(12, "yard", "medium", "monu", [P("monu", "cheer", face="happy")], 1.9, top=0.5, size=0.8, box="gold")
@@ -115,9 +116,8 @@ shot(13, "yard", "group", "omana", [P("omana", "shocked", -0.78), P("shashi", "s
 # 14-15 The biggest lie
 shot(14, "yard", "close", "muthashi", [P("muthashi", "think", face="serious")], 1.75, top=0.5, size=0.8)
 shot(15, "yard", "medium", "shashi", [P("shashi", "sad", face="sad", **G)], 2.5)
-shot(15, "yard", "close", "shashi", [P("shashi", "shiver", face="scared", eyes=[0.9, 0], **G)], 1.85, at=0.55, top=0.5, size=0.85)
 # Knock, knock: an empty door
-shot(15, "door", "wide", None, [], at="end", after=0.15, picture="34-door", box="danger", view={"from": [0, 1.4, 6.0], "look": [0, 1.5, 0], "fov": 34, "push": 0.35})
+shot(15, "door", "wide", None, [], at="end", after=0.6, picture="34-door", box="danger", view={"from": [0, 1.4, 6.0], "look": [0, 1.5, 0], "fov": 34, "push": 0.35})
 # 16 The twin
 shot(16, "door", "full", "twin", [P("twin", "wave", face="happy")], 3.0, picture="34-door", top=0.44)
 shot(16, "door", "close", "twin", [P("twin", "idle", face="laughing")], 1.75, at="end", picture="34-door", top=0.5, size=0.85, box="danger")
