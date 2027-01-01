@@ -1,5 +1,9 @@
 Speaker 1
-Style: gruff, loud, shocked, just woke up, big opening
+Style: warm, happy, excited storyteller, urgent, breathless, like a warning, big opening
+Text: ശശിയുടെ നമ്പർ കുറയുന്നു! <short pause> പൂജ്യമായാൽ, തീർന്നു!
+
+Speaker 1
+Style: gruff, loud, shocked, just woke up
 Text: <gasp> അയ്യോ! എല്ലാവരുടെയും തലയിൽ നമ്പർ!
 
 Speaker 1
@@ -59,14 +63,6 @@ Style: gruff, loud, deeply offended, shouting
 Text: ഞാൻ കള്ളം പറയാറേയില്ല!
 
 Speaker 2
-Style: high-pitched, squeaky, curious, giggling
-Text: മുത്തശ്ശീ, ആ ഒരു കള്ളം ഏതാ?
-
-Speaker 2
-Style: shaky, slow, old and sweet, calm and honest, with a small naughty laugh
-Text: ശശി സുന്ദരനാണെന്ന് പറഞ്ഞതാ!
-
-Speaker 2
 Style: high-pitched, squeaky, suddenly scared, fast
 Text: അയ്യോ! നമ്പർ താനേ കുറയുന്നു!
 
@@ -74,9 +70,9 @@ Speaker 2
 Style: natural pitch, fast, whispering, frightened, slow
 Text: പൂജ്യമായാൽ എന്താകും?
 
-Speaker 1
-Style: warm, happy, excited storyteller, curious, teasing, pulling the listener closer
-Text: അടുത്തത് എന്താകും? <short pause> കാത്തിരിക്കൂ!
+Speaker 2
+Style: high-pitched, squeaky, frightened whisper
+Text: ചേട്ടാ, <short pause> പുറകിലൊരു മുരൾച്ച!
 
 Speaker 1
 Style: warm, happy, excited storyteller, friendly and quick, smiling invitation

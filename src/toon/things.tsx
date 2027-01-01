@@ -19,6 +19,22 @@ const Made = ({ make }: { make: () => BufferGeometry }) => {
   return <Toon geometry={g} vertexColors lineColor="#ffffff" />;
 };
 
+/** Many pointed leaves around a dark hole */
+const LEAF_GREENS = ["#3f7a35", "#2f6130", "#568f3e", "#27502a"];
+const darkBush = () =>
+  merge([
+    ...[[0, 0.5, 0, 0.42], [-0.36, 0.34, 0, 0.3], [0.36, 0.34, 0, 0.3], [0, 0.86, -0.05, 0.32]].map(([x, y, z, r]) => ball(r, "#1d3d1f", [x, y, z])),
+    ball(0.3, "#0d1a0c", [0, 0.78, 0.22]),
+    ...Array.from({ length: 190 }, (_, i) => {
+      // Three rings of leaves that point away from the hole, the outer ones behind
+      const ring = i % 3;
+      const a = (i / 190) * Math.PI * 2 * 7 + random(`leaf${i}`) * 0.4;
+      const far = 0.33 + ring * 0.13 + random(`far${i}`) * 0.1;
+      const [x, y] = [Math.sin(a) * far * 1.15, 0.72 + Math.cos(a) * far * (Math.cos(a) < 0 ? 1.15 : 0.95)];
+      return tube([0.004, 0.055, 0.24], LEAF_GREENS[Math.floor(random(`green${i}`) * 4)], [x, Math.max(0.06, y), 0.42 - ring * 0.13], [0.35, 0, -a + (random(`lean${i}`) - 0.5) * 0.9]);
+    }),
+  ]);
+
 /** Painted words. "|" begins a new line, `height` is the height of one line. With `back` it is a board. */
 export const Label = ({ text, position, height, color, back }: { text: string; position: V3; height: number; color: string; back?: string }) => {
   const { map, wide, lines } = useMemo(() => {
@@ -802,6 +818,29 @@ export const TOON_PROPS = {
       {text ? <Splash s={since - Number(text)} /> : null}
     </>
   ),
+  /** A dark bush with two glowing eyes that open at second `text` and blink. Something big sits in there. */
+  eyesInBush: (t, text = "0", since = 0) => {
+    const open = Math.min(1, Math.max(0, (since - Number(text)) * 5)) * (t % 1.9 > 1.78 ? 0.08 : 1);
+    return (
+      <>
+        <Made make={darkBush} />
+        {open > 0.02
+          ? [-1, 1].map((s) => (
+              <group key={s} position={[s * 0.13, 0.78, 0.54]} rotation={[0, 0, s * 0.28]} scale={[1, open, 1]}>
+                <mesh scale={[0.1, 0.075, 0.02]}>
+                  <sphereGeometry args={[1, 24, 16]} />
+                  <meshBasicMaterial color="#ffd21f" toneMapped={false} />
+                </mesh>
+                <mesh position={[0, 0, 0.02]} scale={[0.02, 0.062, 0.01]}>
+                  <sphereGeometry args={[1, 16, 12]} />
+                  <meshBasicMaterial color="#1a1208" toneMapped={false} />
+                </mesh>
+              </group>
+            ))
+          : null}
+      </>
+    );
+  },
   puff: (_, text = "0", since = 0) => <Puff since={since - Number(text)} />,
   trunk: () => <Made make={closedTrunk} />,
   trunkOpen: () => <Made make={openTrunk} />,

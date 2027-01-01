@@ -12,7 +12,7 @@ import story  # noqa: E402
 TALL = {"shashi": 1.83, "omana": 1.76, "monu": 0.92, "muthashi": 1.62, "mla": 1.89}
 OTHERS = {"omana": 3, "muthashi": 1, "monu": 2, "mla": 4821}
 # Shashi's number, and the line at whose end it changes
-SHASHI, CHANGE = 96, {5: 97, 7: 98, 9: 99, 11: 100, 15: 101}
+SHASHI, CHANGE = 96, {6: 97, 8: 98, 10: 99, 12: 100, 16: 101}
 shots, waiting = [], []
 shashi = SHASHI
 
@@ -35,7 +35,7 @@ def shot(line, place, camera, focus, cast, metres=2.6, at=0, after=None, x=0.0, 
         name = who["look"]
         if name in bare:
             continue
-        angry = line >= 14
+        angry = line >= 15
         number = shashi if name == "shashi" else OTHERS[name]
         color = "zero" if angry else "gold" if name == "shashi" and number >= 100 else "plain"
         tag = {"text": str(number), "over": name, "from": -1, "color": color, "size": size}
@@ -57,62 +57,60 @@ def puff(x, y, second, size=0.5, z=-0.5):
     return {"prop": "puff", "x": x, "y": y, "z": z, "text": str(second), "size": size}
 
 
-# 1 He wakes up: numbers
-shot(1, "bedroom", "medium", "shashi", [P("shashi", "shocked")], 2.5, box="surprise", top=0.45)
-shot(1, "yard", "group", "omana", [P("omana", "idle", -0.72), P("muthashi", "think", 0, 0, 0.1), P("monu", "wave", 0.62, 0, 0.25)], 3.5, at=0.5)
-# 2 Shashi knows everything. Monu at the well is the first clue of the series.
-shot(2, "bedroom", "full", "shashi", [P("shashi", "mustache", face="proud")], 3.0)
-shot(2, "well", "full", "monu", [P("monu", "hold", 0.5, holding="coin", face="scared", eyes=[0.8, 0])], 2.5, at=0.6, x=0.15, top=0.5)
-# 3-4 Three and ninety-six
-shot(3, "yard", "medium", "omana", [P("omana", "shrug", face="confused")], 2.5)
-shot(3, "yard", "medium", "shashi", [P("shashi", "proud")], 2.5, at=0.45, box="gold")
-shot(4, "yard", "group", "omana", [P("omana", "point", 0.5, turn=-0.2, face="confused", eyes=[-0.8, 0.2]), P("shashi", "proud", -0.45, turn=0.2)], 3.2)
-# 5-6 The first boast
-shot(5, "junction", "medium", "shashi", [P("shashi", "mustache", face="proud")], 2.5)
-shot(6, "junction", "group", "monu", [P("monu", "point", 0.5, 0, 0.3, turn=-0.2, face="surprised", eyes=[-0.7, 0.9]), P("shashi", "idle", -0.35, face="happy", eyes=[0, 1])], 3.1)
-shot(6, "junction", "close", "shashi", [P("shashi", "idle", face="surprised", eyes=[0, 1])], 1.75, at=0.52, top=0.5, size=0.8)
-# 7-8 Tiger or cat
-shot(7, "junction", "low", "shashi", [P("shashi", "proud", face="laughing")], 2.6)
-shot(7, "junction", "full", "shashi", [P("shashi", "cheer", face="proud")], 3.4, at=0.42, top=0.45)
-shot(8, "junction", "medium", "omana", [P("omana", "pointLaugh")], 2.5)
-shot(8, "junction", "full", "shashi", [P("shashi", "shocked", 0.38, eyes=[-0.8, -0.8])], 3.5, at=0.45, props=[{"prop": "cat", "x": -0.48, "z": 0.1, "size": 1.25}])
-# 9 The plane
-shot(9, "teashop", "full", "shashi", [P("shashi", "cheer", face="laughing")], 3.4, top=0.45, picture="32-teashop", last=False)
-shot(9, "teashop", "medium", "shashi", [P("shashi", "proud")], 2.5, at=0.5, picture="32-teashop")
-# 10-11 Grandmother's question
-shot(10, "teashop", "medium", "muthashi", [P("muthashi", "idle", face="calm")], 2.4, picture="32-teashop")
-shot(10, "teashop", "group", "muthashi", [P("muthashi", "point", 0.48, turn=-0.2, face="calm", eyes=[-0.8, 0.2]), P("shashi", "sip", -0.42, holding="tea", turn=0.2, face="surprised")], 3.1, at=0.5, picture="32-teashop")
-shot(11, "teashop", "close", "shashi", [P("shashi", "idle", face="scared", eyes=[0.9, 0.1])], 1.9, top=0.5, size=0.8, picture="32-teashop")
-# 12 A hundred!
-shot(12, "junction", "low", "shashi", [P("shashi", "cheer", face="laughing")], 3.3, top=0.46, box="gold")
-shot(12, "junction", "group", "shashi", [P("mla", "cheer", -0.72), P("shashi", "proud", 0.1, 0, 0.1, onHead="garlandWide"), P("omana", "cheer", 0.88)], 3.9, at=0.3, top=0.44, x=0.06)
-shot(12, "junction", "wide", "shashi", [P("mla", "dance", -0.85), P("shashi", "dance", 0, 0, 0.1, onHead="garlandWide"), P("omana", "cheer", 0.85), P("monu", "think", 0.42, 0, 0.6, face="confused")], 4.1, at=0.62, top=0.44,
+# 1 Hook: the number runs out. It is a look ahead, so the count of the story is not touched.
+def hook(at, camera, action, metres, top, size, numbers, **more):
+    """`numbers`: pairs of a number and the second it appears"""
+    shot(1, "junction", camera, "shashi", [P("shashi", action, face="scared", eyes=[0, 1], onHead="garlandWide")], metres, at=at, top=top, bare=("shashi",), **more)
+    ends = [n[1] for n in numbers[1:]] + [None]
+    shots[-1]["tags"] = [{"text": str(n), "over": "shashi", "from": a, **({"until": b} if b else {}), "color": "zero", "size": size} for (n, a), b in zip(numbers, ends)]
+
+
+hook(0, "medium", "headache", 2.5, 0.45, 1.15, [(100, -1), (80, 0.3), (60, 0.55), (40, 0.8), (20, 1.05), (10, 1.3)], box="danger")
+hook(0.5, "low", "shiver", 2.1, 0.47, 1.1, [(3, -1), (2, 0.5)])
+hook(0.8, "close", "shocked", 1.6, 0.52, 0.95, [(1, -1)], box="danger")
+# 2 on: that morning
+shot(2, "bedroom", "medium", "shashi", [P("shashi", "shocked")], 2.5, box="surprise", top=0.45, burst={"text": "അന്ന് രാവിലെ", "x": 0.5, "y": 0.8, "from": 0.05, "wide": True})
+shot(2, "yard", "group", "omana", [P("omana", "idle", -0.72), P("muthashi", "think", 0, 0, 0.1), P("monu", "wave", 0.62, 0, 0.25)], 3.5, at=0.5)
+shot(3, "bedroom", "full", "shashi", [P("shashi", "mustache", face="proud")], 3.0)
+shot(3, "well", "full", "monu", [P("monu", "hold", 0.5, holding="coin", face="scared", eyes=[0.8, 0])], 2.5, at=0.6, x=0.15, top=0.5)
+shot(4, "yard", "medium", "omana", [P("omana", "shrug", face="confused")], 2.5)
+shot(4, "yard", "medium", "shashi", [P("shashi", "proud")], 2.5, at=0.45, box="gold")
+shot(5, "yard", "group", "omana", [P("omana", "point", 0.5, turn=-0.2, face="confused", eyes=[-0.8, 0.2]), P("shashi", "proud", -0.45, turn=0.2)], 3.2)
+shot(6, "junction", "medium", "shashi", [P("shashi", "mustache", face="proud")], 2.5)
+shot(7, "junction", "group", "monu", [P("monu", "point", 0.5, 0, 0.3, turn=-0.2, face="surprised", eyes=[-0.7, 0.9]), P("shashi", "idle", -0.35, face="happy", eyes=[0, 1])], 3.1)
+shot(7, "junction", "close", "shashi", [P("shashi", "idle", face="surprised", eyes=[0, 1])], 1.75, at=0.6, top=0.5, size=0.8)
+shot(8, "junction", "low", "shashi", [P("shashi", "proud", face="laughing")], 2.6)
+shot(8, "junction", "full", "shashi", [P("shashi", "cheer", face="proud")], 3.4, at=0.42, top=0.45)
+shot(9, "junction", "medium", "omana", [P("omana", "pointLaugh")], 2.5)
+shot(9, "junction", "full", "shashi", [P("shashi", "shocked", 0.38, eyes=[-0.8, -0.8])], 3.5, at=0.45, props=[{"prop": "cat", "x": -0.48, "z": 0.1, "size": 1.25}])
+shot(10, "teashop", "full", "shashi", [P("shashi", "cheer", face="laughing")], 3.4, top=0.45, picture="32-teashop", last=False)
+shot(10, "teashop", "medium", "shashi", [P("shashi", "proud")], 2.5, at=0.5, picture="32-teashop")
+shot(11, "teashop", "medium", "muthashi", [P("muthashi", "idle", face="calm")], 2.4, picture="32-teashop")
+shot(11, "teashop", "group", "muthashi", [P("muthashi", "point", 0.48, turn=-0.2, face="calm", eyes=[-0.8, 0.2]), P("shashi", "sip", -0.42, holding="tea", turn=0.2, face="surprised")], 3.1, at=0.5, picture="32-teashop")
+shot(12, "teashop", "close", "shashi", [P("shashi", "idle", face="scared", eyes=[0.9, 0.1])], 1.9, top=0.5, size=0.8, picture="32-teashop")
+shot(13, "junction", "low", "shashi", [P("shashi", "cheer", face="laughing")], 3.3, top=0.46, box="gold")
+shot(13, "junction", "group", "shashi", [P("mla", "cheer", -0.72), P("shashi", "proud", 0.1, 0, 0.1, onHead="garlandWide"), P("omana", "cheer", 0.88)], 3.9, at=0.3, top=0.44, x=0.06)
+shot(13, "junction", "wide", "shashi", [P("mla", "dance", -0.85), P("shashi", "dance", 0, 0, 0.1, onHead="garlandWide"), P("omana", "cheer", 0.85), P("monu", "think", 0.42, 0, 0.6, face="confused")], 4.1, at=0.62, top=0.44,
      props=[puff(-0.75, 2.2, 0.05, 0.45), puff(0.75, 2.25, 0.3, 0.45), puff(-0.35, 2.3, 0.6, 0.45)])
-# 13-14 What it really counts
-shot(13, "junction", "close", "monu", [P("monu", "shoutUp", face="angry")], 1.5, top=0.5, size=0.7, box="surprise")
-shot(13, "junction", "group", "shashi", [P("mla", "idle", -0.75, face="confused"), P("shashi", "idle", 0, 0, 0.1, onHead="garlandWide", face="confused"), P("omana", "think", 0.85)], 3.9, at=0.45, top=0.44)
-shot(14, "junction", "medium", "monu", [P("monu", "point", face="serious")], 1.7, top=0.48, size=0.75)
-shot(14, "junction", "close", "shashi", [P("shashi", "idle", onHead="garlandWide", face="shocked")], 1.85, at=0.48, top=0.5, size=0.85, box="danger")
-shot(14, "junction", "group", "omana", [P("omana", "shocked", -0.78), P("shashi", "shocked", 0, 0, 0.1, onHead="garlandWide"), P("muthashi", "laugh", 0.78)], 3.8, at="end", top=0.44)
-# 15 One more lie
-shot(15, "junction", "medium", "shashi", [P("shashi", "scold", onHead="garlandWide", face="angry")], 2.5)
-# 16-17 Grandmother's one lie
-shot(16, "yard", "group", "monu", [P("monu", "point", 0.45, 0, 0.2, turn=-0.2, face="happy", eyes=[-0.8, 0.5]), P("muthashi", "idle", -0.35, face="calm")], 2.9)
-shot(16, "yard", "close", "muthashi", [P("muthashi", "think", face="calm", eyes=[0.6, 0.5])], 1.75, at=0.5, top=0.5, size=0.8)
-shot(17, "yard", "medium", "shashi", [P("shashi", "mustache", face="proud")], 2.5)
-shot(17, "yard", "medium", "muthashi", [P("muthashi", "whisper", face="laughing")], 2.4, at=0.48)
-shot(17, "yard", "group", "shashi", [P("omana", "laugh", -0.85), P("shashi", "sad", 0, 0, 0.1), P("monu", "laugh", 0.45, 0, 0.45), P("muthashi", "laugh", 0.95)], 3.9, at="end", top=0.44, x=0.05, box="sad")
-# 18-19 It falls by itself
-shot(18, "yard", "close", "monu", [P("monu", "shocked")], 1.5, top=0.5, size=0.7, box="danger")
-shot(18, "yard", "medium", "shashi", [P("shashi", "headache", face="scared", eyes=[0, 1])], 2.5, at=0.4, falls=100, top=0.45)
-shot(19, "yard", "close", "omana", [P("omana", "whisper", face="scared")], 1.85, top=0.5, size=0.8)
-shot(19, "yard", "close", "shashi", [P("shashi", "shiver", face="scared", eyes=[0, 1])], 1.85, at=0.58, top=0.5, size=0.85)
-# 20-21 The well
-shot(20, "well", "wide", None, [], view={"from": [-0.3, 1.5, 6.2], "look": [-0.3, 1.75, 0], "fov": 34, "push": 0.3})
-shot(20, "well", "medium", "monu", [P("monu", "hold", 0.25, holding="brokenKite", face="sad", eyes=[-0.8, 0.1])], 2.35, at=0.5, x=0.1, top=0.5, size=0.75)
-shot(21, "junction", "full", "shashi", [P("shashi", "headache", face="scared", eyes=[0, 1])], 3.1, top=0.44)
-shot(21, "junction", "medium", "shashi", [P("shashi", "point", face="scared")], 2.5, at=0.3, burst={"text": "NEXT", "x": 0.5, "y": 0.76, "from": 0.05})
-shot(21, "junction", "group", "omana", [P("omana", "wave", -0.75), P("shashi", "beg", 0, 0, 0.1, face="scared"), P("monu", "wave", 0.55, 0, 0.3)], 3.7, at=0.68, top=0.42, burst={"text": "SUBSCRIBE", "x": 0.5, "y": 0.84, "from": 0.05, "wide": True})
+shot(14, "junction", "close", "monu", [P("monu", "shoutUp", face="angry")], 1.5, top=0.5, size=0.7, box="surprise")
+shot(14, "junction", "group", "shashi", [P("mla", "idle", -0.75, face="confused"), P("shashi", "idle", 0, 0, 0.1, onHead="garlandWide", face="confused"), P("omana", "think", 0.85)], 3.9, at=0.45, top=0.44)
+shot(15, "junction", "medium", "monu", [P("monu", "point", face="serious")], 1.7, top=0.48, size=0.75)
+shot(15, "junction", "close", "shashi", [P("shashi", "idle", onHead="garlandWide", face="shocked")], 1.85, at=0.48, top=0.5, size=0.85, box="danger")
+shot(15, "junction", "group", "omana", [P("omana", "shocked", -0.78), P("shashi", "shocked", 0, 0, 0.1, onHead="garlandWide"), P("muthashi", "laugh", 0.78)], 3.8, at="end", top=0.44)
+shot(16, "junction", "medium", "shashi", [P("shashi", "scold", onHead="garlandWide", face="angry")], 2.5)
+# 17-18 It falls by itself
+shot(17, "junction", "close", "monu", [P("monu", "shocked")], 1.5, top=0.5, size=0.7, box="danger")
+shot(17, "junction", "medium", "shashi", [P("shashi", "headache", face="scared", eyes=[0, 1], onHead="garlandWide")], 2.5, at=0.45, falls=100, top=0.45)
+shot(18, "junction", "close", "omana", [P("omana", "whisper", face="scared")], 1.85, top=0.5, size=0.8)
+shot(18, "junction", "close", "shashi", [P("shashi", "shiver", face="scared", eyes=[0, 1], onHead="garlandWide")], 1.85, at=0.58, top=0.5, size=0.85)
+# 19 Final hook: what growls is the tiger of his own lie (episode 2)
+shot(19, "junction", "close", "monu", [P("monu", "point", face="scared", eyes=[-0.8, 0.3])], 1.6, top=0.5, size=0.7)
+shot(19, "junction", "full", "shashi", [P("shashi", "shiver", -0.4, 0, 0.3, face="scared", eyes=[0.9, 0], onHead="garlandWide")], 3.2, at=0.42, top=0.44, props=[{"prop": "eyesInBush", "x": 0.55, "z": -0.5, "text": "0.45"}])
+shot(19, "junction", "close", "shashi", [P("shashi", "shocked", -0.4, 0, 0.1, face="scared", eyes=[0.9, -0.2], onHead="garlandWide")], 2.75, at="end", x=0.05, top=0.42, size=0.9, box="danger", props=[{"prop": "eyesInBush", "x": 0.42, "z": -0.1, "size": 1.15, "text": "-1"}])
+# 20 The well and the kite stay a clue. Then the call.
+shot(20, "well", "medium", "monu", [P("monu", "hold", 0.25, holding="brokenKite", face="sad", eyes=[-0.8, 0.1])], 2.6, x=0.1, top=0.48, size=0.75)
+shot(20, "junction", "medium", "shashi", [P("shashi", "point", face="scared", onHead="garlandWide")], 2.5, at=0.3, burst={"text": "NEXT", "x": 0.5, "y": 0.76, "from": 0.05})
+shot(20, "junction", "group", "omana", [P("omana", "wave", -0.75), P("shashi", "beg", 0, 0, 0.1, face="scared", onHead="garlandWide"), P("monu", "wave", 0.55, 0, 0.3)], 3.7, at=0.68, top=0.42, burst={"text": "SUBSCRIBE", "x": 0.5, "y": 0.84, "from": 0.05, "wide": True})
 
 lines = story.read(HERE / "story.json")["lines"]
 for s in shots:

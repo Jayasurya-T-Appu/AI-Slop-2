@@ -64,6 +64,29 @@
  },
  "lines": [
   {
+   "text": "ശശിയുടെ നമ്പർ കുറയുന്നു! പൂജ്യമായാൽ, തീർന്നു!",
+   "en": "Shashi's number is falling! At zero, he is finished!",
+   "pause": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "sfx": "powerdown",
+     "vol": 0.3
+    },
+    {
+     "at": 1.2,
+     "sfx": "heart",
+     "vol": 0.3
+    },
+    {
+     "at": "end",
+     "sfx": "whoosh",
+     "vol": 0.35
+    }
+   ],
+   "bgm": 0.35
+  },
+  {
    "by": "shashi",
    "text": "അയ്യോ! എല്ലാവരുടെയും തലയിൽ നമ്പർ!",
    "en": "Oh no! Numbers on everyone's heads!",
@@ -237,25 +260,6 @@
   },
   {
    "by": "monu",
-   "text": "മുത്തശ്ശീ, ആ ഒരു കള്ളം ഏതാ?",
-   "en": "Grandma, what was your one lie?",
-   "pause": 0.4
-  },
-  {
-   "by": "muthashi",
-   "text": "ശശി സുന്ദരനാണെന്ന് പറഞ്ഞതാ!",
-   "en": "I said Shashi is handsome!",
-   "pause": 1.08,
-   "do": [
-    {
-     "at": "end",
-     "sfx": "bonk",
-     "vol": 0.35
-    }
-   ]
-  },
-  {
-   "by": "monu",
    "text": "അയ്യോ! നമ്പർ താനേ കുറയുന്നു!",
    "en": "Oh no! The number is falling by itself!",
    "pause": 0.3,
@@ -278,19 +282,27 @@
      "sfx": "heart",
      "vol": 0.35
     }
-   ]
+   ],
+   "bgm": 0.3
   },
   {
-   "text": "അടുത്തത് എന്താകും? കാത്തിരിക്കൂ!",
-   "en": "What happens next? Stay tuned!",
-   "pause": 0.15,
+   "by": "monu",
+   "text": "ചേട്ടാ, പുറകിലൊരു മുരൾച്ച!",
+   "en": "Brother, something growls behind you!",
+   "pause": 1.1,
    "do": [
     {
-     "at": 0,
-     "sfx": "tick",
-     "vol": 0.25
+     "at": -0.2,
+     "sfx": "growl",
+     "vol": 0.3
+    },
+    {
+     "at": "end",
+     "sfx": "growl",
+     "vol": 1.15
     }
-   ]
+   ],
+   "bgm": 0.12
   },
   {
    "text": "മിസ്സാകാതിരിക്കാൻ നെക്സ്റ്റ് എന്ന് കമന്റ് ചെയ്യൂ, സബ്സ്ക്രൈബ് ചെയ്യൂ!",

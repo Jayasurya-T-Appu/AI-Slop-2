@@ -595,6 +595,9 @@ def effect(kind, folder):
         t = T(0.42); f = 900 + 700 * np.sin(2 * np.pi * 5.2 * t); n = band(r.normal(size=len(t)), 500, 4200); n /= np.abs(n).max(); return (0.55 * n * np.abs(np.sin(2 * np.pi * 5.2 * t)) + 0.16 * np.sin(2 * np.pi * np.cumsum(f) / RATE)) * np.clip((0.42 - t) / 0.08, 0, 1)
     if kind == "rumble":  # the ground shakes
         t = T(2.6); n = band(r.normal(size=len(t)), 28, 130); return 0.75 * n / np.abs(n).max() * np.clip(t / 0.5, 0, 1) * np.clip((2.6 - t) / 0.9, 0, 1) * (0.7 + 0.3 * np.sin(2 * np.pi * 7 * t))
+    if kind == "growl":  # a big cat, close and hidden
+        t = T(1.6); f = 62 + 16 * np.sin(np.pi * t / 1.6) + 5 * np.sin(2 * np.pi * 2.7 * t); p = 2 * np.pi * np.cumsum(f) / RATE; n = band(r.normal(size=len(t)), 120, 900); x = np.tanh(3 * (np.sin(p) + 0.7 * np.sin(2 * p + 0.6) + 0.5 * np.sin(3.01 * p))) + 1.1 * n / np.abs(n).max()
+        x = x * (0.55 + 0.45 * np.sin(2 * np.pi * 24 * t + 2 * np.sin(2 * np.pi * 3 * t))); return 0.6 * x / np.abs(x).max() * np.clip(t / 0.25, 0, 1) * np.clip((1.6 - t) / 0.6, 0, 1)
     if kind == "gust":  # thousands of wings make a wind
         t = T(2.0); n = band(r.normal(size=len(t)), 180, 1500); return 0.6 * n / np.abs(n).max() * np.sin(np.pi * t / 2.0) ** 1.5 * (0.75 + 0.25 * np.sin(2 * np.pi * 21 * t))
     if kind == "trumpet":  # the elephant

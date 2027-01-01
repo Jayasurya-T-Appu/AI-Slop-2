@@ -10,6 +10,16 @@ Look once at `look.jpg` (about 800 tokens). Left three: classic. Right three: pa
 2. From `cartoon.md` only what the story needs: search for the look, action, place or prop with grep. The long parts of `SKILL.md` about blocks, tea shop, festival and Amma's house are not needed for cartoons.
 3. Copy the templates in `templates/` and fill them: `story.json`, `shots-classic.json` or `shots-painted.json`, `cover.json` (without `"finish"` and with a classic place for a classic video). Do not write the settings at their top from memory, and do not copy them from a story before 21.
 
+## Structure of every script (the user's rule, 1 January 2027)
+
+**Hook, then aha, then final hook.**
+
+1. Hook: the strange thing or the danger in the first 2 to 3 s.
+2. Aha: everything before it builds one question, and the answer comes shortly before 76 % of the video, where the channel loses viewers.
+3. Final hook, only when another episode follows: a new open question right after the aha, then the call to comment and subscribe. A story without a next episode ends on its last joke.
+
+Cut what belongs to none of the three.
+
 ## Picture
 
 | | Value |
@@ -41,6 +51,8 @@ Sounds made for story 27 are in the library now and work in every story: `inflat
 ## Voices
 
 The user makes them in Google AI Studio: one script, one run, two voices (`voice-and-sound`). To keep a person the same from video to video, use the same words for the sound of the voice and add only the feeling of the line behind them:
+
+For the Shashi numbers series (stories 33 to 36) use `voice-sheet-shashi.md` instead of this table.
 
 | Person | Speaker | Style, always in these words |
 |---|---|---|
