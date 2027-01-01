@@ -69,6 +69,14 @@ export const PEOPLE = {
     hair: "short",
     face: { skin: "#9a5e38", mustache: true, wrinkles: true },
   },
+  /** Shashi's double in the numbers series: the same man, neat and in green */
+  twin: {
+    body: "man",
+    top: { kind: "shirt", color: "#1f8a6a", pattern: "checks", second: "#f4f0c0" },
+    bottom: { kind: "foldedMundu", color: "#faf3e0", border: "#d9a227" },
+    hair: "short",
+    face: { skin: "#9a5e38", mustache: true },
+  },
   /** Shashi on his way to more aura: dark glasses. The voice is that of "shashi", see `speakers`. */
   coolShashi: {
     body: "man",

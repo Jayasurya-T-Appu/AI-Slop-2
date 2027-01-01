@@ -23,9 +23,17 @@
 /stories/33-thalayile-number/*.srt
 /stories/33-thalayile-number/*.wav
 /stories/33-thalayile-number/cover.jpg
+!/stories/34-kallam-sathyam/
+/stories/34-kallam-sathyam/sound/
+/stories/34-kallam-sathyam/paintings/
+/stories/34-kallam-sathyam/*.mp4
+/stories/34-kallam-sathyam/*.srt
+/stories/34-kallam-sathyam/*.wav
+/stories/34-kallam-sathyam/cover.jpg
 /public/places/[0-9]*
 !/public/places/32-*
 !/public/places/33-*
+!/public/places/34-*
 
 # Downloaded by setup
 node_modules/

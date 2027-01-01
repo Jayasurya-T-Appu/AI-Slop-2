@@ -4,6 +4,7 @@ import { type BufferGeometry, PlaneGeometry, Vector3 } from "three";
 import { ball, box, merge, tube } from "../components/solid";
 import { Cat, type CatMood } from "./Cat";
 import { Dog, type DogMood } from "./Dog";
+import { Tiger, type TigerMood } from "./Tiger";
 import { Hen } from "./Hen";
 import { HeldHorn } from "./Horn";
 import { Splash, Waves } from "./Sea";
@@ -19,6 +20,31 @@ const Made = ({ make }: { make: () => BufferGeometry }) => {
   return <Toon geometry={g} vertexColors lineColor="#ffffff" />;
 };
 
+/** A small plane that comes toward the camera. The pilot sits in it: an actor with `seat` at the same place, 0.31 m higher. */
+const plane = () =>
+  merge([
+    tube([0.43, 0.3, 1.5], "#e5382f", [0, 0.76, 0], [Math.PI / 2, 0, 0], 28),
+    tube([0.45, 0.45, 0.14], "#ffd23c", [0, 0.76, 0.72], [Math.PI / 2, 0, 0], 28),
+    ball(0.16, "#f4f0e6", [0, 0.76, 0.79]),
+    box([2.5, 0.08, 0.5], "#ffd23c", [0, 0.66, 0.2], undefined, 0.03),
+    ...[-1, 1].map((s) => box([0.3, 0.085, 0.51], "#e5382f", [s * 1.0, 0.66, 0.2], undefined, 0.03)),
+    box([0.9, 0.06, 0.3], "#ffd23c", [0, 0.86, -1.2], undefined, 0.02),
+    box([0.07, 0.6, 0.34], "#e5382f", [0, 1.15, -1.2], undefined, 0.02),
+    tube([0.16, 0.3, 0.7], "#e5382f", [0, 0.8, -1.05], [Math.PI / 2, 0, 0], 20),
+    ...[-1, 1].flatMap((s) => [
+      tube([0.025, 0.025, 0.36], "#6b5a4a", [s * 0.27, 0.27, 0.35], [0, 0, s * 0.3], 10),
+      tube([0.14, 0.14, 0.09], "#2b2724", [s * 0.34, 0.14, 0.35], [0, 0, Math.PI / 2], 20),
+      tube([0.06, 0.06, 0.1], "#f4f0e6", [s * 0.34, 0.14, 0.35], [0, 0, Math.PI / 2], 14),
+    ]),
+  ]);
+const propeller = () => merge([box([1.05, 0.11, 0.03], "#7a4a26", [0, 0, 0], undefined, 0.01), ball(0.07, "#e5382f", [0, 0, 0.03])]);
+/** A thick branch that comes from the left. Somebody with `seat` sits on it 0.4 m lower. */
+const branch = () =>
+  merge([
+    tube([0.07, 0.15, 2.6], "#7b5334", [-0.45, 0, 0], [0, 0, -Math.PI / 2 - 0.05], 16),
+    tube([0.02, 0.05, 0.6], "#7b5334", [0.55, 0.2, -0.02], [0, 0, -0.7], 10),
+    ...Array.from({ length: 16 }, (_, i) => ball(0.07 + random(`b${i}`) * 0.05, ["#4f7f35", "#6b9a3f", "#3b6a2e"][i % 3], [0.72 + random(`bx${i}`) * 0.42, 0.02 + random(`by${i}`) * 0.5, -0.1 + random(`bz${i}`) * 0.14])),
+  ]);
 /** Many pointed leaves around a dark hole */
 const LEAF_GREENS = ["#3f7a35", "#2f6130", "#568f3e", "#27502a"];
 const darkBush = () =>
@@ -711,6 +737,23 @@ export const TOON_PROPS = {
   dog: (t, text = "sit") => <Dog t={t} mood={text.split(" ")[0] as DogMood} bag={text.endsWith("bag")} />,
   /** Sits and looks toward the camera. `text` is the second when a finger pokes its nose: the eyes cross. */
   cat: (t, text, since = 0) => <Cat t={t} mood={(text === undefined ? "sit" : since >= Number(text) ? "poked" : "sit") as CatMood} />,
+  /** `text` is run, roar, sit or pet */
+  tiger: (t, text = "roar") => <Tiger t={t} mood={text as TigerMood} />,
+  /** `text` "off": the propeller stands still */
+  plane: (t, text) => (
+    <>
+      <Made make={plane} />
+      <group position={[0, 0.76, 0.93]} rotation={[0, 0, text === "off" ? 0.5 : t * 31]}>
+        <Made make={propeller} />
+      </group>
+    </>
+  ),
+  branch: () => <Made make={branch} />,
+  note: (t) => (
+    <group rotation={[Math.sin(t * 7) * 0.5, Math.sin(t * 5) * 0.7, Math.sin(t * 6) * 0.4]}>
+      <Made make={money} />
+    </group>
+  ),
   brokenPot: () => <Made make={brokenPot} />,
   /** Turns over in the air: move it with `to` */
   policeCap: (_, _text, since = 0) => (

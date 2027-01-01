@@ -1,0 +1,65 @@
+{
+ "style": "cartoon",
+ "finish": "painted",
+ "titleStyle": "page",
+ "title": [
+  "കള്ളം",
+  "സത്യമായാൽ!"
+ ],
+ "shot": {
+  "camera": "wide",
+  "focus": "shashi",
+  "place": "painted",
+  "picture": "33-junction",
+  "time": "morning",
+  "view": {
+   "from": [
+    0,
+    1.75,
+    5.7
+   ],
+   "look": [
+    0,
+    2.15,
+    0
+   ],
+   "fov": 34
+  },
+  "cast": [
+   {
+    "look": "shashi",
+    "action": "shocked",
+    "face": "shocked",
+    "eyes": [
+     0.9,
+     -0.3
+    ],
+    "at": [
+     -0.38,
+     0,
+     0
+    ]
+   }
+  ],
+  "props": [
+   {
+    "prop": "tiger",
+    "x": 0.42,
+    "y": 0.25,
+    "z": 0.1,
+    "text": "roar",
+    "size": 1.15
+   }
+  ],
+  "tags": [
+   {
+    "text": "100",
+    "over": "shashi",
+    "from": -1,
+    "color": "gold",
+    "size": 1.2
+   }
+  ]
+ },
+ "paint": ""
+}

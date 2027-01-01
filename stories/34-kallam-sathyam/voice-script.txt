@@ -1,0 +1,67 @@
+Speaker 2
+Style: natural pitch, fast, frightened, a loud urgent warning
+Text: ചേട്ടാ, അനങ്ങല്ലേ! <short pause> പുറകിലൊരു പുലി!
+
+Speaker 1
+Style: raspy, nasal, cocky village loudmouth, swaggering, relaxed, careless, laughing it off
+Text: ഓ, അത് പൂച്ചയായിരിക്കും.
+
+Speaker 1
+Style: raspy, nasal, cocky village loudmouth, swaggering, a frightened gasp, then screaming
+Text: <gasp> അയ്യോ! ശരിക്കും പുലി! ഓടിക്കോ!
+
+Speaker 1
+Style: warm, happy, excited storyteller, playful, teasing, trying not to laugh
+Text: പുലിയെ പിടിച്ച ശശി, <short pause> ദാ, മരത്തിൽ!
+
+Speaker 1
+Style: raspy, nasal, cocky village loudmouth, swaggering, shocked, patting his empty pocket
+Text: എന്റെ പോക്കറ്റിലെ കാശ് പറന്നു!
+
+Speaker 2
+Style: shaky, slow, old and sweet, calm, pleased, a little sly
+Text: ചായക്കടയിൽ കിട്ടി മോനേ.
+
+Speaker 2
+Style: high-pitched, squeaky, amazed and worried, pointing
+Text: നമ്പർ വീണ്ടും കുറഞ്ഞു! <short pause> എന്താ ഇങ്ങനെ?
+
+Speaker 2
+Style: natural pitch, fast, shouting, urgent, amazed
+Text: ചേട്ടാ, മുറ്റത്തൊരു വിമാനം! കയറിക്കോ!
+
+Speaker 1
+Style: raspy, nasal, cocky village loudmouth, swaggering, terrified, honest for once
+Text: എനിക്ക് വിമാനം ഓടിക്കാനറിയില്ല!
+
+Speaker 1
+Style: warm, happy, excited storyteller, rising higher and higher
+Text: വിമാനം പൊങ്ങി! <short pause> ശശിയും പൊങ്ങി!
+
+Speaker 1
+Style: raspy, nasal, cocky village loudmouth, swaggering, screaming from high in the air, like a small boy
+Text: അമ്മേ! താഴെയിറക്ക്!
+
+Speaker 2
+Style: high-pitched, squeaky, excited, solving a puzzle, counting on fingers
+Text: കിട്ടിപ്പോയി! പുലി, കാശ്, വിമാനം!
+
+Speaker 2
+Style: high-pitched, squeaky, very small child, excited, revealing a big secret
+Text: ചേട്ടന്റെ കള്ളമെല്ലാം സത്യമാകുന്നു!
+
+Speaker 2
+Style: shaky, slow, old and sweet, gentle but serious
+Text: ഏറ്റവും വലിയ കള്ളം ഏതാ മോനേ?
+
+Speaker 1
+Style: raspy, nasal, cocky village loudmouth, swaggering, quiet, ashamed, realising the danger
+Text: എനിക്കൊരു ഇരട്ട സഹോദരനുണ്ടെന്ന്!
+
+Speaker 1
+Style: smooth, bright, polite, slightly slow, creepily cheerful, greeting from the door
+Text: ചേട്ടാ, <short pause> ഞാനെത്തി!
+
+Speaker 1
+Style: warm, happy, excited storyteller, friendly and quick, smiling invitation
+Text: മിസ്സാകാതിരിക്കാൻ നെക്സ്റ്റ് എന്ന് കമന്റ് ചെയ്യൂ, സബ്സ്ക്രൈബ് ചെയ്യൂ!

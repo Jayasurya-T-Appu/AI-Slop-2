@@ -133,7 +133,7 @@ export type ToonShot = {
   time: ToonTime;
   cast: ToonActor[];
   /** On the ground. x is to the right, z toward the camera, y is the height. `speaks` gives the prop the voice of a person, `shown` is the second it appears. */
-  props?: { prop: ToonPropName; x: number; y?: number; z?: number; turn?: number; size?: number; text?: string; end?: boolean; speaks?: PersonName; shown?: number; /** The second it disappears */ gone?: number; /** Moves to here, from second `moveAt` (0) for `moveFor` seconds (1), with the same speed all the way */ to?: V3; moveAt?: number; moveFor?: number }[];
+  props?: { prop: ToonPropName; x: number; y?: number; z?: number; turn?: number; size?: number; text?: string; end?: boolean; speaks?: PersonName; shown?: number; /** The second it disappears */ gone?: number; /** Moves to here, from second `moveAt` (0) for `moveFor` seconds (1), with the same speed all the way */ to?: V3; moveAt?: number; moveFor?: number; /** Begins and ends slowly, exactly as a person with the same `moveAt` and `moveFor` */ ease?: boolean }[];
   view?: { from: V3; look: V3; fov?: number; push?: number };
   highlight?: HighlightPlan;
   sounds?: { sound: keyof typeof SOUNDS; at: number; volume?: number; seconds?: number }[];
@@ -472,8 +472,8 @@ export const ToonPicture = ({
         ) : null}
         {shot.car ? <ToonCar plan={shot.car} t={t} now={now} /> : null}
         {shot.rain !== undefined && t >= shot.rain ? <Rain t={now} /> : null}
-        {(shot.props ?? []).map(({ prop, x, y = 0, z = 0, turn = 0, size = 1, text, end: rides, speaks, shown = 0, gone = Infinity, to, moveAt = 0, moveFor = 1 }, i) => t < shown || t >= gone ? null : (
-          <group key={i} position={rides ? [end[0] + x, end[1] + y, end[2] + z] : ([x, y, z].map((v, n) => (to ? mix(v, to[n], Math.min(1, Math.max(0, (t - moveAt) / moveFor))) : v)) as V3)} rotation={[0, turn, 0]} scale={size}>
+        {(shot.props ?? []).map(({ prop, x, y = 0, z = 0, turn = 0, size = 1, text, end: rides, speaks, shown = 0, gone = Infinity, to, moveAt = 0, moveFor = 1, ease }, i) => t < shown || t >= gone ? null : (
+          <group key={i} position={rides ? [end[0] + x, end[1] + y, end[2] + z] : ([x, y, z].map((v, n) => (to ? mix(v, to[n], (ease ? Easing.inOut(Easing.cubic) : (k: number) => k)(Math.min(1, Math.max(0, (t - moveAt) / moveFor)))) : v)) as V3)} rotation={[0, turn, 0]} scale={size}>
             {(TOON_PROPS[prop] as (t: number, text?: string, since?: number, talk?: number) => ReactNode)(now, text, t, speaks && talkOf(speaks, now, beat, voice, speakers)?.open)}
           </group>
         ))}
