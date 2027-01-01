@@ -1,0 +1,308 @@
+{
+ "title": "തലയിലെ നമ്പർ",
+ "language": "ml",
+ "tune": "tiptoe",
+ "look": "studio",
+ "sets": true,
+ "sound": "wide",
+ "captions": "word",
+ "captionY": 0.73,
+ "music": {
+  "volume": 0
+ },
+ "bgm": 0.55,
+ "voice": {
+  "style": "talk",
+  "seed": 7,
+  "tempo": 1.0,
+  "flow": "natural",
+  "breaths": 0.5
+ },
+ "characters": {
+  "omana": {
+   "pos": [
+    0,
+    5
+   ],
+   "voice": 2
+  },
+  "shashi": {
+   "pos": [
+    0,
+    5
+   ],
+   "voice": -2.5
+  },
+  "muthashi": {
+   "pos": [
+    0,
+    5
+   ],
+   "voice": 2.5
+  },
+  "mla": {
+   "pos": [
+    0,
+    5
+   ],
+   "voice": -4
+  },
+  "monu": {
+   "pos": [
+    0,
+    5
+   ],
+   "voice": 4
+  },
+  "twin": {
+   "pos": [
+    0,
+    5
+   ],
+   "voice": -2.5
+  }
+ },
+ "lines": [
+  {
+   "by": "shashi",
+   "text": "അയ്യോ! എല്ലാവരുടെയും തലയിൽ നമ്പർ!",
+   "en": "Oh no! Numbers on everyone's heads!",
+   "pause": 0.25,
+   "do": [
+    {
+     "at": 0.1,
+     "sfx": "magic",
+     "vol": 0.3
+    }
+   ]
+  },
+  {
+   "text": "ശശിക്ക് എല്ലാം അറിയാം! ഇതൊഴികെ.",
+   "en": "Shashi knows everything! Except this.",
+   "pause": 0.25
+  },
+  {
+   "by": "shashi",
+   "text": "ഓമനയ്ക്ക് മൂന്ന്. എനിക്ക് തൊണ്ണൂറ്റാറ്!",
+   "en": "Omana has three. I have ninety-six!",
+   "pause": 0.2,
+   "do": [
+    {
+     "at": "end",
+     "sfx": "trumpet",
+     "vol": 0.25
+    }
+   ]
+  },
+  {
+   "by": "omana",
+   "text": "അതെന്ത് നമ്പറാ ചേട്ടാ?",
+   "en": "What number is that, brother?",
+   "pause": 0.2
+  },
+  {
+   "by": "shashi",
+   "text": "മഹത്വത്തിന്റെ മാർക്ക്! എനിക്കറിയാം!",
+   "en": "Marks for greatness! I know it!",
+   "pause": 0.6,
+   "do": [
+    {
+     "at": "end",
+     "sfx": "ding",
+     "vol": 0.45
+    }
+   ]
+  },
+  {
+   "by": "monu",
+   "text": "ചേട്ടാ, നമ്പർ കൂടി!",
+   "en": "Brother, the number went up!",
+   "pause": 0.2
+  },
+  {
+   "by": "shashi",
+   "text": "പിന്നല്ലാതെ! ഞാൻ പുലിയെ പിടിച്ചതാ!",
+   "en": "Of course! I once caught a tiger!",
+   "pause": 0.6,
+   "do": [
+    {
+     "at": "end",
+     "sfx": "ding",
+     "vol": 0.45
+    }
+   ]
+  },
+  {
+   "by": "omana",
+   "text": "പുലിയോ? അത് പൂച്ചയല്ലേ?",
+   "en": "A tiger? Wasn't it a cat?",
+   "pause": 0.2,
+   "do": [
+    {
+     "at": "end",
+     "sfx": "scratch",
+     "vol": 0.3
+    }
+   ]
+  },
+  {
+   "by": "shashi",
+   "text": "വിമാനവും ഓടിച്ചിട്ടുണ്ട്!",
+   "en": "I have flown a plane too!",
+   "pause": 0.6,
+   "do": [
+    {
+     "at": "end",
+     "sfx": "ding",
+     "vol": 0.45
+    }
+   ]
+  },
+  {
+   "by": "muthashi",
+   "text": "എനിക്ക് ഒന്നേയുള്ളൂ. ചായക്കാശ് കൊടുത്തോ മോനേ?",
+   "en": "I have only one. Did you pay for the tea, son?",
+   "pause": 0.3
+  },
+  {
+   "by": "shashi",
+   "text": "പിന്നേ! എപ്പോഴേ കൊടുത്തു!",
+   "en": "Of course! Paid it long ago!",
+   "pause": 0.7,
+   "do": [
+    {
+     "at": "end",
+     "sfx": "ding",
+     "vol": 0.45
+    }
+   ]
+  },
+  {
+   "text": "നൂറ്! മാല! പടക്കം! ആഘോഷം!",
+   "en": "A hundred! Garland! Crackers! Party!",
+   "pause": 0.6,
+   "do": [
+    {
+     "at": 0,
+     "sfx": "fireworks",
+     "vol": 0.28,
+     "len": 1.6
+    },
+    {
+     "at": 0.5,
+     "sfx": "crowd",
+     "vol": 0.2
+    }
+   ]
+  },
+  {
+   "by": "monu",
+   "text": "നിർത്ത്! ഇത് മാർക്കല്ല!",
+   "en": "Stop! These are not marks!",
+   "pause": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "sfx": "scratch",
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "by": "monu",
+   "text": "പറഞ്ഞ കള്ളത്തിന്റെ എണ്ണമാ!",
+   "en": "It counts the lies you told!",
+   "pause": 0.9,
+   "do": [
+    {
+     "at": "end",
+     "sfx": "sting",
+     "vol": 0.35
+    }
+   ],
+   "bgm": 0.35
+  },
+  {
+   "by": "shashi",
+   "text": "ഞാൻ കള്ളം പറയാറേയില്ല!",
+   "en": "I never tell lies!",
+   "pause": 0.7,
+   "do": [
+    {
+     "at": "end",
+     "sfx": "ding",
+     "vol": 0.45
+    }
+   ]
+  },
+  {
+   "by": "monu",
+   "text": "മുത്തശ്ശീ, ആ ഒരു കള്ളം ഏതാ?",
+   "en": "Grandma, what was your one lie?",
+   "pause": 0.4
+  },
+  {
+   "by": "muthashi",
+   "text": "ശശി സുന്ദരനാണെന്ന് പറഞ്ഞതാ!",
+   "en": "I said Shashi is handsome!",
+   "pause": 1.08,
+   "do": [
+    {
+     "at": "end",
+     "sfx": "bonk",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "by": "monu",
+   "text": "അയ്യോ! നമ്പർ താനേ കുറയുന്നു!",
+   "en": "Oh no! The number is falling by itself!",
+   "pause": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "sfx": "powerdown",
+     "vol": 0.3
+    }
+   ]
+  },
+  {
+   "by": "omana",
+   "text": "പൂജ്യമായാൽ എന്താകും?",
+   "en": "What happens at zero?",
+   "pause": 0.6,
+   "do": [
+    {
+     "at": "end",
+     "sfx": "heart",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "text": "അടുത്തത് എന്താകും? കാത്തിരിക്കൂ!",
+   "en": "What happens next? Stay tuned!",
+   "pause": 0.15,
+   "do": [
+    {
+     "at": 0,
+     "sfx": "tick",
+     "vol": 0.25
+    }
+   ]
+  },
+  {
+   "text": "മിസ്സാകാതിരിക്കാൻ നെക്സ്റ്റ് എന്ന് കമന്റ് ചെയ്യൂ, സബ്സ്ക്രൈബ് ചെയ്യൂ!",
+   "en": "Don't want to miss it? Comment NEXT and subscribe!",
+   "pause": 0.5,
+   "do": [
+    {
+     "at": "end",
+     "sfx": "ding",
+     "vol": 0.35
+    }
+   ]
+  }
+ ]
+}

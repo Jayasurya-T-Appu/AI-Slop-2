@@ -1,0 +1,2363 @@
+{
+ "style": "cartoon",
+ "finish": "painted",
+ "voice": "made/33-thalayile-number",
+ "format": "tall",
+ "captions": "box",
+ "tail": 0,
+ "speakers": {
+  "": "ravi"
+ },
+ "strong": [
+  "നൂറ്!",
+  "കള്ളത്തിന്റെ",
+  "കുറയുന്നു!"
+ ],
+ "shots": [
+  {
+   "line": 1,
+   "camera": "medium",
+   "focus": "shashi",
+   "place": "painted",
+   "picture": "33-bedroom",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "shocked",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "96",
+     "over": "shashi",
+     "from": -1,
+     "color": "plain",
+     "size": 1.0
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.705,
+     4.089
+    ],
+    "look": [
+     0.0,
+     1.705,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "box": "surprise",
+   "text": "Oh no! Numbers on everyone's heads!"
+  },
+  {
+   "line": 1,
+   "at": 0.5,
+   "camera": "group",
+   "focus": "omana",
+   "place": "painted",
+   "picture": "33-yard",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "omana",
+     "action": "idle",
+     "at": [
+      -0.72,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "look": "muthashi",
+     "action": "think",
+     "at": [
+      0,
+      0,
+      0.1
+     ]
+    },
+    {
+     "look": "monu",
+     "action": "wave",
+     "at": [
+      0.62,
+      0,
+      0.25
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "3",
+     "over": "omana",
+     "from": -1,
+     "color": "plain",
+     "size": 1.0
+    },
+    {
+     "text": "1",
+     "over": "muthashi",
+     "from": -1,
+     "color": "plain",
+     "size": 1.0
+    },
+    {
+     "text": "2",
+     "over": "monu",
+     "from": -1,
+     "color": "plain",
+     "size": 1.0
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.48,
+     5.724
+    ],
+    "look": [
+     0.0,
+     1.48,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "text": "Oh no! Numbers on everyone's heads!"
+  },
+  {
+   "line": 2,
+   "camera": "full",
+   "focus": "shashi",
+   "place": "painted",
+   "picture": "33-bedroom",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "mustache",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "face": "proud"
+    }
+   ],
+   "tags": [
+    {
+     "text": "96",
+     "over": "shashi",
+     "from": -1,
+     "color": "plain",
+     "size": 1.0
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.59,
+     4.906
+    ],
+    "look": [
+     0.0,
+     1.59,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "text": "Shashi knows everything! Except this."
+  },
+  {
+   "line": 2,
+   "at": 0.6,
+   "camera": "full",
+   "focus": "monu",
+   "place": "painted",
+   "picture": "33-well",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "monu",
+     "action": "hold",
+     "at": [
+      0.5,
+      0.0,
+      0.0
+     ],
+     "holding": "coin",
+     "face": "scared",
+     "eyes": [
+      0.8,
+      0
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "2",
+     "over": "monu",
+     "from": -1,
+     "color": "plain",
+     "size": 1.0
+    }
+   ],
+   "view": {
+    "from": [
+     0.15,
+     0.92,
+     4.089
+    ],
+    "look": [
+     0.15,
+     0.92,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "text": "Shashi knows everything! Except this."
+  },
+  {
+   "line": 3,
+   "camera": "medium",
+   "focus": "omana",
+   "place": "painted",
+   "picture": "33-yard",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "omana",
+     "action": "shrug",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "face": "confused"
+    }
+   ],
+   "tags": [
+    {
+     "text": "3",
+     "over": "omana",
+     "from": -1,
+     "color": "plain",
+     "size": 1.0
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.56,
+     4.089
+    ],
+    "look": [
+     0.0,
+     1.56,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "text": "Omana has three. I have ninety-six!"
+  },
+  {
+   "line": 3,
+   "at": 0.45,
+   "camera": "medium",
+   "focus": "shashi",
+   "place": "painted",
+   "picture": "33-yard",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "proud",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "96",
+     "over": "shashi",
+     "from": -1,
+     "color": "plain",
+     "size": 1.0
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.63,
+     4.089
+    ],
+    "look": [
+     0.0,
+     1.63,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "box": "gold",
+   "text": "Omana has three. I have ninety-six!"
+  },
+  {
+   "line": 4,
+   "camera": "group",
+   "focus": "omana",
+   "place": "painted",
+   "picture": "33-yard",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "omana",
+     "action": "point",
+     "at": [
+      0.5,
+      0.0,
+      0.0
+     ],
+     "turn": -0.2,
+     "face": "confused",
+     "eyes": [
+      -0.8,
+      0.2
+     ]
+    },
+    {
+     "look": "shashi",
+     "action": "proud",
+     "at": [
+      -0.45,
+      0.0,
+      0.0
+     ],
+     "turn": 0.2
+    }
+   ],
+   "tags": [
+    {
+     "text": "3",
+     "over": "omana",
+     "from": -1,
+     "color": "plain",
+     "size": 1.0
+    },
+    {
+     "text": "96",
+     "over": "shashi",
+     "from": -1,
+     "color": "plain",
+     "size": 1.0
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.574,
+     5.233
+    ],
+    "look": [
+     0.0,
+     1.574,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "text": "What number is that, brother?"
+  },
+  {
+   "line": 5,
+   "camera": "medium",
+   "focus": "shashi",
+   "place": "painted",
+   "picture": "33-junction",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "mustache",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "face": "proud"
+    }
+   ],
+   "tags": [
+    {
+     "text": "96",
+     "over": "shashi",
+     "from": -1,
+     "color": "plain",
+     "size": 1.0,
+     "until": 2.71
+    },
+    {
+     "text": "97",
+     "over": "shashi",
+     "color": "gold",
+     "size": 1.15,
+     "from": 2.71
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.63,
+     4.089
+    ],
+    "look": [
+     0.0,
+     1.63,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "text": "Marks for greatness! I know it!"
+  },
+  {
+   "line": 6,
+   "camera": "group",
+   "focus": "monu",
+   "place": "painted",
+   "picture": "33-junction",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "monu",
+     "action": "point",
+     "at": [
+      0.5,
+      0,
+      0.3
+     ],
+     "turn": -0.2,
+     "face": "surprised",
+     "eyes": [
+      -0.7,
+      0.9
+     ]
+    },
+    {
+     "look": "shashi",
+     "action": "idle",
+     "at": [
+      -0.35,
+      0.0,
+      0.0
+     ],
+     "face": "happy",
+     "eyes": [
+      0,
+      1
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "2",
+     "over": "monu",
+     "from": -1,
+     "color": "plain",
+     "size": 1.0
+    },
+    {
+     "text": "97",
+     "over": "shashi",
+     "from": -1,
+     "color": "plain",
+     "size": 1.0
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.582,
+     5.07
+    ],
+    "look": [
+     0.0,
+     1.582,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "text": "Brother, the number went up!"
+  },
+  {
+   "line": 6,
+   "at": 0.52,
+   "camera": "close",
+   "focus": "shashi",
+   "place": "painted",
+   "picture": "33-junction",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "idle",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "face": "surprised",
+     "eyes": [
+      0,
+      1
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "97",
+     "over": "shashi",
+     "from": -1,
+     "color": "plain",
+     "size": 0.8
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.83,
+     2.862
+    ],
+    "look": [
+     0.0,
+     1.83,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "text": "Brother, the number went up!"
+  },
+  {
+   "line": 7,
+   "camera": "low",
+   "focus": "shashi",
+   "place": "painted",
+   "picture": "33-junction",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "proud",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "face": "laughing"
+    }
+   ],
+   "tags": [
+    {
+     "text": "97",
+     "over": "shashi",
+     "from": -1,
+     "color": "plain",
+     "size": 1.0,
+     "until": 2.64
+    },
+    {
+     "text": "98",
+     "over": "shashi",
+     "color": "gold",
+     "size": 1.15,
+     "from": 2.64
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.622,
+     4.252
+    ],
+    "look": [
+     0.0,
+     1.622,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "text": "Of course! I once caught a tiger!"
+  },
+  {
+   "line": 7,
+   "at": 0.42,
+   "camera": "full",
+   "focus": "shashi",
+   "place": "painted",
+   "picture": "33-junction",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "cheer",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "face": "proud"
+    }
+   ],
+   "tags": [
+    {
+     "text": "98",
+     "over": "shashi",
+     "from": -1,
+     "color": "plain",
+     "size": 1.0,
+     "until": 1.58
+    },
+    {
+     "text": "98",
+     "over": "shashi",
+     "color": "gold",
+     "size": 1.15,
+     "from": 1.58
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.66,
+     5.56
+    ],
+    "look": [
+     0.0,
+     1.66,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "text": "Of course! I once caught a tiger!"
+  },
+  {
+   "line": 8,
+   "camera": "medium",
+   "focus": "omana",
+   "place": "painted",
+   "picture": "33-junction",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "omana",
+     "action": "pointLaugh",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "3",
+     "over": "omana",
+     "from": -1,
+     "color": "plain",
+     "size": 1.0
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.56,
+     4.089
+    ],
+    "look": [
+     0.0,
+     1.56,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "text": "A tiger? Wasn't it a cat?"
+  },
+  {
+   "line": 8,
+   "at": 0.45,
+   "camera": "full",
+   "focus": "shashi",
+   "place": "painted",
+   "picture": "33-junction",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "shocked",
+     "at": [
+      0.38,
+      0.0,
+      0.0
+     ],
+     "eyes": [
+      -0.8,
+      -0.8
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "98",
+     "over": "shashi",
+     "from": -1,
+     "color": "plain",
+     "size": 1.0
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.55,
+     5.724
+    ],
+    "look": [
+     0.0,
+     1.55,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "props": [
+    {
+     "prop": "cat",
+     "x": -0.48,
+     "z": 0.1,
+     "size": 1.25
+    }
+   ],
+   "text": "A tiger? Wasn't it a cat?"
+  },
+  {
+   "line": 9,
+   "camera": "full",
+   "focus": "shashi",
+   "place": "painted",
+   "picture": "32-teashop",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "cheer",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "face": "laughing"
+    }
+   ],
+   "tags": [
+    {
+     "text": "98",
+     "over": "shashi",
+     "from": -1,
+     "color": "plain",
+     "size": 1.0
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.66,
+     5.56
+    ],
+    "look": [
+     0.0,
+     1.66,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "text": "I have flown a plane too!"
+  },
+  {
+   "line": 9,
+   "at": 0.5,
+   "camera": "medium",
+   "focus": "shashi",
+   "place": "painted",
+   "picture": "32-teashop",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "proud",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "98",
+     "over": "shashi",
+     "from": -1,
+     "color": "plain",
+     "size": 1.0,
+     "until": 0.88
+    },
+    {
+     "text": "99",
+     "over": "shashi",
+     "color": "gold",
+     "size": 1.15,
+     "from": 0.88
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.63,
+     4.089
+    ],
+    "look": [
+     0.0,
+     1.63,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "text": "I have flown a plane too!"
+  },
+  {
+   "line": 10,
+   "camera": "medium",
+   "focus": "muthashi",
+   "place": "painted",
+   "picture": "32-teashop",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "muthashi",
+     "action": "idle",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "face": "calm"
+    }
+   ],
+   "tags": [
+    {
+     "text": "1",
+     "over": "muthashi",
+     "from": -1,
+     "color": "plain",
+     "size": 1.0
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.428,
+     3.925
+    ],
+    "look": [
+     0.0,
+     1.428,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "text": "I have only one. Did you pay for the tea, son?"
+  },
+  {
+   "line": 10,
+   "at": 0.5,
+   "camera": "group",
+   "focus": "muthashi",
+   "place": "painted",
+   "picture": "32-teashop",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "muthashi",
+     "action": "point",
+     "at": [
+      0.48,
+      0.0,
+      0.0
+     ],
+     "turn": -0.2,
+     "face": "calm",
+     "eyes": [
+      -0.8,
+      0.2
+     ]
+    },
+    {
+     "look": "shashi",
+     "action": "sip",
+     "at": [
+      -0.42,
+      0.0,
+      0.0
+     ],
+     "holding": "tea",
+     "turn": 0.2,
+     "face": "surprised"
+    }
+   ],
+   "tags": [
+    {
+     "text": "1",
+     "over": "muthashi",
+     "from": -1,
+     "color": "plain",
+     "size": 1.0
+    },
+    {
+     "text": "99",
+     "over": "shashi",
+     "from": -1,
+     "color": "plain",
+     "size": 1.0
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.582,
+     5.07
+    ],
+    "look": [
+     0.0,
+     1.582,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "text": "I have only one. Did you pay for the tea, son?"
+  },
+  {
+   "line": 11,
+   "camera": "close",
+   "focus": "shashi",
+   "place": "painted",
+   "picture": "32-teashop",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "idle",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "face": "scared",
+     "eyes": [
+      0.9,
+      0.1
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "99",
+     "over": "shashi",
+     "from": -1,
+     "color": "plain",
+     "size": 0.8,
+     "until": 1.61
+    },
+    {
+     "text": "100",
+     "over": "shashi",
+     "color": "gold",
+     "size": 0.92,
+     "from": 1.61
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.83,
+     3.107
+    ],
+    "look": [
+     0.0,
+     1.83,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "text": "Of course! Paid it long ago!"
+  },
+  {
+   "line": 12,
+   "camera": "low",
+   "focus": "shashi",
+   "place": "painted",
+   "picture": "33-junction",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "cheer",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "face": "laughing"
+    }
+   ],
+   "tags": [
+    {
+     "text": "100",
+     "over": "shashi",
+     "from": -1,
+     "color": "gold",
+     "size": 1.0
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.698,
+     5.397
+    ],
+    "look": [
+     0.0,
+     1.698,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "box": "gold",
+   "text": "A hundred! Garland! Crackers! Party!"
+  },
+  {
+   "line": 12,
+   "at": 0.3,
+   "camera": "group",
+   "focus": "shashi",
+   "place": "painted",
+   "picture": "33-junction",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "mla",
+     "action": "cheer",
+     "at": [
+      -0.72,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "look": "shashi",
+     "action": "proud",
+     "at": [
+      0.1,
+      0,
+      0.1
+     ],
+     "onHead": "garlandWide"
+    },
+    {
+     "look": "omana",
+     "action": "cheer",
+     "at": [
+      0.88,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "4821",
+     "over": "mla",
+     "from": -1,
+     "color": "plain",
+     "size": 1.0
+    },
+    {
+     "text": "100",
+     "over": "shashi",
+     "from": -1,
+     "color": "gold",
+     "size": 1.0
+    },
+    {
+     "text": "3",
+     "over": "omana",
+     "from": -1,
+     "color": "plain",
+     "size": 1.0
+    }
+   ],
+   "view": {
+    "from": [
+     0.06,
+     1.656,
+     6.378
+    ],
+    "look": [
+     0.06,
+     1.656,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "text": "A hundred! Garland! Crackers! Party!"
+  },
+  {
+   "line": 12,
+   "at": 0.62,
+   "camera": "wide",
+   "focus": "shashi",
+   "place": "painted",
+   "picture": "33-junction",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "mla",
+     "action": "dance",
+     "at": [
+      -0.85,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "look": "shashi",
+     "action": "dance",
+     "at": [
+      0,
+      0,
+      0.1
+     ],
+     "onHead": "garlandWide"
+    },
+    {
+     "look": "omana",
+     "action": "cheer",
+     "at": [
+      0.85,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "look": "monu",
+     "action": "think",
+     "at": [
+      0.42,
+      0,
+      0.6
+     ],
+     "face": "confused"
+    }
+   ],
+   "tags": [
+    {
+     "text": "4821",
+     "over": "mla",
+     "from": -1,
+     "color": "plain",
+     "size": 1.0
+    },
+    {
+     "text": "100",
+     "over": "shashi",
+     "from": -1,
+     "color": "gold",
+     "size": 1.0
+    },
+    {
+     "text": "3",
+     "over": "omana",
+     "from": -1,
+     "color": "plain",
+     "size": 1.0
+    },
+    {
+     "text": "2",
+     "over": "monu",
+     "from": -1,
+     "color": "plain",
+     "size": 1.0
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.644,
+     6.705
+    ],
+    "look": [
+     0.0,
+     1.644,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "props": [
+    {
+     "prop": "puff",
+     "x": -0.75,
+     "y": 2.2,
+     "z": -0.5,
+     "text": "0.05",
+     "size": 0.45
+    },
+    {
+     "prop": "puff",
+     "x": 0.75,
+     "y": 2.25,
+     "z": -0.5,
+     "text": "0.3",
+     "size": 0.45
+    },
+    {
+     "prop": "puff",
+     "x": -0.35,
+     "y": 2.3,
+     "z": -0.5,
+     "text": "0.6",
+     "size": 0.45
+    }
+   ],
+   "text": "A hundred! Garland! Crackers! Party!"
+  },
+  {
+   "line": 13,
+   "camera": "close",
+   "focus": "monu",
+   "place": "painted",
+   "picture": "33-junction",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "monu",
+     "action": "shoutUp",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "face": "angry"
+    }
+   ],
+   "tags": [
+    {
+     "text": "2",
+     "over": "monu",
+     "from": -1,
+     "color": "plain",
+     "size": 0.7
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     0.92,
+     2.453
+    ],
+    "look": [
+     0.0,
+     0.92,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "box": "surprise",
+   "text": "Stop! These are not marks!"
+  },
+  {
+   "line": 13,
+   "at": 0.45,
+   "camera": "group",
+   "focus": "shashi",
+   "place": "painted",
+   "picture": "33-junction",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "mla",
+     "action": "idle",
+     "at": [
+      -0.75,
+      0.0,
+      0.0
+     ],
+     "face": "confused"
+    },
+    {
+     "look": "shashi",
+     "action": "idle",
+     "at": [
+      0,
+      0,
+      0.1
+     ],
+     "onHead": "garlandWide",
+     "face": "confused"
+    },
+    {
+     "look": "omana",
+     "action": "think",
+     "at": [
+      0.85,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "4821",
+     "over": "mla",
+     "from": -1,
+     "color": "plain",
+     "size": 1.0
+    },
+    {
+     "text": "100",
+     "over": "shashi",
+     "from": -1,
+     "color": "gold",
+     "size": 1.0
+    },
+    {
+     "text": "3",
+     "over": "omana",
+     "from": -1,
+     "color": "plain",
+     "size": 1.0
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.656,
+     6.378
+    ],
+    "look": [
+     0.0,
+     1.656,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "text": "Stop! These are not marks!"
+  },
+  {
+   "line": 14,
+   "camera": "medium",
+   "focus": "monu",
+   "place": "painted",
+   "picture": "33-junction",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "monu",
+     "action": "point",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "face": "serious"
+    }
+   ],
+   "tags": [
+    {
+     "text": "2",
+     "over": "monu",
+     "from": -1,
+     "color": "zero",
+     "size": 0.75
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     0.886,
+     2.78
+    ],
+    "look": [
+     0.0,
+     0.886,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "text": "It counts the lies you told!"
+  },
+  {
+   "line": 14,
+   "at": 0.48,
+   "camera": "close",
+   "focus": "shashi",
+   "place": "painted",
+   "picture": "33-junction",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "idle",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "onHead": "garlandWide",
+     "face": "shocked"
+    }
+   ],
+   "tags": [
+    {
+     "text": "100",
+     "over": "shashi",
+     "from": -1,
+     "color": "zero",
+     "size": 0.85
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.83,
+     3.026
+    ],
+    "look": [
+     0.0,
+     1.83,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "box": "danger",
+   "text": "It counts the lies you told!"
+  },
+  {
+   "line": 14,
+   "at": "end",
+   "after": -0.1,
+   "camera": "group",
+   "focus": "omana",
+   "place": "painted",
+   "picture": "33-junction",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "omana",
+     "action": "shocked",
+     "at": [
+      -0.78,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "look": "shashi",
+     "action": "shocked",
+     "at": [
+      0,
+      0,
+      0.1
+     ],
+     "onHead": "garlandWide"
+    },
+    {
+     "look": "muthashi",
+     "action": "laugh",
+     "at": [
+      0.78,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "3",
+     "over": "omana",
+     "from": -1,
+     "color": "zero",
+     "size": 1.0
+    },
+    {
+     "text": "100",
+     "over": "shashi",
+     "from": -1,
+     "color": "zero",
+     "size": 1.0
+    },
+    {
+     "text": "1",
+     "over": "muthashi",
+     "from": -1,
+     "color": "zero",
+     "size": 1.0
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.602,
+     6.215
+    ],
+    "look": [
+     0.0,
+     1.602,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "text": "It counts the lies you told!"
+  },
+  {
+   "line": 15,
+   "camera": "medium",
+   "focus": "shashi",
+   "place": "painted",
+   "picture": "33-junction",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "scold",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "onHead": "garlandWide",
+     "face": "angry"
+    }
+   ],
+   "tags": [
+    {
+     "text": "100",
+     "over": "shashi",
+     "from": -1,
+     "color": "zero",
+     "size": 1.0,
+     "until": 2.25
+    },
+    {
+     "text": "101",
+     "over": "shashi",
+     "color": "zero",
+     "size": 1.15,
+     "from": 2.25
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.63,
+     4.089
+    ],
+    "look": [
+     0.0,
+     1.63,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "text": "I never tell lies!"
+  },
+  {
+   "line": 16,
+   "camera": "group",
+   "focus": "monu",
+   "place": "painted",
+   "picture": "33-yard",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "monu",
+     "action": "point",
+     "at": [
+      0.45,
+      0,
+      0.2
+     ],
+     "turn": -0.2,
+     "face": "happy",
+     "eyes": [
+      -0.8,
+      0.5
+     ]
+    },
+    {
+     "look": "muthashi",
+     "action": "idle",
+     "at": [
+      -0.35,
+      0.0,
+      0.0
+     ],
+     "face": "calm"
+    }
+   ],
+   "tags": [
+    {
+     "text": "2",
+     "over": "monu",
+     "from": -1,
+     "color": "zero",
+     "size": 1.0
+    },
+    {
+     "text": "1",
+     "over": "muthashi",
+     "from": -1,
+     "color": "zero",
+     "size": 1.0
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.388,
+     4.743
+    ],
+    "look": [
+     0.0,
+     1.388,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "text": "Grandma, what was your one lie?"
+  },
+  {
+   "line": 16,
+   "at": 0.5,
+   "camera": "close",
+   "focus": "muthashi",
+   "place": "painted",
+   "picture": "33-yard",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "muthashi",
+     "action": "think",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "face": "calm",
+     "eyes": [
+      0.6,
+      0.5
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "1",
+     "over": "muthashi",
+     "from": -1,
+     "color": "zero",
+     "size": 0.8
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.62,
+     2.862
+    ],
+    "look": [
+     0.0,
+     1.62,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "text": "Grandma, what was your one lie?"
+  },
+  {
+   "line": 17,
+   "camera": "medium",
+   "focus": "shashi",
+   "place": "painted",
+   "picture": "33-yard",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "mustache",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "face": "proud"
+    }
+   ],
+   "tags": [
+    {
+     "text": "101",
+     "over": "shashi",
+     "from": -1,
+     "color": "zero",
+     "size": 1.0
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.63,
+     4.089
+    ],
+    "look": [
+     0.0,
+     1.63,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "text": "I said Shashi is handsome!"
+  },
+  {
+   "line": 17,
+   "at": 0.48,
+   "camera": "medium",
+   "focus": "muthashi",
+   "place": "painted",
+   "picture": "33-yard",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "muthashi",
+     "action": "whisper",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "face": "laughing"
+    }
+   ],
+   "tags": [
+    {
+     "text": "1",
+     "over": "muthashi",
+     "from": -1,
+     "color": "zero",
+     "size": 1.0
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.428,
+     3.925
+    ],
+    "look": [
+     0.0,
+     1.428,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "text": "I said Shashi is handsome!"
+  },
+  {
+   "line": 17,
+   "at": "end",
+   "after": -0.1,
+   "camera": "group",
+   "focus": "shashi",
+   "place": "painted",
+   "picture": "33-yard",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "omana",
+     "action": "laugh",
+     "at": [
+      -0.85,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "look": "shashi",
+     "action": "sad",
+     "at": [
+      0,
+      0,
+      0.1
+     ]
+    },
+    {
+     "look": "monu",
+     "action": "laugh",
+     "at": [
+      0.45,
+      0,
+      0.45
+     ]
+    },
+    {
+     "look": "muthashi",
+     "action": "laugh",
+     "at": [
+      0.95,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "3",
+     "over": "omana",
+     "from": -1,
+     "color": "zero",
+     "size": 1.0
+    },
+    {
+     "text": "101",
+     "over": "shashi",
+     "from": -1,
+     "color": "zero",
+     "size": 1.0
+    },
+    {
+     "text": "2",
+     "over": "monu",
+     "from": -1,
+     "color": "zero",
+     "size": 1.0
+    },
+    {
+     "text": "1",
+     "over": "muthashi",
+     "from": -1,
+     "color": "zero",
+     "size": 1.0
+    }
+   ],
+   "view": {
+    "from": [
+     0.05,
+     1.596,
+     6.378
+    ],
+    "look": [
+     0.05,
+     1.596,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "box": "sad",
+   "text": "I said Shashi is handsome!"
+  },
+  {
+   "line": 18,
+   "camera": "close",
+   "focus": "monu",
+   "place": "painted",
+   "picture": "33-yard",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "monu",
+     "action": "shocked",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "2",
+     "over": "monu",
+     "from": -1,
+     "color": "zero",
+     "size": 0.7
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     0.92,
+     2.453
+    ],
+    "look": [
+     0.0,
+     0.92,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "box": "danger",
+   "text": "Oh no! The number is falling by itself!"
+  },
+  {
+   "line": 18,
+   "at": 0.4,
+   "camera": "medium",
+   "focus": "shashi",
+   "place": "painted",
+   "picture": "33-yard",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "headache",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "face": "scared",
+     "eyes": [
+      0,
+      1
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "101",
+     "over": "shashi",
+     "from": -1,
+     "color": "zero",
+     "size": 1.0,
+     "until": 0.3
+    },
+    {
+     "text": "100",
+     "over": "shashi",
+     "color": "zero",
+     "size": 1.15,
+     "from": 0.3
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.705,
+     4.089
+    ],
+    "look": [
+     0.0,
+     1.705,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "text": "Oh no! The number is falling by itself!"
+  },
+  {
+   "line": 19,
+   "camera": "close",
+   "focus": "omana",
+   "place": "painted",
+   "picture": "33-yard",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "omana",
+     "action": "whisper",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "face": "scared"
+    }
+   ],
+   "tags": [
+    {
+     "text": "3",
+     "over": "omana",
+     "from": -1,
+     "color": "zero",
+     "size": 0.8
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.76,
+     3.026
+    ],
+    "look": [
+     0.0,
+     1.76,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "text": "What happens at zero?"
+  },
+  {
+   "line": 19,
+   "at": 0.58,
+   "camera": "close",
+   "focus": "shashi",
+   "place": "painted",
+   "picture": "33-yard",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "shiver",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "face": "scared",
+     "eyes": [
+      0,
+      1
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "100",
+     "over": "shashi",
+     "from": -1,
+     "color": "zero",
+     "size": 0.85
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.83,
+     3.026
+    ],
+    "look": [
+     0.0,
+     1.83,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "text": "What happens at zero?"
+  },
+  {
+   "line": 20,
+   "camera": "wide",
+   "place": "painted",
+   "picture": "33-well",
+   "time": "morning",
+   "cast": [],
+   "view": {
+    "from": [
+     -0.3,
+     1.5,
+     6.2
+    ],
+    "look": [
+     -0.3,
+     1.75,
+     0
+    ],
+    "fov": 34,
+    "push": 0.3
+   },
+   "text": "What happens next? Stay tuned!"
+  },
+  {
+   "line": 20,
+   "at": 0.5,
+   "camera": "medium",
+   "focus": "monu",
+   "place": "painted",
+   "picture": "33-well",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "monu",
+     "action": "hold",
+     "at": [
+      0.25,
+      0.0,
+      0.0
+     ],
+     "holding": "brokenKite",
+     "face": "sad",
+     "eyes": [
+      -0.8,
+      0.1
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "2",
+     "over": "monu",
+     "from": -1,
+     "color": "zero",
+     "size": 0.75
+    }
+   ],
+   "view": {
+    "from": [
+     0.1,
+     0.92,
+     3.843
+    ],
+    "look": [
+     0.1,
+     0.92,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "text": "What happens next? Stay tuned!"
+  },
+  {
+   "line": 21,
+   "camera": "full",
+   "focus": "shashi",
+   "place": "painted",
+   "picture": "33-junction",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "headache",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "face": "scared",
+     "eyes": [
+      0,
+      1
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "100",
+     "over": "shashi",
+     "from": -1,
+     "color": "zero",
+     "size": 1.0
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.644,
+     5.07
+    ],
+    "look": [
+     0.0,
+     1.644,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "text": "Don't want to miss it? Comment NEXT and subscribe!"
+  },
+  {
+   "line": 21,
+   "at": 0.3,
+   "camera": "medium",
+   "focus": "shashi",
+   "place": "painted",
+   "picture": "33-junction",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "point",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "face": "scared"
+    }
+   ],
+   "tags": [
+    {
+     "text": "100",
+     "over": "shashi",
+     "from": -1,
+     "color": "zero",
+     "size": 1.0
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.63,
+     4.089
+    ],
+    "look": [
+     0.0,
+     1.63,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "burst": {
+    "text": "NEXT",
+    "x": 0.5,
+    "y": 0.76,
+    "from": 0.05
+   },
+   "text": "Don't want to miss it? Comment NEXT and subscribe!"
+  },
+  {
+   "line": 21,
+   "at": 0.68,
+   "camera": "group",
+   "focus": "omana",
+   "place": "painted",
+   "picture": "33-junction",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "omana",
+     "action": "wave",
+     "at": [
+      -0.75,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "look": "shashi",
+     "action": "beg",
+     "at": [
+      0,
+      0,
+      0.1
+     ],
+     "face": "scared"
+    },
+    {
+     "look": "monu",
+     "action": "wave",
+     "at": [
+      0.55,
+      0,
+      0.3
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "3",
+     "over": "omana",
+     "from": -1,
+     "color": "zero",
+     "size": 1.0
+    },
+    {
+     "text": "100",
+     "over": "shashi",
+     "from": -1,
+     "color": "zero",
+     "size": 1.0
+    },
+    {
+     "text": "2",
+     "over": "monu",
+     "from": -1,
+     "color": "zero",
+     "size": 1.0
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.534,
+     6.051
+    ],
+    "look": [
+     0.0,
+     1.534,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "burst": {
+    "text": "SUBSCRIBE",
+    "x": 0.5,
+    "y": 0.84,
+    "from": 0.05,
+    "wide": true
+   },
+   "text": "Don't want to miss it? Comment NEXT and subscribe!"
+  }
+ ]
+}

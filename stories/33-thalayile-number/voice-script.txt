@@ -1,0 +1,83 @@
+Speaker 1
+Style: gruff, loud, shocked, just woke up, big opening
+Text: <gasp> അയ്യോ! എല്ലാവരുടെയും തലയിൽ നമ്പർ!
+
+Speaker 1
+Style: warm, happy, excited storyteller, playful, teasing, as if sharing a secret
+Text: ശശിക്ക് എല്ലാം അറിയാം! <short pause> ഇതൊഴികെ.
+
+Speaker 1
+Style: gruff, loud, reading slowly, then bursting with pride
+Text: ഓമനയ്ക്ക് മൂന്ന്. <short pause> എനിക്ക് തൊണ്ണൂറ്റാറ്!
+
+Speaker 2
+Style: natural pitch, fast, curious and doubtful
+Text: അതെന്ത് നമ്പറാ ചേട്ടാ?
+
+Speaker 1
+Style: gruff, loud, very sure of himself, showing off
+Text: മഹത്വത്തിന്റെ മാർക്ക്! എനിക്കറിയാം!
+
+Speaker 2
+Style: high-pitched, squeaky, amazed, pointing
+Text: ചേട്ടാ, നമ്പർ കൂടി!
+
+Speaker 1
+Style: gruff, loud, boasting, chest out
+Text: പിന്നല്ലാതെ! ഞാൻ പുലിയെ പിടിച്ചതാ!
+
+Speaker 2
+Style: natural pitch, fast, teasing, not believing him
+Text: പുലിയോ? അത് പൂച്ചയല്ലേ?
+
+Speaker 1
+Style: gruff, loud, boasting even bigger, dreamy
+Text: വിമാനവും ഓടിച്ചിട്ടുണ്ട്!
+
+Speaker 2
+Style: shaky, slow, old and sweet, gentle and innocent, then a sly little question
+Text: എനിക്ക് ഒന്നേയുള്ളൂ. <short pause> ചായക്കാശ് കൊടുത്തോ മോനേ?
+
+Speaker 1
+Style: gruff, loud, too quick, guilty but pretending
+Text: പിന്നേ! എപ്പോഴേ കൊടുത്തു!
+
+Speaker 1
+Style: warm, happy, excited storyteller, shouting like a festival announcer, louder with each word
+Text: നൂറ്! <short pause> മാല! പടക്കം! ആഘോഷം!
+
+Speaker 2
+Style: high-pitched, squeaky, shouting to stop everybody, urgent
+Text: നിർത്ത്! ഇത് മാർക്കല്ല!
+
+Speaker 2
+Style: high-pitched, squeaky, slow and clear, revealing a big secret
+Text: പറഞ്ഞ കള്ളത്തിന്റെ എണ്ണമാ!
+
+Speaker 1
+Style: gruff, loud, deeply offended, shouting
+Text: ഞാൻ കള്ളം പറയാറേയില്ല!
+
+Speaker 2
+Style: high-pitched, squeaky, curious, giggling
+Text: മുത്തശ്ശീ, ആ ഒരു കള്ളം ഏതാ?
+
+Speaker 2
+Style: shaky, slow, old and sweet, calm and honest, with a small naughty laugh
+Text: ശശി സുന്ദരനാണെന്ന് പറഞ്ഞതാ!
+
+Speaker 2
+Style: high-pitched, squeaky, suddenly scared, fast
+Text: അയ്യോ! നമ്പർ താനേ കുറയുന്നു!
+
+Speaker 2
+Style: natural pitch, fast, whispering, frightened, slow
+Text: പൂജ്യമായാൽ എന്താകും?
+
+Speaker 1
+Style: warm, happy, excited storyteller, curious, teasing, pulling the listener closer
+Text: അടുത്തത് എന്താകും? <short pause> കാത്തിരിക്കൂ!
+
+Speaker 1
+Style: warm, happy, excited storyteller, friendly and quick, smiling invitation
+Text: മിസ്സാകാതിരിക്കാൻ നെക്സ്റ്റ് എന്ന് കമന്റ് ചെയ്യൂ, സബ്സ്ക്രൈബ് ചെയ്യൂ!

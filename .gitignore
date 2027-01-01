@@ -16,8 +16,16 @@
 /stories/32-daa-ethi/*.srt
 /stories/32-daa-ethi/*.wav
 /stories/32-daa-ethi/cover.jpg
+!/stories/33-thalayile-number/
+/stories/33-thalayile-number/sound/
+/stories/33-thalayile-number/paintings/
+/stories/33-thalayile-number/*.mp4
+/stories/33-thalayile-number/*.srt
+/stories/33-thalayile-number/*.wav
+/stories/33-thalayile-number/cover.jpg
 /public/places/[0-9]*
 !/public/places/32-*
+!/public/places/33-*
 
 # Downloaded by setup
 node_modules/

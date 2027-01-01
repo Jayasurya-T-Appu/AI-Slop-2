@@ -1,0 +1,70 @@
+{
+ "style": "cartoon",
+ "finish": "painted",
+ "titleStyle": "page",
+ "title": [
+  "തലയിലെ",
+  "നമ്പർ!"
+ ],
+ "shot": {
+  "camera": "wide",
+  "focus": "shashi",
+  "place": "painted",
+  "picture": "33-junction",
+  "time": "morning",
+  "view": {
+   "from": [
+    0,
+    1.75,
+    5.7
+   ],
+   "look": [
+    0,
+    2.15,
+    0
+   ],
+   "fov": 34
+  },
+  "cast": [
+   {
+    "look": "shashi",
+    "action": "shocked",
+    "face": "shocked",
+    "eyes": [
+     0,
+     0.9
+    ],
+    "at": [
+     -0.25,
+     0,
+     0
+    ]
+   },
+   {
+    "look": "monu",
+    "action": "pointLaugh",
+    "at": [
+     0.55,
+     0,
+     0.35
+    ]
+   }
+  ],
+  "tags": [
+   {
+    "text": "101",
+    "over": "shashi",
+    "from": -1,
+    "color": "gold",
+    "size": 1.25
+   },
+   {
+    "text": "2",
+    "over": "monu",
+    "from": -1,
+    "size": 0.9
+   }
+  ]
+ },
+ "paint": ""
+}

@@ -66,6 +66,17 @@ const tea = () =>
   merge([tube([0.034, 0.027, 0.1], "#c98246", [0, 0, 0]), tube([0.036, 0.034, 0.022], "#f4e3c8", [0, 0.055, 0]), tube([0.029, 0.03, 0.012], "#e9f3f6", [0, -0.052, 0])]);
 const money = () =>
   merge([0, 1, 2].map((i) => box([0.15, 0.07, 0.003], i % 2 ? "#e8a0c0" : "#9fc6a0", [0, 0.02 + i * 0.012, i * 0.004], [0, 0, i * 0.16 - 0.16], 0)));
+const coin = () => merge([tube([0.055, 0.055, 0.014], "#ffd23c", [0, 0.07, 0], [Math.PI / 2, 0, 0]), tube([0.038, 0.038, 0.02], "#f0a91e", [0, 0.07, 0], [Math.PI / 2, 0, 0])]);
+/** A paper kite that hangs from the hand by its stick, with a broken corner and a tail of bows */
+const brokenKite = () =>
+  merge([
+    box([0.34, 0.34, 0.008], "#e8483c", [0, -0.2, 0], [0, 0, Math.PI / 4], 0),
+    box([0.17, 0.17, 0.012], "#ffd23c", [0, -0.08, 0], [0, 0, Math.PI / 4], 0),
+    box([0.15, 0.1, 0.012], "#3f8fd6", [0.15, -0.27, 0.015], [0.5, 0.5, 0.5], 0),
+    box([0.014, 0.5, 0.014], "#9a6a3a", [0, -0.2, 0.01], undefined, 0),
+    box([0.008, 0.26, 0.006], "#6a4a2a", [0, -0.56, 0], undefined, 0),
+    ...[0, 1, 2].map((i) => box([0.09, 0.035, 0.008], i % 2 ? "#ffd23c" : "#3f8fd6", [(i % 2 ? 1 : -1) * 0.025, -0.5 - i * 0.07, 0], [0, 0, i % 2 ? 0.5 : -0.5], 0)),
+  ]);
 const popcorn = () =>
   merge([
     tube([0.075, 0.055, 0.16], "#e2453a", [0, 0.02, 0]),
@@ -574,11 +585,20 @@ export const TOON_HELD = {
       <Made make={garland} />
     </group>
   ),
+  /** For `onHead` of somebody with a belly, such as Shashi: it lies in front of the shirt */
+  garlandWide: (
+    <group position={[0, -0.48, 0.02]} scale={[1.2, 1, 1.75]}>
+      <Made make={garland} />
+    </group>
+  ),
   /** The same garland in a hand: the hand holds the top of it */
   garlandInHand: <Made make={garland} />,
   phone: <Made make={phone} />,
   tea: <Made make={tea} />,
   money: <Made make={money} />,
+  coin: <Made make={coin} />,
+  /** Hangs down from the hand */
+  brokenKite: <Made make={brokenKite} />,
   parcel: <Made make={parcel} />,
   popcorn: <Made make={popcorn} />,
   /** A loudspeaker that somebody took off, for "carry" */
@@ -633,7 +653,7 @@ export const TOON_HELD = {
   ),
 } satisfies Record<string, ReactNode>;
 /** These stay upright, whatever the hand does */
-export const UPRIGHT: string[] = ["garlandInHand", "palmUmbrella", "emptyPurse", "marks", "popcorn", "pappadam", "tea", "glassBlue", "glassGreen", "glassPink", "glassPlain", "mixGlass"];
+export const UPRIGHT: string[] = ["garlandInHand", "coin", "brokenKite", "palmUmbrella", "emptyPurse", "marks", "popcorn", "pappadam", "tea", "glassBlue", "glassGreen", "glassPink", "glassPlain", "mixGlass"];
 export type ToonHeldName = keyof typeof TOON_HELD;
 
 const JACKFRUITS = Array.from({ length: 9 }, (_, i) => ({

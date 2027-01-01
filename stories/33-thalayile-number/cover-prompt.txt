@@ -1,0 +1,11 @@
+Attach cover-reference.png to this prompt.
+
+PROMPT
+Use the attached picture as the exact character reference. Keep the same two characters: the man with the round head, short black hair, thick black mustache, big belly, red checked shirt and folded white mundu with a gold border, and the small boy with the blue dotted T-shirt and red shorts. Same faces, same brown skin, same cartoon style with thin brown outlines. Do not make them realistic.
+
+A vertical 9:16 cover picture in a Kerala village junction under a huge banyan tree, soft watercolour background with paper grain. The man is large in front, hands on his cheeks, mouth wide open in shock, eyes looking up at a big glowing golden speech tag that floats just above his head with the number 101. Beside him the small boy points at him and laughs; a small yellow tag above the boy shows the number 2. Strong clear colours, bright light from above, very funny mood, easy to read as a small thumbnail.
+
+Keep the upper third calm and empty for a title. Exactly two people. The only writing is the numbers 101 and 2. No other text, no logo, no border.
+
+TITLE, added by hand afterwards (image AIs misspell Malayalam)
+തലയിലെ നമ്പർ!

@@ -126,8 +126,8 @@ export type ToonShot = {
   words?: SoundWordPlan[];
   /** Fingers whose owner is not in the picture, with the skin of the person `of` */
   fingers?: (LooseFinger & { of: PersonName })[];
-  /** Prices in the air. `over` puts one above the head of somebody, moved by x, y, z. `from` is in seconds: below 0 it was there before the shot. */
-  tags?: { text: string; over?: PersonName; x?: number; y?: number; z?: number; from?: number; color?: TagColor; size?: number }[];
+  /** Prices in the air. `over` puts one above the head of somebody, moved by x, y, z. `from` is in seconds: below 0 it was there before the shot. It is gone at `until`, so that another number can take its place. */
+  tags?: { text: string; over?: PersonName; x?: number; y?: number; z?: number; from?: number; until?: number; color?: TagColor; size?: number }[];
   /** The same person many times. They pop up one after another, `gap` seconds apart. With `drift` they fly around their places. */
   copies?: { look: PersonName; action: ToonActionName; face?: ToonFace; at: V3[]; from?: number; gap?: number; drift?: number; size?: number; turn?: number }[];
   time: ToonTime;
@@ -480,7 +480,8 @@ export const ToonPicture = ({
         {(shot.fingers ?? []).map(({ of, path, thick, ...plan }, i) => (
           <Finger key={i} points={path.map((p) => new Vector3(...p))} long={fingerAt(plan, t)} thick={thick} skin={PEOPLE[of].face.skin} />
         ))}
-        {(shot.tags ?? []).map(({ text, over, x = 0, y = 0, z = 0, from = 0.25, color, size }, i) => {
+        {(shot.tags ?? []).map(({ text, over, x = 0, y = 0, z = 0, from = 0.25, until = Infinity, color, size }, i) => {
+          if (t >= until) return null;
           const owner = people.find((p) => p.look === over);
           const base: V3 = owner ? [owner.at[0], owner.at[1] + heightOf(owner.look) + 0.07, owner.at[2]] : [0, 0, 0];
           return <PriceTag key={i} text={text} color={color} size={size} position={[base[0] + x, base[1] + y, base[2] + z]} eye={camera.position} t={t - from} now={now} />;
