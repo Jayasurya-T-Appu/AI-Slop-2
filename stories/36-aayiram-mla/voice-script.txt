@@ -1,0 +1,119 @@
+VOICE SETUP (do not paste this part as dialogue)
+Tool: Google AI Studio, Gemini 3.8 Flash TTS
+Speaker 1: Enzo (low pitch, crisp and eager)
+Speaker 2: Cleo (medium-high pitch, warm and engaging)
+Filler words: off
+
+CHARACTERS
+Narrator: Speaker 1, warm, happy, excited storyteller
+Shashi: Speaker 1, raspy, nasal, cocky village loudmouth, swaggering
+Omana (curious friend): Speaker 2, natural pitch, fast
+Monu (child): Speaker 2, high-pitched, squeaky
+Muthashi (grandmother): Speaker 2, shaky, slow, old and sweet
+MLA: Speaker 1, very deep, booming, slow, pompous
+
+SCRIPT (paste from here)
+
+Omana - Speaker 2
+Style: natural pitch, fast, panicking, loud, a big opening
+Text: അയ്യോ! <short pause> നാട് നിറയെ എം.എൽ.എ!
+
+MLA - Speaker 1
+Style: very deep, booming, slow, pompous, grand promises to a crowd, prouder each time
+Text: റോഡ് നാളെ! <short pause> പാലം നാളെ! <short pause> എല്ലായിടത്തും ഞാനുണ്ട്!
+
+Omana - Speaker 2
+Style: natural pitch, fast, shocked, pointing, understanding it
+Text: അതും സത്യമായി! <short pause> ദേ, എല്ലായിടത്തും എം.എൽ.എ!
+
+Muthashi - Speaker 2
+Style: shaky, slow, old and sweet, gentle but serious, a quiet question
+Text: മോനൂ, സത്യം പറ. <short pause> നീ എന്താ ചെയ്തത്?
+
+Monu - Speaker 2
+Style: high-pitched, squeaky, guilty, confessing, then suddenly brave
+Text: എല്ലാവരുടെയും കള്ളം സത്യമാകണേ എന്ന് <short pause> കിണറ്റിൽ കാശിട്ട് ഞാൻ ആഗ്രഹിച്ചു! <short pause> ഞാൻ തന്നെ നിർത്താം!
+
+Shashi - Speaker 1
+Style: raspy, nasal, cocky village loudmouth, swaggering, kind, protective
+Text: ഒറ്റയ്ക്ക് പോകണ്ട മോനേ, <short pause> ഞാനും വരാം!
+
+Omana - Speaker 2
+Style: natural pitch, fast, busy, out of breath, holding back a crowd
+Text: നിങ്ങൾ പോ! <short pause> ഞങ്ങൾ ഇവരെ നോക്കാം!
+
+Narrator - Speaker 1
+Style: warm, happy, excited storyteller, quiet and tense, then sudden fear
+Text: കിണറ്റിനരികിൽ അവർ രണ്ടുപേർ മാത്രം. <short pause> അയ്യോ, മോനുവിന്റെ കാൽ വഴുതി!
+
+Shashi - Speaker 1
+Style: raspy, nasal, cocky village loudmouth, swaggering, screaming for help, real fear
+Text: മോനു കിണറ്റിൽ വീണു! <short pause> ഓടിവരൂ!
+
+Omana - Speaker 2
+Style: natural pitch, fast, laughing, not believing him
+Text: പുലി, വിമാനം, ഇരട്ട സഹോദരൻ! <short pause> ഇനി കിണറോ? പോ ചേട്ടാ!
+
+Shashi - Speaker 1
+Style: raspy, nasal, cocky village loudmouth, swaggering, desperate, begging, voice breaking
+Text: സത്യമാ! <short pause> ഇത്തവണ സത്യമാ!
+
+Narrator - Speaker 1
+Style: warm, happy, excited storyteller, very quiet, serious, sad
+Text: എന്നും കള്ളം പറഞ്ഞവൻ സത്യം പറഞ്ഞു. <short pause> ആരും വിശ്വസിച്ചില്ല!
+
+Monu - Speaker 2
+Style: high-pitched, squeaky, very small child, crying softly, far away, calling from deep below
+Text: ശശിച്ചേട്ടാ, <short pause> പേടിയാകുന്നു!
+
+Shashi - Speaker 1
+Style: raspy, nasal, cocky village loudmouth, swaggering, quiet, trembling, honest, then brave and loud
+Text: എനിക്കും പേടിയാ മോനേ. <short pause> പക്ഷേ, ഞാൻ വരും!
+
+Muthashi - Speaker 2
+Style: shaky, slow, old and sweet, shocked, strong, calling everybody
+Text: അവന്റെ തലയിൽ നോക്ക്! പൂജ്യം! <short pause> പറഞ്ഞത് സത്യമാ!
+
+Narrator - Speaker 1
+Style: warm, happy, excited storyteller, triumphant, rising, almost shouting
+Text: നൂറ് എം.എൽ.എ ഒരുമിച്ച് കയർ വലിച്ചു!
+
+Monu - Speaker 2
+Style: high-pitched, squeaky, out of breath, happy, holding up a coin
+Text: കാശ് തിരിച്ചു കിട്ടി! <short pause> ആഗ്രഹം തീർന്നു!
+
+Narrator - Speaker 1
+Style: warm, happy, excited storyteller, sudden, explosive, amazed
+Text: ഠിം! <short pause> നൂറ് എം.എൽ.എ ഒന്നായി! നമ്പറും മാഞ്ഞു!
+
+Muthashi - Speaker 2
+Style: shaky, slow, old and sweet, warm, wise, calm, slow and clear
+Text: കള്ളത്തിന് കൈയടി കിട്ടും. <short pause> സത്യത്തിനേ വിശ്വാസം കിട്ടൂ.
+
+Omana - Speaker 2
+Style: natural pitch, fast, sweet but strict, handing him a spade
+Text: സാറേ, ഇനി റോഡ്! <short pause> ഇതാ മൺവെട്ടി!
+
+MLA - Speaker 1
+Style: very deep, booming, slow, pompous, suddenly nervous, trying to escape
+Text: അത്, <short pause> നാളെ പോരേ?
+
+Monu - Speaker 2
+Style: high-pitched, squeaky, proud, cheering
+Text: ശശിച്ചേട്ടൻ ഹീറോയാ!
+
+Shashi - Speaker 1
+Style: raspy, nasal, cocky village loudmouth, swaggering, proud, chest out, boasting again without noticing
+Text: പിന്നല്ലാതെ! <short pause> ഞാനൊരു പുലിയല്ലേ!
+
+Omana - Speaker 2
+Style: natural pitch, fast, curious, a little nervous, listening to a strange sound
+Text: ചേട്ടാ, <short pause> പുറകിലെന്താ ഒരു ശബ്ദം?
+
+Shashi - Speaker 1
+Style: raspy, nasal, cocky village loudmouth, swaggering, a frightened gasp, then screaming and running away
+Text: <gasp> അയ്യോ! <short pause> പുലി! ഓടിക്കോ!
+
+Narrator - Speaker 1
+Style: warm, happy, excited storyteller, laughing, teasing, then a happy goodbye
+Text: അത് പൂച്ചയായിരുന്നു! <short pause> ശുഭം! ഇഷ്ടമായോ? സബ്സ്ക്രൈബ് ചെയ്യൂ!

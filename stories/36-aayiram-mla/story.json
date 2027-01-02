@@ -1,0 +1,366 @@
+{
+ "title": "നൂറ് എം.എൽ.എ",
+ "language": "ml",
+ "tune": "tiptoe",
+ "look": "studio",
+ "sets": true,
+ "sound": "wide",
+ "captions": "word",
+ "captionY": 0.73,
+ "music": {
+  "volume": 0
+ },
+ "bgm": 0.55,
+ "voice": {
+  "style": "talk",
+  "seed": 7,
+  "tempo": 1.0,
+  "flow": "natural",
+  "breaths": 0.5
+ },
+ "characters": {
+  "omana": {
+   "pos": [
+    0,
+    5
+   ],
+   "voice": 2
+  },
+  "shashi": {
+   "pos": [
+    0,
+    5
+   ],
+   "voice": -2.5
+  },
+  "muthashi": {
+   "pos": [
+    0,
+    5
+   ],
+   "voice": 2.5
+  },
+  "mla": {
+   "pos": [
+    0,
+    5
+   ],
+   "voice": -4
+  },
+  "monu": {
+   "pos": [
+    0,
+    5
+   ],
+   "voice": 4
+  },
+  "twin": {
+   "pos": [
+    0,
+    5
+   ],
+   "voice": -2.5
+  }
+ },
+ "lines": [
+  {
+   "by": "omana",
+   "text": "അയ്യോ! നാട് നിറയെ എം.എൽ.എ!",
+   "en": "Oh no! The village is full of MLAs!",
+   "pause": 0.35,
+   "do": [
+    {
+     "at": 0.0,
+     "sfx": "sting",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "by": "mla",
+   "text": "റോഡ് നാളെ! പാലം നാളെ! എല്ലായിടത്തും ഞാനുണ്ട്!",
+   "en": "Road tomorrow! Bridge tomorrow! I am everywhere!",
+   "pause": 0.35,
+   "do": [
+    {
+     "at": 0.0,
+     "sfx": "trumpet",
+     "vol": 0.2
+    }
+   ]
+  },
+  {
+   "by": "omana",
+   "text": "അതും സത്യമായി! ദേ, എല്ലായിടത്തും എം.എൽ.എ!",
+   "en": "That came true too! Look, MLAs everywhere!",
+   "pause": 0.5,
+   "do": [
+    {
+     "at": 0.027,
+     "sfx": "crowd",
+     "vol": 0.25
+    }
+   ]
+  },
+  {
+   "by": "muthashi",
+   "text": "മോനൂ, സത്യം പറ. നീ എന്താ ചെയ്തത്?",
+   "en": "Monu, tell the truth. What did you do?",
+   "pause": 0.35
+  },
+  {
+   "by": "monu",
+   "text": "എല്ലാവരുടെയും കള്ളം സത്യമാകണേ എന്ന് കിണറ്റിൽ കാശിട്ട് ഞാൻ ആഗ്രഹിച്ചു! ഞാൻ തന്നെ നിർത്താം!",
+   "en": "I dropped a coin in the well and wished that everybody's lies come true! I will stop it myself!",
+   "pause": 0.45,
+   "do": [
+    {
+     "at": 0.568,
+     "sfx": "splash",
+     "vol": 0.25
+    }
+   ]
+  },
+  {
+   "by": "shashi",
+   "text": "ഒറ്റയ്ക്ക് പോകണ്ട മോനേ, ഞാനും വരാം!",
+   "en": "Don't go alone, son, I am coming too!",
+   "pause": 0.3
+  },
+  {
+   "by": "omana",
+   "text": "നിങ്ങൾ പോ! ഞങ്ങൾ ഇവരെ നോക്കാം!",
+   "en": "You two go! We will hold them back!",
+   "pause": 0.6,
+   "do": [
+    {
+     "at": 0.0,
+     "sfx": "crowd",
+     "vol": 0.25
+    }
+   ]
+  },
+  {
+   "text": "കിണറ്റിനരികിൽ അവർ രണ്ടുപേർ മാത്രം. അയ്യോ, മോനുവിന്റെ കാൽ വഴുതി!",
+   "en": "Only the two of them at the well. Oh no, Monu slipped!",
+   "pause": 0.6,
+   "bgm": 0.3,
+   "do": [
+    {
+     "at": 0.534,
+     "sfx": "slideup",
+     "vol": 0.3
+    },
+    {
+     "at": 0.865,
+     "sfx": "splash",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "by": "shashi",
+   "text": "മോനു കിണറ്റിൽ വീണു! ഓടിവരൂ!",
+   "en": "Monu fell into the well! Come quickly!",
+   "pause": 0.35,
+   "bgm": 0.3,
+   "do": [
+    {
+     "at": 0.0,
+     "sfx": "heart",
+     "vol": 0.2
+    }
+   ]
+  },
+  {
+   "by": "omana",
+   "text": "പുലി, വിമാനം, ഇരട്ട സഹോദരൻ! ഇനി കിണറോ? പോ ചേട്ടാ!",
+   "en": "Tiger, plane, twin brother! Now a well? Go on, brother!",
+   "pause": 0.5
+  },
+  {
+   "by": "shashi",
+   "text": "സത്യമാ! ഇത്തവണ സത്യമാ!",
+   "en": "It's true! This time it's true!",
+   "pause": 0.35,
+   "bgm": 0.3
+  },
+  {
+   "text": "എന്നും കള്ളം പറഞ്ഞവൻ സത്യം പറഞ്ഞു. ആരും വിശ്വസിച്ചില്ല!",
+   "en": "The man who always lied told the truth. Nobody believed him!",
+   "pause": 0.8,
+   "bgm": 0.2,
+   "do": [
+    {
+     "at": "end",
+     "sfx": "gust",
+     "vol": 0.45
+    }
+   ]
+  },
+  {
+   "by": "monu",
+   "text": "ശശിച്ചേട്ടാ, പേടിയാകുന്നു!",
+   "en": "Shashi brother, I am scared!",
+   "pause": 0.5,
+   "bgm": 0.2
+  },
+  {
+   "by": "shashi",
+   "text": "എനിക്കും പേടിയാ മോനേ. പക്ഷേ, ഞാൻ വരും!",
+   "en": "I am scared too, son. But I am coming!",
+   "pause": 0.5,
+   "bgm": 0.25,
+   "do": [
+    {
+     "at": 0.621,
+     "sfx": "riser",
+     "vol": 0.25
+    }
+   ]
+  },
+  {
+   "by": "muthashi",
+   "text": "അവന്റെ തലയിൽ നോക്ക്! പൂജ്യം! പറഞ്ഞത് സത്യമാ!",
+   "en": "Look above his head! Zero! It is the truth!",
+   "pause": 0.4,
+   "do": [
+    {
+     "at": 0.596,
+     "sfx": "ding",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "text": "നൂറ് എം.എൽ.എ ഒരുമിച്ച് കയർ വലിച്ചു!",
+   "en": "A hundred MLAs pulled the rope together!",
+   "pause": 0.6,
+   "do": [
+    {
+     "at": 0.0,
+     "sfx": "party",
+     "vol": 0.25
+    }
+   ]
+  },
+  {
+   "by": "monu",
+   "text": "കാശ് തിരിച്ചു കിട്ടി! ആഗ്രഹം തീർന്നു!",
+   "en": "I got the coin back! The wish is over!",
+   "pause": 0.5,
+   "do": [
+    {
+     "at": 0.0,
+     "sfx": "ding",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "text": "ഠിം! നൂറ് എം.എൽ.എ ഒന്നായി! നമ്പറും മാഞ്ഞു!",
+   "en": "Poof! A hundred MLAs became one! The numbers are gone too!",
+   "pause": 0.7,
+   "do": [
+    {
+     "at": 0.0,
+     "sfx": "cartoonpop",
+     "vol": 0.7
+    },
+    {
+     "at": 0.0,
+     "sfx": "whoosh",
+     "vol": 0.4
+    },
+    {
+     "at": 0.772,
+     "sfx": "magic",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "by": "muthashi",
+   "text": "കള്ളത്തിന് കൈയടി കിട്ടും. സത്യത്തിനേ വിശ്വാസം കിട്ടൂ.",
+   "en": "A lie gets applause. Only the truth gets trust.",
+   "pause": 0.8,
+   "bgm": 0.3
+  },
+  {
+   "by": "omana",
+   "text": "സാറേ, ഇനി റോഡ്! ഇതാ മൺവെട്ടി!",
+   "en": "Sir, now the road! Here is a spade!",
+   "pause": 0.35,
+   "do": [
+    {
+     "at": "end",
+     "sfx": "kick",
+     "vol": 0.3
+    }
+   ]
+  },
+  {
+   "by": "mla",
+   "text": "അത്, നാളെ പോരേ?",
+   "en": "Well, isn't tomorrow enough?",
+   "pause": 0.8,
+   "do": [
+    {
+     "at": 0.772,
+     "sfx": "cricket",
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "by": "monu",
+   "text": "ശശിച്ചേട്ടൻ ഹീറോയാ!",
+   "en": "Shashi brother is a hero!",
+   "pause": 0.3
+  },
+  {
+   "by": "shashi",
+   "text": "പിന്നല്ലാതെ! ഞാനൊരു പുലിയല്ലേ!",
+   "en": "Of course! I am a tiger, am I not?",
+   "pause": 0.7,
+   "do": [
+    {
+     "at": 0.78,
+     "sfx": "scratch",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "by": "omana",
+   "text": "ചേട്ടാ, പുറകിലെന്താ ഒരു ശബ്ദം?",
+   "en": "Brother, what is that sound behind you?",
+   "pause": 0.5
+  },
+  {
+   "by": "shashi",
+   "text": "അയ്യോ! പുലി! ഓടിക്കോ!",
+   "en": "Oh no! A tiger! Run!",
+   "pause": 0.5,
+   "do": [
+    {
+     "at": 0.35,
+     "sfx": "whoosh",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "text": "അത് പൂച്ചയായിരുന്നു! ശുഭം! ഇഷ്ടമായോ? സബ്സ്ക്രൈബ് ചെയ്യൂ!",
+   "en": "It was a cat! The end! Did you like it? Please subscribe!",
+   "pause": 0.35,
+   "do": [
+    {
+     "at": "end",
+     "sfx": "ding",
+     "vol": 0.35
+    }
+   ]
+  }
+ ]
+}

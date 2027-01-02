@@ -109,6 +109,10 @@ const tea = () =>
 const money = () =>
   merge([0, 1, 2].map((i) => box([0.15, 0.07, 0.003], i % 2 ? "#e8a0c0" : "#9fc6a0", [0, 0.02 + i * 0.012, i * 0.004], [0, 0, i * 0.16 - 0.16], 0)));
 const coin = () => merge([tube([0.055, 0.055, 0.014], "#ffd23c", [0, 0.07, 0], [Math.PI / 2, 0, 0]), tube([0.038, 0.038, 0.02], "#f0a91e", [0, 0.07, 0], [Math.PI / 2, 0, 0])]);
+/** A Kerala spade (manvetti): the blade at the end of the handle points forward */
+const spade = () => merge([tube([0.018, 0.02, 0.84], "#9a6a3a", [0, -0.24, 0]), box([0.05, 0.07, 0.07], "#5b6068", [0, -0.66, 0.01], undefined, 0.01), box([0.22, 0.02, 0.27], "#8d949d", [0, -0.68, 0.14], [0.25, 0, 0], 0.006)]);
+/** A rope, 4 m long, from its middle */
+const rope = () => merge([tube([0.022, 0.022, 4], "#c9a263", [0, 0, 0]), ...Array.from({ length: 50 }, (_, i) => tube([0.025, 0.025, 0.018], "#a67f45", [0, -1.96 + i * 0.08, 0], [0, 0, 0.5], 10))]);
 /** A paper kite that hangs from the hand by its stick, with a broken corner and a tail of bows */
 const brokenKite = () =>
   merge([
@@ -639,6 +643,7 @@ export const TOON_HELD = {
   tea: <Made make={tea} />,
   money: <Made make={money} />,
   coin: <Made make={coin} />,
+  spade: <Made make={spade} />,
   /** Hangs down from the hand */
   brokenKite: <Made make={brokenKite} />,
   parcel: <Made make={parcel} />,
@@ -695,7 +700,7 @@ export const TOON_HELD = {
   ),
 } satisfies Record<string, ReactNode>;
 /** These stay upright, whatever the hand does */
-export const UPRIGHT: string[] = ["garlandInHand", "coin", "brokenKite", "palmUmbrella", "emptyPurse", "marks", "popcorn", "pappadam", "tea", "glassBlue", "glassGreen", "glassPink", "glassPlain", "mixGlass"];
+export const UPRIGHT: string[] = ["garlandInHand", "coin", "spade", "brokenKite", "palmUmbrella", "emptyPurse", "marks", "popcorn", "pappadam", "tea", "glassBlue", "glassGreen", "glassPink", "glassPlain", "mixGlass"];
 export type ToonHeldName = keyof typeof TOON_HELD;
 
 const JACKFRUITS = Array.from({ length: 9 }, (_, i) => ({
@@ -749,6 +754,12 @@ export const TOON_PROPS = {
     </>
   ),
   branch: () => <Made make={branch} />,
+  /** Hangs down, or with the text "across" lies from left to right */
+  rope: (_, text) => (
+    <group rotation={[0, 0, text === "across" ? Math.PI / 2 : 0]}>
+      <Made make={rope} />
+    </group>
+  ),
   note: (t) => (
     <group rotation={[Math.sin(t * 7) * 0.5, Math.sin(t * 5) * 0.7, Math.sin(t * 6) * 0.4]}>
       <Made make={money} />

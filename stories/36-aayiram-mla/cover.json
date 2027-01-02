@@ -1,0 +1,118 @@
+{
+ "style": "cartoon",
+ "finish": "painted",
+ "titleStyle": "page",
+ "title": [
+  "നൂറ്",
+  "എം.എൽ.എ!"
+ ],
+ "shot": {
+  "camera": "wide",
+  "focus": "shashi",
+  "place": "painted",
+  "picture": "33-junction",
+  "time": "morning",
+  "view": {
+   "from": [
+    0,
+    2.15,
+    5.9
+   ],
+   "look": [
+    0,
+    2.3,
+    0
+   ],
+   "fov": 34
+  },
+  "cast": [
+   {
+    "look": "shashi",
+    "action": "shocked",
+    "face": "shocked",
+    "at": [
+     0,
+     0,
+     0.7
+    ]
+   }
+  ],
+  "props": [],
+  "tags": [
+   {
+    "text": "0",
+    "over": "shashi",
+    "from": -1,
+    "color": "gold",
+    "size": 1.05
+   }
+  ],
+  "copies": [
+   {
+    "look": "mla",
+    "action": "wave",
+    "face": "happy",
+    "gap": 0.02,
+    "from": -3,
+    "at": [
+     [
+      -0.8,
+      0,
+      -0.2
+     ],
+     [
+      0.8,
+      0,
+      -0.2
+     ],
+     [
+      -1.05,
+      0,
+      -1.1
+     ],
+     [
+      -0.4,
+      0,
+      -1.1
+     ],
+     [
+      0.4,
+      0,
+      -1.1
+     ],
+     [
+      1.05,
+      0,
+      -1.1
+     ],
+     [
+      -1.3,
+      0,
+      -2.0
+     ],
+     [
+      -0.7,
+      0,
+      -2.0
+     ],
+     [
+      0,
+      0,
+      -2.0
+     ],
+     [
+      0.7,
+      0,
+      -2.0
+     ],
+     [
+      1.3,
+      0,
+      -2.0
+     ]
+    ]
+   }
+  ]
+ },
+ "paint": ""
+}

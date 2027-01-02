@@ -37,10 +37,18 @@
 /stories/35-randu-shashi/*.srt
 /stories/35-randu-shashi/*.wav
 /stories/35-randu-shashi/cover.jpg
+!/stories/36-aayiram-mla/
+/stories/36-aayiram-mla/sound/
+/stories/36-aayiram-mla/paintings/
+/stories/36-aayiram-mla/*.mp4
+/stories/36-aayiram-mla/*.srt
+/stories/36-aayiram-mla/*.wav
+/stories/36-aayiram-mla/cover.jpg
 /public/places/[0-9]*
 !/public/places/32-*
 !/public/places/33-*
 !/public/places/34-*
+!/public/places/36-*
 
 # Downloaded by setup
 node_modules/

@@ -1,0 +1,11 @@
+Attach cover-reference.png to this prompt.
+
+PROMPT
+Use the attached picture as the exact character reference. Keep the same people. In front: a man with a round head, short black hair, thick black mustache and big belly, in a red checked shirt and a folded white mundu with a gold border. Behind him: many copies of one and the same politician, with short black hair, black mustache, white shirt and white mundu with a gold border. Same faces, same colours, same cartoon style with thin brown outlines. Do not make them realistic.
+
+A vertical 9:16 cover picture at a Kerala village junction in the morning, with a big banyan tree, small tiled-roof shops and colourful flags, soft watercolour background with paper grain. The man in the red shirt stands in front with his hands on his cheeks and his mouth wide open in shock. Behind him the whole road is full of the same smiling politician, dozens of them, all waving. A glowing golden speech tag floats just above the front man's head with the number 0. Strong clear colours, very funny mood, easy to read as a small thumbnail.
+
+Keep the upper third calm and empty for a title. The only writing is the number 0. No other text, no logo, no border, no party symbols.
+
+TITLE, added by hand afterwards (image AIs misspell Malayalam)
+നൂറ് എം.എൽ.എ!
