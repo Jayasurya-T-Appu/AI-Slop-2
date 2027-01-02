@@ -1,0 +1,74 @@
+{
+ "style": "cartoon",
+ "finish": "painted",
+ "titleStyle": "page",
+ "title": [
+  "രണ്ട്",
+  "ശശി!"
+ ],
+ "shot": {
+  "camera": "wide",
+  "focus": "shashi",
+  "place": "painted",
+  "picture": "34-door",
+  "time": "morning",
+  "view": {
+   "from": [
+    0,
+    1.95,
+    5.4
+   ],
+   "look": [
+    0,
+    2.3,
+    0
+   ],
+   "fov": 34
+  },
+  "cast": [
+   {
+    "look": "shashi",
+    "action": "shocked",
+    "face": "shocked",
+    "eyes": [
+     0.9,
+     0
+    ],
+    "at": [
+     -0.46,
+     0,
+     0
+    ],
+    "onHead": "garlandWide"
+   },
+   {
+    "look": "twin",
+    "action": "wave",
+    "face": "laughing",
+    "at": [
+     0.46,
+     0,
+     0
+    ]
+   }
+  ],
+  "props": [],
+  "tags": [
+   {
+    "text": "97",
+    "over": "shashi",
+    "from": -1,
+    "color": "gold",
+    "size": 1.05
+   },
+   {
+    "text": "1",
+    "over": "twin",
+    "from": -1,
+    "color": "zero",
+    "size": 1.05
+   }
+  ]
+ },
+ "paint": ""
+}

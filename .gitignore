@@ -30,6 +30,13 @@
 /stories/34-kallam-sathyam/*.srt
 /stories/34-kallam-sathyam/*.wav
 /stories/34-kallam-sathyam/cover.jpg
+!/stories/35-randu-shashi/
+/stories/35-randu-shashi/sound/
+/stories/35-randu-shashi/paintings/
+/stories/35-randu-shashi/*.mp4
+/stories/35-randu-shashi/*.srt
+/stories/35-randu-shashi/*.wav
+/stories/35-randu-shashi/cover.jpg
 /public/places/[0-9]*
 !/public/places/32-*
 !/public/places/33-*

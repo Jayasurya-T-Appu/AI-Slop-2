@@ -1,0 +1,359 @@
+{
+ "title": "രണ്ട് ശശി",
+ "language": "ml",
+ "tune": "tiptoe",
+ "look": "studio",
+ "sets": true,
+ "sound": "wide",
+ "captions": "word",
+ "captionY": 0.73,
+ "music": {
+  "volume": 0
+ },
+ "bgm": 0.55,
+ "voice": {
+  "style": "talk",
+  "seed": 7,
+  "tempo": 1.0,
+  "flow": "natural",
+  "breaths": 0.5
+ },
+ "characters": {
+  "omana": {
+   "pos": [
+    0,
+    5
+   ],
+   "voice": 2
+  },
+  "shashi": {
+   "pos": [
+    0,
+    5
+   ],
+   "voice": -2.5
+  },
+  "muthashi": {
+   "pos": [
+    0,
+    5
+   ],
+   "voice": 2.5
+  },
+  "mla": {
+   "pos": [
+    0,
+    5
+   ],
+   "voice": -4
+  },
+  "monu": {
+   "pos": [
+    0,
+    5
+   ],
+   "voice": 4
+  },
+  "twin": {
+   "pos": [
+    0,
+    5
+   ],
+   "voice": -2.5
+  }
+ },
+ "lines": [
+  {
+   "by": "omana",
+   "text": "അയ്യോ! രണ്ട് ശശി!",
+   "en": "Oh no! Two Shashis!",
+   "pause": 0.5,
+   "do": [
+    {
+     "at": 0.0,
+     "sfx": "sting",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "by": "shashi",
+   "text": "ഞാനാ ഒറിജിനൽ!",
+   "en": "I am the original!",
+   "pause": 0.4,
+   "do": [
+    {
+     "at": 0.028,
+     "sfx": "kick",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "by": "twin",
+   "text": "അല്ല ചേട്ടാ, ഞാനാ ഒറിജിനൽ!",
+   "en": "No, brother, I am the original!",
+   "pause": 1.2,
+   "do": [
+    {
+     "at": "end",
+     "sfx": "scratch",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "text": "ഒരേ മുഖം! ഒരേ മീശ! ഇതിലൊന്ന് ഫേക്ക് ആണ്!",
+   "en": "Same face! Same mustache! One of them is fake!",
+   "pause": 0.5,
+   "do": [
+    {
+     "at": 0.0,
+     "sfx": "tick",
+     "vol": 0.2
+    }
+   ]
+  },
+  {
+   "by": "twin",
+   "text": "ഇന്ന് എല്ലാവർക്കും ചായ എന്റെ വക!",
+   "en": "Today tea for everybody is on me!",
+   "pause": 1.1,
+   "do": [
+    {
+     "at": "end",
+     "sfx": "cash",
+     "vol": 0.3
+    }
+   ]
+  },
+  {
+   "by": "omana",
+   "text": "ഉറപ്പായി! ഇത് നമ്മുടെ ശശിയല്ല!",
+   "en": "Now I am sure! This is not our Shashi!",
+   "pause": 1.2,
+   "do": [
+    {
+     "at": 0.656,
+     "sfx": "cricket",
+     "vol": 0.45
+    }
+   ]
+  },
+  {
+   "text": "പക്ഷേ, നാട്ടുകാർക്ക് പുതിയ ശശിയെ മതി!",
+   "en": "But the village prefers the new Shashi!",
+   "pause": 0.8,
+   "do": [
+    {
+     "at": 0.0,
+     "sfx": "crowd",
+     "vol": 0.3
+    }
+   ]
+  },
+  {
+   "by": "shashi",
+   "text": "അപ്പോ, ഞാനോ?",
+   "en": "Then what about me?",
+   "pause": 1.6,
+   "bgm": 0.25,
+   "do": [
+    {
+     "at": "end",
+     "sfx": "gust",
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "by": "shashi",
+   "text": "സത്യം പറഞ്ഞാൽ, എനിക്ക് സഹോദരനില്ല!",
+   "en": "To tell the truth, I have no brother!",
+   "pause": 1.9,
+   "bgm": 0.3,
+   "do": [
+    {
+     "at": 0.584,
+     "sfx": "magic",
+     "vol": 0.35
+    },
+    {
+     "at": 0.723,
+     "sfx": "down",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "by": "twin",
+   "text": "ഒരു സത്യം പോരാ ചേട്ടാ!",
+   "en": "One truth is not enough, brother!",
+   "pause": 0.9
+  },
+  {
+   "by": "muthashi",
+   "text": "കള്ളം ഇനിയും തൊണ്ണൂറ്റാറ് ബാക്കിയുണ്ട് മോനേ!",
+   "en": "There are still ninety-six lies left, son!",
+   "pause": 0.8,
+   "do": [
+    {
+     "at": 0.0,
+     "sfx": "tick",
+     "vol": 0.2
+    }
+   ]
+  },
+  {
+   "by": "shashi",
+   "text": "ഞാൻ പുലിയെ പിടിച്ചിട്ടില്ല! പറഞ്ഞതെല്ലാം കള്ളമാ!",
+   "en": "I never caught a tiger! Everything I said was a lie!",
+   "pause": 1.9,
+   "bgm": 0.25,
+   "do": [
+    {
+     "at": 0.585,
+     "sfx": "drain",
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "text": "ഠിം! പുതിയ ശശി പുകയായി!",
+   "en": "Poof! The new Shashi went up in smoke!",
+   "pause": 1.4,
+   "do": [
+    {
+     "at": 0.0,
+     "sfx": "cartoonpop",
+     "vol": 0.7
+    },
+    {
+     "at": 0.0,
+     "sfx": "whoosh",
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "by": "muthashi",
+   "text": "പൂജ്യമായാൽ തീരുന്നത് ശശിയല്ല, കള്ളമാ!",
+   "en": "At zero it is not Shashi who ends, it is the lie!",
+   "pause": 1.5,
+   "do": [
+    {
+     "at": "end",
+     "sfx": "ding",
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "by": "omana",
+   "text": "അല്ല, ഇതൊക്കെ പെട്ടെന്ന് എങ്ങനെ തുടങ്ങി?",
+   "en": "But how did all this start so suddenly?",
+   "pause": 0.5,
+   "bgm": 0.35
+  },
+  {
+   "by": "monu",
+   "text": "സോറി! പ്രശ്നം ഉണ്ടാക്കിയത് ഞാനാണെന്നാ തോന്നുന്നേ!",
+   "en": "Sorry! I think I caused the problem!",
+   "pause": 0.4,
+   "bgm": 0.2,
+   "do": [
+    {
+     "at": 0.0,
+     "sfx": "down",
+     "vol": 0.2
+    }
+   ]
+  },
+  {
+   "by": "omana",
+   "text": "ഏഹ്? എന്ത്?",
+   "en": "Eh? What?",
+   "pause": 0.1,
+   "bgm": 0.2,
+   "do": [
+    {
+     "at": 0.0,
+     "sfx": "gasp",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "by": "shashi",
+   "text": "ഏഹ്? നീയോ?",
+   "en": "Eh? You?",
+   "pause": 1.4,
+   "bgm": 0.2,
+   "do": [
+    {
+     "at": "end",
+     "sfx": "scratch",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "by": "mla",
+   "text": "ഞാൻ, കള്ളം, പറയാറേയില്ല!",
+   "en": "I never, ever tell a lie!",
+   "pause": 1.1,
+   "do": [
+    {
+     "at": 0.733,
+     "sfx": "ding",
+     "vol": 0.3
+    }
+   ]
+  },
+  {
+   "by": "omana",
+   "text": "അയ്യോ! എം.എൽ.എ രണ്ടായി! നാലായി! നൂറായി!",
+   "en": "Oh no! The MLA became two! Four! A hundred!",
+   "pause": 1.4,
+   "do": [
+    {
+     "at": 0.167,
+     "sfx": "cartoonpop",
+     "vol": 0.5
+    },
+    {
+     "at": 0.379,
+     "sfx": "cartoonpop",
+     "vol": 0.5
+    },
+    {
+     "at": 0.547,
+     "sfx": "cartoonpop",
+     "vol": 0.6
+    },
+    {
+     "at": "end",
+     "sfx": "boom",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "text": "ഇങ്ങനെയൊക്കെ സംഭവിക്കാൻ മോനു എന്താ ചെയ്തത്? അറിയാൻ നെക്സ്റ്റ് എന്ന് കമന്റ് ചെയ്യൂ, സബ്സ്ക്രൈബ് ചെയ്യൂ!",
+   "en": "What did Monu do to make all this happen? To find out, comment NEXT and subscribe!",
+   "pause": 0.6,
+   "do": [
+    {
+     "at": 0.0,
+     "sfx": "magic",
+     "vol": 0.2
+    },
+    {
+     "at": "end",
+     "sfx": "ding",
+     "vol": 0.35
+    }
+   ]
+  }
+ ]
+}

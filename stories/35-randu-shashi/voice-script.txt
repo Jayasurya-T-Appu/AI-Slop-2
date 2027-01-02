@@ -1,0 +1,99 @@
+VOICE SETUP (do not paste this part as dialogue)
+Tool: Google AI Studio, Gemini 3.8 Flash TTS
+Speaker 1: Enzo (low pitch, crisp and eager)
+Speaker 2: Cleo (medium-high pitch, warm and engaging)
+Filler words: off
+
+CHARACTERS
+Narrator: Speaker 1, warm, happy, excited storyteller
+Shashi: Speaker 1, raspy, nasal, cocky village loudmouth, swaggering
+Omana (curious friend): Speaker 2, natural pitch, fast
+Monu (child): Speaker 2, high-pitched, squeaky
+Muthashi (grandmother): Speaker 2, shaky, slow, old and sweet
+Twin: Speaker 1, smooth, bright, polite, slightly slow, creepily cheerful
+MLA: Speaker 1, very deep, booming, slow, pompous
+
+
+Omana - Speaker 2
+Style: natural pitch, fast, shocked, loud, amazed
+Text: അയ്യോ! <short pause> രണ്ട് ശശി!
+
+Shashi - Speaker 1
+Style: raspy, nasal, cocky village loudmouth, swaggering, offended, thumping his chest
+Text: ഞാനാ ഒറിജിനൽ!
+
+Twin - Speaker 1
+Style: smooth, bright, polite, slightly slow, creepily cheerful, calm, smiling
+Text: അല്ല ചേട്ടാ, <short pause> ഞാനാ ഒറിജിനൽ!
+
+Narrator - Speaker 1
+Style: warm, happy, excited storyteller, mysterious, teasing
+Text: ഒരേ മുഖം! ഒരേ മീശ! <short pause> ഇതിലൊന്ന് ഫേക്ക് ആണ്!
+
+Twin - Speaker 1
+Style: smooth, bright, polite, slightly slow, creepily cheerful, generous, announcing to everybody
+Text: ഇന്ന് എല്ലാവർക്കും ചായ എന്റെ വക!
+
+Omana - Speaker 2
+Style: natural pitch, fast, laughing, completely sure
+Text: ഉറപ്പായി! <short pause> ഇത് നമ്മുടെ ശശിയല്ല!
+
+Narrator - Speaker 1
+Style: warm, happy, excited storyteller, a little sad, sympathetic
+Text: പക്ഷേ, നാട്ടുകാർക്ക് പുതിയ ശശിയെ മതി!
+
+Shashi - Speaker 1
+Style: raspy, nasal, cocky village loudmouth, swaggering, quiet, hurt, lonely
+Text: അപ്പോ, <short pause> ഞാനോ?
+
+Shashi - Speaker 1
+Style: raspy, nasal, cocky village loudmouth, swaggering, sudden idea, honest, hopeful, loud
+Text: സത്യം പറഞ്ഞാൽ, <short pause> എനിക്ക് സഹോദരനില്ല!
+
+Twin - Speaker 1
+Style: smooth, bright, polite, slightly slow, creepily cheerful, calm, a soft little laugh
+Text: ഒരു സത്യം പോരാ ചേട്ടാ!
+
+Muthashi - Speaker 2
+Style: shaky, slow, old and sweet, sly, like a clever judge
+Text: കള്ളം ഇനിയും തൊണ്ണൂറ്റാറ് ബാക്കിയുണ്ട് മോനേ!
+
+Shashi - Speaker 1
+Style: raspy, nasal, cocky village loudmouth, swaggering, quiet, honest, trembling, then brave and loud
+Text: ഞാൻ പുലിയെ പിടിച്ചിട്ടില്ല! <short pause> പറഞ്ഞതെല്ലാം കള്ളമാ!
+
+Narrator - Speaker 1
+Style: warm, happy, excited storyteller, sudden, explosive, amazed
+Text: ഠിം! <short pause> പുതിയ ശശി പുകയായി!
+
+Muthashi - Speaker 2
+Style: shaky, slow, old and sweet, warm, wise, clear, revealing the secret
+Text: പൂജ്യമായാൽ തീരുന്നത് ശശിയല്ല, <short pause> കള്ളമാ!
+
+Omana - Speaker 2
+Style: natural pitch, fast, puzzled, curious, looking around at everybody
+Text: അല്ല, <short pause> ഇതൊക്കെ പെട്ടെന്ന് എങ്ങനെ തുടങ്ങി?
+
+Monu - Speaker 2
+Style: high-pitched, squeaky, very small child, guilty, nervous, confessing slowly
+Text: സോറി! <short pause> പ്രശ്നം ഉണ്ടാക്കിയത് ഞാനാണെന്നാ തോന്നുന്നേ!
+
+Omana - Speaker 2
+Style: natural pitch, fast, a loud shocked gasp, cannot believe it
+Text: <gasp> ഏഹ്? എന്ത്?
+
+Shashi - Speaker 1
+Style: raspy, nasal, cocky village loudmouth, swaggering, a loud shocked gasp, stunned
+Text: <gasp> ഏഹ്? നീയോ?
+
+MLA - Speaker 1
+Style: very deep, booming, slow, pompous, making a solemn promise
+Text: ഞാൻ, <short pause> കള്ളം, <short pause> പറയാറേയില്ല!
+
+Omana - Speaker 2
+Style: natural pitch, fast, frightened, faster and louder with each number
+Text: അയ്യോ! എം.എൽ.എ രണ്ടായി! നാലായി! നൂറായി!
+
+Narrator - Speaker 1
+Style: warm, happy, excited storyteller, mysterious question first, then a friendly smiling invitation
+Text: ഇങ്ങനെയൊക്കെ സംഭവിക്കാൻ മോനു എന്താ ചെയ്തത്? <short pause> അറിയാൻ നെക്സ്റ്റ് എന്ന് കമന്റ് ചെയ്യൂ, സബ്സ്ക്രൈബ് ചെയ്യൂ!
