@@ -65,14 +65,14 @@
  "lines": [
   {
    "by": "omana",
-   "text": "ചേട്ടാ, അനങ്ങല്ലേ! പുറകിലൊരു പുലി!",
-   "en": "Brother, don't move! A tiger behind you!",
+   "text": "ചേട്ടാ, പുറകിലെന്താ ഒരു ശബ്ദം?",
+   "en": "Brother, what is that sound behind you?",
    "pause": 0.5,
    "do": [
     {
-     "at": 0,
+     "at": 0.173,
      "sfx": "growl",
-     "vol": 0.45
+     "vol": 0.7
     }
    ],
    "bgm": 0.3
@@ -81,7 +81,7 @@
    "by": "shashi",
    "text": "ഓ, അത് പൂച്ചയായിരിക്കും.",
    "en": "Oh, that must be a cat.",
-   "pause": 1.5,
+   "pause": 1.3,
    "do": [
     {
      "at": "end",
@@ -92,22 +92,29 @@
    "bgm": 0.3
   },
   {
+   "by": "omana",
+   "text": "അയ്യോ! അത് പുലിയാ!",
+   "en": "Oh no! That is a tiger!",
+   "pause": 0.4,
+   "bgm": 0.35
+  },
+  {
    "by": "shashi",
    "text": "അയ്യോ! ശരിക്കും പുലി! ഓടിക്കോ!",
    "en": "Oh no! A real tiger! Run!",
-   "pause": 1.3,
+   "pause": 1.0,
    "do": [
     {
-     "at": 1.2,
+     "at": 0.344,
      "sfx": "whoosh",
      "vol": 0.4
     }
    ]
   },
   {
-   "text": "പുലിയെ പിടിച്ച ശശി, ദാ, മരത്തിൽ!",
-   "en": "Shashi the tiger catcher is up a tree!",
-   "pause": 1.7,
+   "text": "പുലിയെ പേടിച്ച ശശി, ദാ, മരത്തിൽ!",
+   "en": "Shashi is so scared, he is up a tree!",
+   "pause": 1.5,
    "do": [
     {
      "at": "end",
@@ -118,30 +125,22 @@
   },
   {
    "by": "shashi",
-   "text": "എന്റെ പോക്കറ്റിലെ കാശ് പറന്നു!",
-   "en": "The money flew out of my pocket!",
-   "pause": 0.7,
+   "text": "സത്യം പറഞ്ഞാൽ, എനിക്ക് പുലിയെ പേടിയാ!",
+   "en": "To tell the truth, I am afraid of tigers!",
+   "pause": 1.6,
    "do": [
     {
-     "at": 0,
-     "sfx": "whoosh",
-     "vol": 0.3
-    }
-   ]
-  },
-  {
-   "by": "muthashi",
-   "text": "ചായക്കടയിൽ കിട്ടി മോനേ.",
-   "en": "It reached the tea shop, son.",
-   "pause": 1.8,
-   "do": [
-    {
-     "at": 0,
-     "sfx": "cash",
-     "vol": 0.3
+     "at": 0.611,
+     "sfx": "cartoonpop",
+     "vol": 0.6
     },
     {
-     "at": "end",
+     "at": 0.611,
+     "sfx": "whoosh",
+     "vol": 0.35
+    },
+    {
+     "at": 0.767,
      "sfx": "down",
      "vol": 0.35
     }
@@ -149,43 +148,84 @@
   },
   {
    "by": "monu",
-   "text": "നമ്പർ വീണ്ടും കുറഞ്ഞു! എന്താ ഇങ്ങനെ?",
-   "en": "The number fell again! Why is that?",
-   "pause": 1.0
+   "text": "പുലി മാഞ്ഞു! നമ്പറും കുറഞ്ഞു!",
+   "en": "The tiger vanished! And the number fell!",
+   "pause": 0.7
   },
   {
-   "by": "omana",
-   "text": "ചേട്ടാ, മുറ്റത്തൊരു വിമാനം! കയറിക്കോ!",
-   "en": "Brother, a plane in the yard! Get in!",
-   "pause": 0.6,
+   "by": "shashi",
+   "text": "അയ്യോ! എന്റെ കാശ് പറക്കുന്നു!",
+   "en": "Oh no! My money is flying away!",
+   "pause": 0.5,
    "do": [
     {
-     "at": 0.5,
-     "sfx": "engine",
+     "at": 0.18,
+     "sfx": "whoosh",
      "vol": 0.3
     }
    ]
   },
   {
-   "by": "shashi",
-   "text": "എനിക്ക് വിമാനം ഓടിക്കാനറിയില്ല!",
-   "en": "I can't fly a plane!",
-   "pause": 0.8,
+   "by": "muthashi",
+   "text": "ചായക്കാശ് കിട്ടി മോനേ!",
+   "en": "I got my tea money, son!",
+   "pause": 1.9,
    "do": [
     {
-     "at": "end",
-     "sfx": "heart",
+     "at": 0.0,
+     "sfx": "cash",
+     "vol": 0.3
+    },
+    {
+     "at": 0.451,
+     "sfx": "down",
+     "vol": 0.35
+    },
+    {
+     "at": 0.733,
+     "sfx": "cartoonpop",
+     "vol": 0.6
+    },
+    {
+     "at": 0.733,
+     "sfx": "whoosh",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "by": "omana",
+   "text": "അയ്യോ! പുകയിൽ നിന്നൊരു വിമാനം! ഓടിച്ചു കാണിക്ക് ചേട്ടാ!",
+   "en": "Oh! A plane out of the smoke! Show us how you fly it!",
+   "pause": 0.5,
+   "do": [
+    {
+     "at": 0.095,
+     "sfx": "engine",
      "vol": 0.25
     }
    ]
   },
   {
-   "text": "വിമാനം പൊങ്ങി! ശശിയും പൊങ്ങി!",
-   "en": "Up went the plane! Up went Shashi!",
-   "pause": 1.9,
+   "by": "shashi",
+   "text": "ഇതൊക്കെ എനിക്ക് നിസ്സാരം!",
+   "en": "This is nothing for me!",
+   "pause": 0.6,
    "do": [
     {
-     "at": 0,
+     "at": 0.0,
+     "sfx": "powerup",
+     "vol": 0.25
+    }
+   ]
+  },
+  {
+   "text": "വിമാനം പൊങ്ങി! ശശിയുടെ ധൈര്യം താഴെ വീണു!",
+   "en": "Up went the plane! Down went his courage!",
+   "pause": 1.2,
+   "do": [
+    {
+     "at": 0.0,
      "sfx": "rocket",
      "vol": 0.35
     },
@@ -198,30 +238,40 @@
   },
   {
    "by": "shashi",
-   "text": "അമ്മേ! താഴെയിറക്ക്!",
-   "en": "Mother! Get me down!",
-   "pause": 1.3,
+   "text": "അമ്മേ! എനിക്ക് വിമാനം ഓടിക്കാനറിയില്ല!",
+   "en": "Mother! I can't fly a plane!",
+   "pause": 2.0,
    "do": [
     {
-     "at": 0,
+     "at": 0.0,
      "sfx": "slideup",
      "vol": 0.3
     },
     {
-     "at": "end",
+     "at": 0.624,
+     "sfx": "cartoonpop",
+     "vol": 0.6
+    },
+    {
+     "at": 0.703,
      "sfx": "down",
      "vol": 0.35
+    },
+    {
+     "at": 0.812,
+     "sfx": "bonk",
+     "vol": 0.5
     }
    ]
   },
   {
    "by": "monu",
-   "text": "കിട്ടിപ്പോയി! പുലി, കാശ്, വിമാനം!",
-   "en": "I got it! Tiger, money, plane!",
-   "pause": 0.6,
+   "text": "കിട്ടിപ്പോയി! പുലി, ചായക്കാശ്, വിമാനം!",
+   "en": "I got it! Tiger, tea money, plane!",
+   "pause": 0.5,
    "do": [
     {
-     "at": 0,
+     "at": 0.0,
      "sfx": "ding",
      "vol": 0.35
     }
@@ -231,7 +281,7 @@
    "by": "monu",
    "text": "ചേട്ടന്റെ കള്ളമെല്ലാം സത്യമാകുന്നു!",
    "en": "All your lies are coming true!",
-   "pause": 1.8,
+   "pause": 1.7,
    "do": [
     {
      "at": "end",
@@ -245,10 +295,10 @@
    "by": "muthashi",
    "text": "ഏറ്റവും വലിയ കള്ളം ഏതാ മോനേ?",
    "en": "What was your biggest lie, son?",
-   "pause": 0.7,
+   "pause": 0.6,
    "do": [
     {
-     "at": 0,
+     "at": 0.0,
      "sfx": "tick",
      "vol": 0.2
     }
@@ -257,12 +307,26 @@
   },
   {
    "by": "shashi",
-   "text": "എനിക്കൊരു ഇരട്ട സഹോദരനുണ്ടെന്ന്!",
-   "en": "That I have a twin brother!",
-   "pause": 2.2,
+   "text": "കടം വാങ്ങിയത് ഞാനല്ല, എന്റെ ഇരട്ട സഹോദരനാണെന്ന്!",
+   "en": "That it was not me who borrowed money, but my twin brother!",
+   "pause": 0.7,
    "do": [
     {
      "at": "end",
+     "sfx": "heart",
+     "vol": 0.2
+    }
+   ],
+   "bgm": 0.3
+  },
+  {
+   "by": "omana",
+   "text": "അതിന് ചേട്ടന് സഹോദരനില്ലല്ലോ!",
+   "en": "But you have no brother!",
+   "pause": 2.6,
+   "do": [
+    {
+     "at": 0.513,
      "sfx": "knock",
      "vol": 2.2
     }
@@ -271,12 +335,12 @@
   },
   {
    "by": "twin",
-   "text": "ചേട്ടാ, ഞാനെത്തി!",
+   "text": "ചേട്ടാാ, ഞാനെത്തി!",
    "en": "Brother, I am here!",
-   "pause": 1.6,
+   "pause": 1.5,
    "do": [
     {
-     "at": 0,
+     "at": 0.0,
      "sfx": "switch",
      "vol": 0.3
     },
@@ -289,16 +353,22 @@
    "bgm": 0.2
   },
   {
-   "text": "മിസ്സാകാതിരിക്കാൻ നെക്സ്റ്റ് എന്ന് കമന്റ് ചെയ്യൂ, സബ്സ്ക്രൈബ് ചെയ്യൂ!",
-   "en": "Don't want to miss it? Comment NEXT and subscribe!",
+   "text": "വാതിലിൽ മുട്ടി വന്നത് ആരാ? ഇനി എന്ത് സംഭവിക്കും? അറിയാൻ നെക്സ്റ്റ് എന്ന് കമന്റ് ചെയ്യൂ, സബ്സ്ക്രൈബ് ചെയ്യൂ!",
+   "en": "Who came knocking at the door? What happens now? To find out, comment NEXT and subscribe!",
    "pause": 0.6,
    "do": [
+    {
+     "at": 0.0,
+     "sfx": "knock",
+     "vol": 0.8
+    },
     {
      "at": "end",
      "sfx": "ding",
      "vol": 0.35
     }
-   ]
+   ],
+   "bgm": 0.35
   }
  ]
 }

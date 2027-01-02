@@ -9,36 +9,54 @@
   "": "ravi"
  },
  "strong": [
-  "പുലി!",
+  "പുലിയാ!",
+  "പേടിയാ!",
   "സത്യമാകുന്നു!",
-  "സഹോദരനുണ്ടെന്ന്!"
+  "സഹോദരനാണെന്ന്!"
  ],
  "shots": [
   {
    "line": 1,
-   "camera": "medium",
-   "focus": "shashi",
+   "camera": "wide",
+   "focus": "omana",
    "place": "painted",
    "picture": "33-junction",
    "time": "morning",
    "cast": [
     {
-     "look": "shashi",
-     "action": "shiver",
+     "look": "omana",
+     "action": "whisper",
      "at": [
-      -0.4,
+      -0.62,
       0,
-      0.1
+      0.2
      ],
      "face": "scared",
      "eyes": [
       0.9,
-      -0.2
+      0
+     ]
+    },
+    {
+     "look": "shashi",
+     "action": "proud",
+     "at": [
+      0.12,
+      0,
+      0.1
      ],
+     "face": "happy",
      "onHead": "garlandWide"
     }
    ],
    "tags": [
+    {
+     "text": "3",
+     "over": "omana",
+     "from": -1,
+     "color": "zero",
+     "size": 0.9
+    },
     {
      "text": "100",
      "over": "shashi",
@@ -49,13 +67,13 @@
    ],
    "view": {
     "from": [
-     0.05,
-     1.61,
-     4.497
+     0.1,
+     1.542,
+     5.888
     ],
     "look": [
-     0.05,
-     1.61,
+     0.1,
+     1.542,
      0
     ],
     "fov": 34,
@@ -65,17 +83,17 @@
    "props": [
     {
      "prop": "eyesInBush",
-     "x": 0.42,
-     "z": -0.1,
+     "x": 0.75,
+     "z": -0.3,
      "size": 1.15,
      "text": "-1"
     }
    ],
-   "text": "Brother, don't move! A tiger behind you!"
+   "text": "Brother, what is that sound behind you?"
   },
   {
    "line": 1,
-   "at": 0.5,
+   "at": 0.55,
    "camera": "close",
    "focus": "omana",
    "place": "painted",
@@ -90,7 +108,11 @@
       0.0,
       0.0
      ],
-     "face": "scared"
+     "face": "scared",
+     "eyes": [
+      0.9,
+      0
+     ]
     }
    ],
    "tags": [
@@ -116,7 +138,7 @@
     "fov": 34,
     "push": 0.04
    },
-   "text": "Brother, don't move! A tiger behind you!"
+   "text": "Brother, what is that sound behind you?"
   },
   {
    "line": 2,
@@ -175,7 +197,90 @@
   {
    "line": 2,
    "at": "end",
-   "after": -0.1,
+   "after": -0.05,
+   "camera": "close",
+   "place": "painted",
+   "picture": "33-junction",
+   "time": "morning",
+   "cast": [],
+   "view": {
+    "from": [
+     0.0,
+     0.8,
+     4.2
+    ],
+    "look": [
+     0.0,
+     0.85,
+     0
+    ],
+    "fov": 34,
+    "push": 0.35
+   },
+   "box": "danger",
+   "props": [
+    {
+     "prop": "eyesInBush",
+     "x": 0,
+     "z": -0.1,
+     "size": 1.1,
+     "text": "-1"
+    }
+   ],
+   "text": "Oh, that must be a cat."
+  },
+  {
+   "line": 3,
+   "camera": "close",
+   "focus": "omana",
+   "place": "painted",
+   "picture": "33-junction",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "omana",
+     "action": "shocked",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "face": "shocked",
+     "eyes": [
+      0.9,
+      0
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "3",
+     "over": "omana",
+     "from": -1,
+     "color": "zero",
+     "size": 0.8
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.76,
+     3.026
+    ],
+    "look": [
+     0.0,
+     1.76,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "box": "surprise",
+   "text": "Oh no! That is a tiger!"
+  },
+  {
+   "line": 3,
+   "at": 0.7,
    "camera": "full",
    "focus": "shashi",
    "place": "painted",
@@ -233,10 +338,10 @@
      "text": "roar"
     }
    ],
-   "text": "Oh, that must be a cat."
+   "text": "Oh no! That is a tiger!"
   },
   {
-   "line": 3,
+   "line": 4,
    "camera": "close",
    "focus": "shashi",
    "place": "painted",
@@ -286,8 +391,8 @@
    "text": "Oh no! A real tiger! Run!"
   },
   {
-   "line": 3,
-   "at": 0.5,
+   "line": 4,
+   "at": 0.4,
    "camera": "wide",
    "focus": "shashi",
    "place": "painted",
@@ -303,6 +408,7 @@
       0.2
      ],
      "turn": 1.2,
+     "face": "scared",
      "to": [
       0.45,
       0,
@@ -357,7 +463,7 @@
    "text": "Oh no! A real tiger! Run!"
   },
   {
-   "line": 4,
+   "line": 5,
    "camera": "medium",
    "focus": "shashi",
    "place": "painted",
@@ -366,13 +472,14 @@
    "cast": [
     {
      "look": "shashi",
-     "action": "proud",
+     "action": "run",
      "at": [
       0.0,
       0.0,
       0.0
      ],
-     "face": "happy",
+     "turn": 0.5,
+     "face": "scared",
      "onHead": "garlandWide"
     }
    ],
@@ -399,10 +506,11 @@
     "fov": 34,
     "push": 0.04
    },
-   "text": "Shashi the tiger catcher is up a tree!"
+   "box": "speed",
+   "text": "Shashi is so scared, he is up a tree!"
   },
   {
-   "line": 4,
+   "line": 5,
    "at": 0.5,
    "camera": "wide",
    "focus": "shashi",
@@ -420,11 +528,11 @@
      ],
      "seat": true,
      "face": "scared",
+     "onHead": "garlandWide",
      "eyes": [
       0.3,
       -0.9
-     ],
-     "onHead": "garlandWide"
+     ]
     }
    ],
    "tags": [
@@ -440,12 +548,12 @@
    "view": {
     "from": [
      0,
-     2.514,
-     6.869
+     2.45,
+     8.177
     ],
     "look": [
      0,
-     2.514,
+     2.45,
      0
     ],
     "fov": 34,
@@ -465,10 +573,10 @@
      "text": "sit"
     }
    ],
-   "text": "Shashi the tiger catcher is up a tree!"
+   "text": "Shashi is so scared, he is up a tree!"
   },
   {
-   "line": 4,
+   "line": 5,
    "at": "end",
    "after": 0.3,
    "camera": "close",
@@ -498,10 +606,10 @@
      "text": "sit"
     }
    ],
-   "text": "Shashi the tiger catcher is up a tree!"
+   "text": "Shashi is so scared, he is up a tree!"
   },
   {
-   "line": 5,
+   "line": 6,
    "camera": "medium",
    "focus": "shashi",
    "place": "painted",
@@ -510,19 +618,19 @@
    "cast": [
     {
      "look": "shashi",
-     "action": "shocked",
+     "action": "beg",
      "at": [
       0,
       1.5,
       0
      ],
      "seat": true,
-     "face": "shocked",
+     "face": "scared",
+     "onHead": "garlandWide",
      "eyes": [
-      0.9,
-      0.7
-     ],
-     "onHead": "garlandWide"
+      0,
+      -0.5
+     ]
     }
    ],
    "tags": [
@@ -532,18 +640,18 @@
      "y": -0.42,
      "from": -1,
      "color": "zero",
-     "size": 1.0
+     "size": 0.9
     }
    ],
    "view": {
     "from": [
-     0.1,
-     2.715,
-     4.416
+     0,
+     2.781,
+     3.761
     ],
     "look": [
-     0.1,
-     2.715,
+     0,
+     2.781,
      0
     ],
     "fov": 34,
@@ -555,120 +663,14 @@
      "x": 0,
      "y": 1.8,
      "z": -0.05
-    },
-    {
-     "prop": "note",
-     "x": 0.25,
-     "y": 2.0,
-     "z": 0.3,
-     "size": 1.3,
-     "shown": 0.0,
-     "moveAt": 0.0,
-     "moveFor": 1.3,
-     "to": [
-      1.2,
-      2.9,
-      0.3
-     ]
-    },
-    {
-     "prop": "note",
-     "x": 0.25,
-     "y": 2.0,
-     "z": 0.3,
-     "size": 1.3,
-     "shown": 0.25,
-     "moveAt": 0.25,
-     "moveFor": 1.3,
-     "to": [
-      1.2,
-      3.1,
-      0.3
-     ]
-    },
-    {
-     "prop": "note",
-     "x": 0.25,
-     "y": 2.0,
-     "z": 0.3,
-     "size": 1.3,
-     "shown": 0.5,
-     "moveAt": 0.5,
-     "moveFor": 1.3,
-     "to": [
-      1.2,
-      3.3,
-      0.3
-     ]
-    },
-    {
-     "prop": "note",
-     "x": 0.25,
-     "y": 2.0,
-     "z": 0.3,
-     "size": 1.3,
-     "shown": 0.75,
-     "moveAt": 0.75,
-     "moveFor": 1.3,
-     "to": [
-      1.2,
-      3.5,
-      0.3
-     ]
     }
    ],
-   "text": "The money flew out of my pocket!"
+   "text": "To tell the truth, I am afraid of tigers!"
   },
   {
    "line": 6,
-   "camera": "medium",
-   "focus": "muthashi",
-   "place": "painted",
-   "picture": "32-teashop",
-   "time": "morning",
-   "cast": [
-    {
-     "look": "muthashi",
-     "action": "hold",
-     "at": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "holding": "money",
-     "face": "happy"
-    }
-   ],
-   "tags": [
-    {
-     "text": "1",
-     "over": "muthashi",
-     "from": -1,
-     "color": "zero",
-     "size": 1.0
-    }
-   ],
-   "view": {
-    "from": [
-     0.0,
-     1.428,
-     3.925
-    ],
-    "look": [
-     0.0,
-     1.428,
-     0
-    ],
-    "fov": 34,
-    "push": 0.04
-   },
-   "text": "It reached the tea shop, son."
-  },
-  {
-   "line": 6,
-   "at": "end",
-   "after": 0.35,
-   "camera": "close",
+   "at": 0.6,
+   "camera": "wide",
    "focus": "shashi",
    "place": "painted",
    "picture": "33-junction",
@@ -684,11 +686,11 @@
      ],
      "seat": true,
      "face": "scared",
+     "onHead": "garlandWide",
      "eyes": [
-      0,
-      1
-     ],
-     "onHead": "garlandWide"
+      0.3,
+      -0.9
+     ]
     }
    ],
    "tags": [
@@ -698,27 +700,27 @@
      "y": -0.42,
      "from": -1,
      "color": "zero",
-     "size": 0.85,
-     "until": 0.3
+     "size": 1.15,
+     "until": 1.72
     },
     {
      "text": "99",
      "over": "shashi",
      "y": -0.42,
+     "from": 1.72,
      "color": "zero",
-     "size": 0.98,
-     "from": 0.3
+     "size": 1.32
     }
    ],
    "view": {
     "from": [
      0,
-     2.85,
-     3.271
+     2.45,
+     8.177
     ],
     "look": [
      0,
-     2.85,
+     2.45,
      0
     ],
     "fov": 34,
@@ -730,9 +732,24 @@
      "x": 0,
      "y": 1.8,
      "z": -0.05
+    },
+    {
+     "prop": "tiger",
+     "x": 0.35,
+     "z": 0,
+     "text": "sit",
+     "gone": 1.27
+    },
+    {
+     "prop": "puff",
+     "x": 0.35,
+     "y": 0,
+     "z": 0.3,
+     "text": "1.12",
+     "size": 1.1
     }
    ],
-   "text": "It reached the tea shop, son."
+   "text": "To tell the truth, I am afraid of tigers!"
   },
   {
    "line": 7,
@@ -781,14 +798,400 @@
     "fov": 34,
     "push": 0.04
    },
-   "text": "The number fell again! Why is that?"
+   "text": "The tiger vanished! And the number fell!"
+  },
+  {
+   "line": 7,
+   "at": 0.5,
+   "camera": "medium",
+   "focus": "shashi",
+   "place": "painted",
+   "picture": "33-junction",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "think",
+     "at": [
+      0,
+      1.5,
+      0
+     ],
+     "seat": true,
+     "face": "surprised",
+     "onHead": "garlandWide",
+     "eyes": [
+      0,
+      1
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "99",
+     "over": "shashi",
+     "y": -0.42,
+     "from": -1,
+     "color": "zero",
+     "size": 1.0
+    }
+   ],
+   "view": {
+    "from": [
+     0,
+     2.781,
+     3.761
+    ],
+    "look": [
+     0,
+     2.781,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "props": [
+    {
+     "prop": "branch",
+     "x": 0,
+     "y": 1.8,
+     "z": -0.05
+    }
+   ],
+   "text": "The tiger vanished! And the number fell!"
   },
   {
    "line": 8,
    "camera": "medium",
+   "focus": "shashi",
+   "place": "painted",
+   "picture": "33-junction",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "shocked",
+     "at": [
+      0,
+      1.5,
+      0
+     ],
+     "seat": true,
+     "face": "shocked",
+     "onHead": "garlandWide",
+     "eyes": [
+      0.9,
+      0.7
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "99",
+     "over": "shashi",
+     "y": -0.42,
+     "from": -1,
+     "color": "zero",
+     "size": 1.0
+    }
+   ],
+   "view": {
+    "from": [
+     0.1,
+     2.715,
+     4.416
+    ],
+    "look": [
+     0.1,
+     2.715,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "props": [
+    {
+     "prop": "branch",
+     "x": 0,
+     "y": 1.8,
+     "z": -0.05
+    },
+    {
+     "prop": "note",
+     "x": 0.25,
+     "y": 2.0,
+     "z": 0.3,
+     "size": 1.3,
+     "shown": 0.0,
+     "moveAt": 0.0,
+     "moveFor": 1.5,
+     "to": [
+      1.2,
+      2.9,
+      0.3
+     ]
+    },
+    {
+     "prop": "note",
+     "x": 0.25,
+     "y": 2.0,
+     "z": 0.3,
+     "size": 1.3,
+     "shown": 0.25,
+     "moveAt": 0.25,
+     "moveFor": 1.5,
+     "to": [
+      1.2,
+      3.1,
+      0.3
+     ]
+    },
+    {
+     "prop": "note",
+     "x": 0.25,
+     "y": 2.0,
+     "z": 0.3,
+     "size": 1.3,
+     "shown": 0.5,
+     "moveAt": 0.5,
+     "moveFor": 1.5,
+     "to": [
+      1.2,
+      3.3,
+      0.3
+     ]
+    },
+    {
+     "prop": "note",
+     "x": 0.25,
+     "y": 2.0,
+     "z": 0.3,
+     "size": 1.3,
+     "shown": 0.75,
+     "moveAt": 0.75,
+     "moveFor": 1.5,
+     "to": [
+      1.2,
+      3.5,
+      0.3
+     ]
+    },
+    {
+     "prop": "note",
+     "x": 0.25,
+     "y": 2.0,
+     "z": 0.3,
+     "size": 1.3,
+     "shown": 1.0,
+     "moveAt": 1.0,
+     "moveFor": 1.5,
+     "to": [
+      1.2,
+      3.7,
+      0.3
+     ]
+    }
+   ],
+   "text": "Oh no! My money is flying away!"
+  },
+  {
+   "line": 9,
+   "camera": "medium",
+   "focus": "muthashi",
+   "place": "painted",
+   "picture": "32-teashop",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "muthashi",
+     "action": "hold",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "holding": "money",
+     "face": "happy"
+    }
+   ],
+   "tags": [
+    {
+     "text": "1",
+     "over": "muthashi",
+     "from": -1,
+     "color": "zero",
+     "size": 1.0
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.428,
+     3.925
+    ],
+    "look": [
+     0.0,
+     1.428,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "text": "I got my tea money, son!"
+  },
+  {
+   "line": 9,
+   "at": "end",
+   "after": -0.25,
+   "camera": "close",
+   "focus": "shashi",
+   "place": "painted",
+   "picture": "33-junction",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "shiver",
+     "at": [
+      0,
+      1.5,
+      0
+     ],
+     "seat": true,
+     "face": "sad",
+     "onHead": "garlandWide",
+     "eyes": [
+      0,
+      1
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "99",
+     "over": "shashi",
+     "y": -0.42,
+     "from": -1,
+     "color": "zero",
+     "size": 0.85,
+     "until": 0.35
+    },
+    {
+     "text": "98",
+     "over": "shashi",
+     "y": -0.42,
+     "from": 0.35,
+     "color": "zero",
+     "size": 0.98
+    }
+   ],
+   "view": {
+    "from": [
+     0,
+     2.85,
+     3.271
+    ],
+    "look": [
+     0,
+     2.85,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "props": [
+    {
+     "prop": "branch",
+     "x": 0,
+     "y": 1.8,
+     "z": -0.05
+    }
+   ],
+   "text": "I got my tea money, son!"
+  },
+  {
+   "line": 9,
+   "at": "end",
+   "after": 0.7,
+   "camera": "wide",
+   "focus": "shashi",
+   "place": "painted",
+   "picture": "33-junction",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "shocked",
+     "at": [
+      0,
+      1.5,
+      0
+     ],
+     "seat": true,
+     "face": "surprised",
+     "onHead": "garlandWide",
+     "eyes": [
+      0,
+      -0.9
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "98",
+     "over": "shashi",
+     "y": -0.42,
+     "from": -1,
+     "color": "zero",
+     "size": 1.0
+    }
+   ],
+   "view": {
+    "from": [
+     0,
+     2.45,
+     8.177
+    ],
+    "look": [
+     0,
+     2.45,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "box": "surprise",
+   "props": [
+    {
+     "prop": "branch",
+     "x": 0,
+     "y": 1.8,
+     "z": -0.05
+    },
+    {
+     "prop": "plane",
+     "x": 0,
+     "z": 0.3,
+     "text": "off",
+     "shown": 0.35
+    },
+    {
+     "prop": "puff",
+     "x": 0,
+     "y": 0,
+     "z": 0.7,
+     "text": "0.2",
+     "size": 1.4
+    }
+   ],
+   "text": "I got my tea money, son!"
+  },
+  {
+   "line": 10,
+   "camera": "medium",
    "focus": "omana",
    "place": "painted",
-   "picture": "33-yard",
+   "picture": "33-junction",
    "time": "morning",
    "cast": [
     {
@@ -825,15 +1228,15 @@
     "fov": 34,
     "push": 0.04
    },
-   "text": "Brother, a plane in the yard! Get in!"
+   "text": "Oh! A plane out of the smoke! Show us how you fly it!"
   },
   {
-   "line": 8,
-   "at": 0.45,
+   "line": 10,
+   "at": 0.5,
    "camera": "wide",
    "focus": "omana",
    "place": "painted",
-   "picture": "33-yard",
+   "picture": "33-junction",
    "time": "morning",
    "cast": [
     {
@@ -845,7 +1248,7 @@
       0.5
      ],
      "turn": -0.3,
-     "face": "surprised",
+     "face": "laughing",
      "eyes": [
       -0.9,
       0
@@ -883,32 +1286,32 @@
      "text": "off"
     }
    ],
-   "text": "Brother, a plane in the yard! Get in!"
+   "text": "Oh! A plane out of the smoke! Show us how you fly it!"
   },
   {
-   "line": 9,
+   "line": 11,
    "camera": "medium",
    "focus": "shashi",
    "place": "painted",
-   "picture": "33-yard",
+   "picture": "33-junction",
    "time": "morning",
    "cast": [
     {
      "look": "shashi",
-     "action": "beg",
+     "action": "mustache",
      "at": [
       0,
       0.31,
       0
      ],
      "seat": true,
-     "face": "scared",
+     "face": "proud",
      "onHead": "garlandWide"
     }
    ],
    "tags": [
     {
-     "text": "99",
+     "text": "98",
      "over": "shashi",
      "y": -0.42,
      "from": -1,
@@ -930,6 +1333,7 @@
     "fov": 34,
     "push": 0.04
    },
+   "box": "gold",
    "props": [
     {
      "prop": "plane",
@@ -937,39 +1341,39 @@
      "y": 0
     }
    ],
-   "text": "I can't fly a plane!"
+   "text": "This is nothing for me!"
   },
   {
-   "line": 10,
+   "line": 12,
    "camera": "wide",
    "focus": "shashi",
    "place": "painted",
-   "picture": "33-yard",
+   "picture": "33-junction",
    "time": "morning",
    "cast": [
     {
      "look": "shashi",
-     "action": "shocked",
+     "action": "cheer",
      "at": [
       0,
       0.31,
       0
      ],
      "seat": true,
+     "face": "happy",
+     "onHead": "garlandWide",
      "to": [
       0,
       1.1,
       0
      ],
      "moveAt": 0.1,
-     "moveFor": 1.3,
-     "face": "shocked",
-     "onHead": "garlandWide"
+     "moveFor": 1.3
     }
    ],
    "tags": [
     {
-     "text": "99",
+     "text": "98",
      "over": "shashi",
      "y": -0.42,
      "from": -1,
@@ -991,6 +1395,7 @@
     "fov": 34,
     "push": 0.04
    },
+   "box": "speed",
    "props": [
     {
      "prop": "plane",
@@ -1003,20 +1408,13 @@
      "moveAt": 0.1,
      "moveFor": 1.3,
      "ease": true
-    },
-    {
-     "prop": "tiger",
-     "x": 0.75,
-     "z": 0.5,
-     "text": "sit",
-     "size": 0.8
     }
    ],
-   "text": "Up went the plane! Up went Shashi!"
+   "text": "Up went the plane! Down went his courage!"
   },
   {
-   "line": 10,
-   "at": 0.5,
+   "line": 12,
+   "at": 0.48,
    "camera": "wide",
    "focus": "shashi",
    "place": "painted",
@@ -1025,7 +1423,7 @@
    "cast": [
     {
      "look": "shashi",
-     "action": "cheer",
+     "action": "shocked",
      "at": [
       0,
       0.31,
@@ -1033,19 +1431,19 @@
      ],
      "seat": true,
      "face": "scared",
+     "onHead": "garlandWide",
      "to": [
       0,
       0.85,
       0
      ],
      "moveAt": 0,
-     "moveFor": 2.8,
-     "onHead": "garlandWide"
+     "moveFor": 2.6
     }
    ],
    "tags": [
     {
-     "text": "99",
+     "text": "98",
      "over": "shashi",
      "y": -0.42,
      "from": -1,
@@ -1068,7 +1466,6 @@
     "push": 0.04
    },
    "ground": false,
-   "box": "speed",
    "props": [
     {
      "prop": "plane",
@@ -1079,14 +1476,75 @@
       0
      ],
      "moveAt": 0,
-     "moveFor": 2.8,
+     "moveFor": 2.6,
      "ease": true
     }
    ],
-   "text": "Up went the plane! Up went Shashi!"
+   "text": "Up went the plane! Down went his courage!"
   },
   {
-   "line": 11,
+   "line": 12,
+   "at": "end",
+   "after": 0.1,
+   "camera": "close",
+   "focus": "shashi",
+   "place": "painted",
+   "picture": "34-sky",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "shiver",
+     "at": [
+      0,
+      0.31,
+      0
+     ],
+     "seat": true,
+     "face": "scared",
+     "onHead": "garlandWide",
+     "eyes": [
+      0,
+      -0.9
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "98",
+     "over": "shashi",
+     "y": -0.42,
+     "from": -1,
+     "color": "zero",
+     "size": 0.85
+    }
+   ],
+   "view": {
+    "from": [
+     0,
+     1.72,
+     3.107
+    ],
+    "look": [
+     0,
+     1.72,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "ground": false,
+   "props": [
+    {
+     "prop": "plane",
+     "x": 0,
+     "y": 0
+    }
+   ],
+   "text": "Up went the plane! Down went his courage!"
+  },
+  {
+   "line": 13,
    "camera": "medium",
    "focus": "shashi",
    "place": "painted",
@@ -1102,31 +1560,22 @@
       0
      ],
      "seat": true,
-     "face": "scared",
+     "face": "shocked",
+     "onHead": "garlandWide",
      "eyes": [
       0,
       -0.9
-     ],
-     "onHead": "garlandWide"
+     ]
     }
    ],
    "tags": [
     {
-     "text": "99",
+     "text": "98",
      "over": "shashi",
      "y": -0.42,
      "from": -1,
      "color": "zero",
-     "size": 0.9,
-     "until": 1.74
-    },
-    {
-     "text": "98",
-     "over": "shashi",
-     "y": -0.42,
-     "color": "zero",
-     "size": 1.03,
-     "from": 1.74
+     "size": 0.9
     }
    ],
    "view": {
@@ -1152,10 +1601,159 @@
      "y": 0
     }
    ],
-   "text": "Mother! Get me down!"
+   "text": "Mother! I can't fly a plane!"
   },
   {
-   "line": 12,
+   "line": 13,
+   "at": 0.5,
+   "camera": "wide",
+   "focus": "shashi",
+   "place": "painted",
+   "picture": "34-sky",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "beg",
+     "at": [
+      0,
+      0.31,
+      0
+     ],
+     "seat": true,
+     "face": "scared",
+     "onHead": "garlandWide",
+     "to": [
+      0,
+      -4.5,
+      0
+     ],
+     "moveAt": 2.3,
+     "moveFor": 0.45
+    }
+   ],
+   "tags": [
+    {
+     "text": "98",
+     "over": "shashi",
+     "y": -0.42,
+     "from": -1,
+     "color": "zero",
+     "size": 1.15,
+     "until": 2.05
+    },
+    {
+     "text": "97",
+     "over": "shashi",
+     "y": -0.42,
+     "from": 2.05,
+     "color": "zero",
+     "size": 1.32
+    }
+   ],
+   "view": {
+    "from": [
+     0,
+     1.51,
+     6.869
+    ],
+    "look": [
+     0,
+     1.51,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "ground": false,
+   "props": [
+    {
+     "prop": "plane",
+     "x": 0,
+     "y": 0,
+     "gone": 1.9
+    },
+    {
+     "prop": "puff",
+     "x": 0,
+     "y": 0,
+     "z": 0.6,
+     "text": "1.75",
+     "size": 1.6
+    }
+   ],
+   "text": "Mother! I can't fly a plane!"
+  },
+  {
+   "line": 13,
+   "at": "end",
+   "after": 0.95,
+   "camera": "full",
+   "focus": "shashi",
+   "place": "painted",
+   "picture": "33-yard",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "headache",
+     "at": [
+      0,
+      -0.42,
+      0
+     ],
+     "seat": true,
+     "face": "scared",
+     "hit": 0.05,
+     "onHead": "garlandWide"
+    }
+   ],
+   "tags": [
+    {
+     "text": "97",
+     "over": "shashi",
+     "y": -0.42,
+     "from": -1,
+     "color": "zero",
+     "size": 1.0
+    }
+   ],
+   "view": {
+    "from": [
+     0,
+     1.25,
+     4.906
+    ],
+    "look": [
+     0,
+     1.25,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "props": [
+    {
+     "prop": "puff",
+     "x": -0.6,
+     "y": -0.1,
+     "z": -0.2,
+     "text": "0",
+     "size": 0.6
+    },
+    {
+     "prop": "puff",
+     "x": 0.6,
+     "y": -0.1,
+     "z": -0.2,
+     "text": "0",
+     "size": 0.6
+    }
+   ],
+   "text": "Mother! I can't fly a plane!"
+  },
+  {
+   "line": 14,
    "camera": "medium",
    "focus": "monu",
    "place": "painted",
@@ -1197,11 +1795,11 @@
     "push": 0.04
    },
    "box": "gold",
-   "text": "I got it! Tiger, money, plane!"
+   "text": "I got it! Tiger, tea money, plane!"
   },
   {
-   "line": 12,
-   "at": 0.35,
+   "line": 14,
+   "at": 0.32,
    "camera": "full",
    "focus": "monu",
    "place": "painted",
@@ -1253,7 +1851,7 @@
      "y": 1.45,
      "z": 0,
      "size": 2.2,
-     "shown": 0.6
+     "shown": 0.7
     },
     {
      "prop": "plane",
@@ -1261,13 +1859,13 @@
      "y": 1.15,
      "z": -0.2,
      "size": 0.32,
-     "shown": 1.05
+     "shown": 1.45
     }
    ],
-   "text": "I got it! Tiger, money, plane!"
+   "text": "I got it! Tiger, tea money, plane!"
   },
   {
-   "line": 13,
+   "line": 15,
    "camera": "close",
    "focus": "monu",
    "place": "painted",
@@ -1311,7 +1909,7 @@
    "text": "All your lies are coming true!"
   },
   {
-   "line": 13,
+   "line": 15,
    "at": 0.5,
    "camera": "close",
    "focus": "shashi",
@@ -1333,7 +1931,7 @@
    ],
    "tags": [
     {
-     "text": "98",
+     "text": "97",
      "over": "shashi",
      "from": -1,
      "color": "zero",
@@ -1358,7 +1956,7 @@
    "text": "All your lies are coming true!"
   },
   {
-   "line": 13,
+   "line": 15,
    "at": "end",
    "after": -0.1,
    "camera": "group",
@@ -1405,7 +2003,7 @@
      "size": 1.0
     },
     {
-     "text": "98",
+     "text": "97",
      "over": "shashi",
      "from": -1,
      "color": "zero",
@@ -1436,7 +2034,7 @@
    "text": "All your lies are coming true!"
   },
   {
-   "line": 14,
+   "line": 16,
    "camera": "close",
    "focus": "muthashi",
    "place": "painted",
@@ -1480,7 +2078,7 @@
    "text": "What was your biggest lie, son?"
   },
   {
-   "line": 15,
+   "line": 17,
    "camera": "medium",
    "focus": "shashi",
    "place": "painted",
@@ -1501,19 +2099,11 @@
    ],
    "tags": [
     {
-     "text": "98",
+     "text": "97",
      "over": "shashi",
      "from": -1,
      "color": "zero",
-     "size": 1.0,
-     "until": 1.61
-    },
-    {
-     "text": "97",
-     "over": "shashi",
-     "color": "zero",
-     "size": 1.15,
-     "from": 1.61
+     "size": 1.0
     }
    ],
    "view": {
@@ -1530,12 +2120,106 @@
     "fov": 34,
     "push": 0.04
    },
-   "text": "That I have a twin brother!"
+   "text": "That it was not me who borrowed money, but my twin brother!"
   },
   {
-   "line": 15,
+   "line": 17,
+   "at": 0.5,
+   "camera": "close",
+   "focus": "shashi",
+   "place": "painted",
+   "picture": "33-yard",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "shashi",
+     "action": "idle",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "face": "scared",
+     "eyes": [
+      0.8,
+      0.2
+     ],
+     "onHead": "garlandWide"
+    }
+   ],
+   "tags": [
+    {
+     "text": "97",
+     "over": "shashi",
+     "from": -1,
+     "color": "zero",
+     "size": 0.85
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.83,
+     3.026
+    ],
+    "look": [
+     0.0,
+     1.83,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "text": "That it was not me who borrowed money, but my twin brother!"
+  },
+  {
+   "line": 18,
+   "camera": "medium",
+   "focus": "omana",
+   "place": "painted",
+   "picture": "33-yard",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "omana",
+     "action": "think",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "face": "surprised"
+    }
+   ],
+   "tags": [
+    {
+     "text": "3",
+     "over": "omana",
+     "from": -1,
+     "color": "zero",
+     "size": 1.0
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.568,
+     3.925
+    ],
+    "look": [
+     0.0,
+     1.568,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "text": "But you have no brother!"
+  },
+  {
+   "line": 18,
    "at": "end",
-   "after": 0.6,
+   "after": 0.3,
    "camera": "wide",
    "place": "painted",
    "picture": "34-door",
@@ -1556,10 +2240,91 @@
     "push": 0.35
    },
    "box": "danger",
-   "text": "That I have a twin brother!"
+   "text": "But you have no brother!"
   },
   {
-   "line": 16,
+   "line": 18,
+   "at": "end",
+   "after": 1.5,
+   "camera": "group",
+   "focus": "shashi",
+   "place": "painted",
+   "picture": "33-yard",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "omana",
+     "action": "shiver",
+     "at": [
+      -0.7,
+      0.0,
+      0.0
+     ],
+     "face": "scared"
+    },
+    {
+     "look": "shashi",
+     "action": "shiver",
+     "at": [
+      0.05,
+      0,
+      0.1
+     ],
+     "face": "scared",
+     "onHead": "garlandWide"
+    },
+    {
+     "look": "monu",
+     "action": "shocked",
+     "at": [
+      0.68,
+      0,
+      0.3
+     ],
+     "face": "scared"
+    }
+   ],
+   "tags": [
+    {
+     "text": "3",
+     "over": "omana",
+     "from": -1,
+     "color": "zero",
+     "size": 1.0
+    },
+    {
+     "text": "97",
+     "over": "shashi",
+     "from": -1,
+     "color": "zero",
+     "size": 1.0
+    },
+    {
+     "text": "2",
+     "over": "monu",
+     "from": -1,
+     "color": "zero",
+     "size": 1.0
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.578,
+     5.888
+    ],
+    "look": [
+     0.0,
+     1.578,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "text": "But you have no brother!"
+  },
+  {
+   "line": 19,
    "camera": "full",
    "focus": "twin",
    "place": "painted",
@@ -1603,7 +2368,7 @@
    "text": "Brother, I am here!"
   },
   {
-   "line": 16,
+   "line": 19,
    "at": "end",
    "after": -0.1,
    "camera": "close",
@@ -1650,7 +2415,7 @@
    "text": "Brother, I am here!"
   },
   {
-   "line": 17,
+   "line": 20,
    "camera": "group",
    "focus": "shashi",
    "place": "painted",
@@ -1716,11 +2481,72 @@
     "fov": 34,
     "push": 0.04
    },
-   "text": "Don't want to miss it? Comment NEXT and subscribe!"
+   "text": "Who came knocking at the door? What happens now? To find out, comment NEXT and subscribe!"
   },
   {
-   "line": 17,
+   "line": 20,
    "at": 0.3,
+   "camera": "group",
+   "focus": "omana",
+   "place": "painted",
+   "picture": "33-yard",
+   "time": "morning",
+   "cast": [
+    {
+     "look": "omana",
+     "action": "think",
+     "at": [
+      -0.5,
+      0.0,
+      0.0
+     ],
+     "face": "scared"
+    },
+    {
+     "look": "monu",
+     "action": "shocked",
+     "at": [
+      0.45,
+      0,
+      0.3
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "text": "3",
+     "over": "omana",
+     "from": -1,
+     "color": "zero",
+     "size": 1.0
+    },
+    {
+     "text": "2",
+     "over": "monu",
+     "from": -1,
+     "color": "zero",
+     "size": 1.0
+    }
+   ],
+   "view": {
+    "from": [
+     0.0,
+     1.536,
+     5.233
+    ],
+    "look": [
+     0.0,
+     1.536,
+     0
+    ],
+    "fov": 34,
+    "push": 0.04
+   },
+   "text": "Who came knocking at the door? What happens now? To find out, comment NEXT and subscribe!"
+  },
+  {
+   "line": 20,
+   "at": 0.54,
    "camera": "medium",
    "focus": "shashi",
    "place": "painted",
@@ -1768,11 +2594,11 @@
     "y": 0.76,
     "from": 0.05
    },
-   "text": "Don't want to miss it? Comment NEXT and subscribe!"
+   "text": "Who came knocking at the door? What happens now? To find out, comment NEXT and subscribe!"
   },
   {
-   "line": 17,
-   "at": 0.68,
+   "line": 20,
+   "at": 0.8,
    "camera": "group",
    "focus": "shashi",
    "place": "painted",
@@ -1783,7 +2609,7 @@
      "look": "omana",
      "action": "wave",
      "at": [
-      -0.8,
+      -0.75,
       0.0,
       0.0
      ]
@@ -1792,7 +2618,7 @@
      "look": "shashi",
      "action": "beg",
      "at": [
-      -0.1,
+      0,
       0,
       0.1
      ],
@@ -1803,9 +2629,9 @@
      "look": "monu",
      "action": "wave",
      "at": [
-      0.35,
+      0.65,
       0,
-      0.5
+      0.4
      ]
     }
    ],
@@ -1846,15 +2672,6 @@
     "fov": 34,
     "push": 0.04
    },
-   "props": [
-    {
-     "prop": "tiger",
-     "x": 0.8,
-     "z": -0.3,
-     "text": "pet",
-     "size": 0.85
-    }
-   ],
    "burst": {
     "text": "SUBSCRIBE",
     "x": 0.5,
@@ -1862,7 +2679,7 @@
     "from": 0.05,
     "wide": true
    },
-   "text": "Don't want to miss it? Comment NEXT and subscribe!"
+   "text": "Who came knocking at the door? What happens now? To find out, comment NEXT and subscribe!"
   }
  ]
 }

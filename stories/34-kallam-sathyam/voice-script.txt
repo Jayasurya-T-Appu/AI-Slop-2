@@ -1,67 +1,95 @@
-Speaker 2
-Style: natural pitch, fast, frightened, a loud urgent warning
-Text: ചേട്ടാ, അനങ്ങല്ലേ! <short pause> പുറകിലൊരു പുലി!
+VOICE SETUP (do not paste this part as dialogue)
+Tool: Google AI Studio, Gemini 3.8 Flash TTS
+Speaker 1: Enzo (low pitch, crisp and eager)
+Speaker 2: Cleo (medium-high pitch, warm and engaging)
+Filler words: off
 
-Speaker 1
+CHARACTERS
+Narrator: Speaker 1, warm, happy, excited storyteller
+Shashi: Speaker 1, raspy, nasal, cocky village loudmouth, swaggering
+Omana (curious friend): Speaker 2, natural pitch, fast
+Monu (child): Speaker 2, high-pitched, squeaky
+Muthashi (grandmother): Speaker 2, shaky, slow, old and sweet
+Twin: Speaker 1, smooth, bright, polite, slightly slow, creepily cheerful
+
+SCRIPT (paste from here)
+
+Omana - Speaker 2
+Style: natural pitch, fast, curious, a little nervous, listening to a strange sound
+Text: ചേട്ടാ, <short pause> പുറകിലെന്താ ഒരു ശബ്ദം?
+
+Shashi - Speaker 1
 Style: raspy, nasal, cocky village loudmouth, swaggering, relaxed, careless, laughing it off
 Text: ഓ, അത് പൂച്ചയായിരിക്കും.
 
-Speaker 1
+Omana - Speaker 2
+Style: natural pitch, fast, suddenly frightened, a loud urgent warning
+Text: അയ്യോ! <short pause> അത് പുലിയാ!
+
+Shashi - Speaker 1
 Style: raspy, nasal, cocky village loudmouth, swaggering, a frightened gasp, then screaming
 Text: <gasp> അയ്യോ! ശരിക്കും പുലി! ഓടിക്കോ!
 
-Speaker 1
+Narrator - Speaker 1
 Style: warm, happy, excited storyteller, playful, teasing, trying not to laugh
-Text: പുലിയെ പിടിച്ച ശശി, <short pause> ദാ, മരത്തിൽ!
+Text: പുലിയെ പേടിച്ച ശശി, <short pause> ദാ, മരത്തിൽ!
 
-Speaker 1
+Shashi - Speaker 1
+Style: raspy, nasal, cocky village loudmouth, swaggering, trembling, honest for once, confessing loudly
+Text: സത്യം പറഞ്ഞാൽ, <short pause> എനിക്ക് പുലിയെ പേടിയാ!
+
+Monu - Speaker 2
+Style: high-pitched, squeaky, amazed, pointing
+Text: പുലി മാഞ്ഞു! <short pause> നമ്പറും കുറഞ്ഞു!
+
+Shashi - Speaker 1
 Style: raspy, nasal, cocky village loudmouth, swaggering, shocked, patting his empty pocket
-Text: എന്റെ പോക്കറ്റിലെ കാശ് പറന്നു!
+Text: അയ്യോ! എന്റെ കാശ് പറക്കുന്നു!
 
-Speaker 2
+Muthashi - Speaker 2
 Style: shaky, slow, old and sweet, calm, pleased, a little sly
-Text: ചായക്കടയിൽ കിട്ടി മോനേ.
+Text: ചായക്കാശ് കിട്ടി മോനേ!
 
-Speaker 2
-Style: high-pitched, squeaky, amazed and worried, pointing
-Text: നമ്പർ വീണ്ടും കുറഞ്ഞു! <short pause> എന്താ ഇങ്ങനെ?
+Omana - Speaker 2
+Style: natural pitch, fast, amazed, then teasing, daring him
+Text: അയ്യോ! പുകയിൽ നിന്നൊരു വിമാനം! <short pause> ഓടിച്ചു കാണിക്ക് ചേട്ടാ!
 
-Speaker 2
-Style: natural pitch, fast, shouting, urgent, amazed
-Text: ചേട്ടാ, മുറ്റത്തൊരു വിമാനം! കയറിക്കോ!
+Shashi - Speaker 1
+Style: raspy, nasal, cocky village loudmouth, swaggering, showing off, chest out
+Text: ഇതൊക്കെ എനിക്ക് നിസ്സാരം!
 
-Speaker 1
-Style: raspy, nasal, cocky village loudmouth, swaggering, terrified, honest for once
-Text: എനിക്ക് വിമാനം ഓടിക്കാനറിയില്ല!
+Narrator - Speaker 1
+Style: warm, happy, excited storyteller, rising higher, then teasing
+Text: വിമാനം പൊങ്ങി! <short pause> ശശിയുടെ ധൈര്യം താഴെ വീണു!
 
-Speaker 1
-Style: warm, happy, excited storyteller, rising higher and higher
-Text: വിമാനം പൊങ്ങി! <short pause> ശശിയും പൊങ്ങി!
+Shashi - Speaker 1
+Style: raspy, nasal, cocky village loudmouth, swaggering, screaming from high in the air, terrified and honest
+Text: അമ്മേ! <short pause> എനിക്ക് വിമാനം ഓടിക്കാനറിയില്ല!
 
-Speaker 1
-Style: raspy, nasal, cocky village loudmouth, swaggering, screaming from high in the air, like a small boy
-Text: അമ്മേ! താഴെയിറക്ക്!
-
-Speaker 2
+Monu - Speaker 2
 Style: high-pitched, squeaky, excited, solving a puzzle, counting on fingers
-Text: കിട്ടിപ്പോയി! പുലി, കാശ്, വിമാനം!
+Text: കിട്ടിപ്പോയി! പുലി, ചായക്കാശ്, വിമാനം!
 
-Speaker 2
+Monu - Speaker 2
 Style: high-pitched, squeaky, very small child, excited, revealing a big secret
 Text: ചേട്ടന്റെ കള്ളമെല്ലാം സത്യമാകുന്നു!
 
-Speaker 2
+Muthashi - Speaker 2
 Style: shaky, slow, old and sweet, gentle but serious
 Text: ഏറ്റവും വലിയ കള്ളം ഏതാ മോനേ?
 
-Speaker 1
-Style: raspy, nasal, cocky village loudmouth, swaggering, quiet, ashamed, realising the danger
-Text: എനിക്കൊരു ഇരട്ട സഹോദരനുണ്ടെന്ന്!
+Shashi - Speaker 1
+Style: raspy, nasal, cocky village loudmouth, swaggering, quiet, embarrassed, guilty
+Text: കടം വാങ്ങിയത് ഞാനല്ല, <short pause> എന്റെ ഇരട്ട സഹോദരനാണെന്ന്!
 
-Speaker 1
-Style: smooth, bright, polite, slightly slow, creepily cheerful, greeting from the door
-Text: ചേട്ടാ, <short pause> ഞാനെത്തി!
+Omana - Speaker 2
+Style: natural pitch, fast, confused, slowly getting worried
+Text: അതിന് ചേട്ടന് സഹോദരനില്ലല്ലോ!
 
-Speaker 1
-Style: warm, happy, excited storyteller, friendly and quick, smiling invitation
-Text: മിസ്സാകാതിരിക്കാൻ നെക്സ്റ്റ് എന്ന് കമന്റ് ചെയ്യൂ, സബ്സ്ക്രൈബ് ചെയ്യൂ!
+Twin - Speaker 1
+Style: smooth, bright, polite, slightly slow, creepily cheerful, greeting from the door, stretching the first word a little
+Text: ചേട്ടാാ, <short pause> ഞാനെത്തി!
+
+Narrator - Speaker 1
+Style: warm, happy, excited storyteller, mysterious question first, then a friendly smiling invitation
+Text: വാതിലിൽ മുട്ടി വന്നത് ആരാ? <short pause> ഇനി എന്ത് സംഭവിക്കും? അറിയാൻ നെക്സ്റ്റ് എന്ന് കമന്റ് ചെയ്യൂ, സബ്സ്ക്രൈബ് ചെയ്യൂ!
